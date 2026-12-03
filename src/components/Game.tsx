@@ -18,7 +18,11 @@ export default function Game() {
   const [result, setResult] = useState<ResultResponse | null>(null);
   const [storeOpen, setStoreOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
-  const [accountModal, setAccountModal] = useState<{ reason?: string; error?: string | null } | null>(null);
+  const [accountModal, setAccountModal] = useState<{
+    reason?: string;
+    error?: string | null;
+    start?: "create" | "signin";
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   // null = today's case; otherwise the Case Files case being played.
   const [activeCase, setActiveCase] = useState<string | null>(null);
@@ -134,6 +138,7 @@ export default function Game() {
           onStats={() => setStatsOpen(true)}
           onStore={() => setStoreOpen(true)}
           onAccount={(reason) => setAccountModal({ reason })}
+          onAccountStart={(start) => setAccountModal({ start })}
           onFiles={() => {
             setFilesNotice(null);
             setScreen("files");
@@ -195,6 +200,7 @@ export default function Game() {
           account={today.account}
           reason={accountModal.reason}
           initialError={accountModal.error}
+          start={accountModal.start}
           onClose={() => setAccountModal(null)}
           onChanged={() => {
             refresh().catch(() => setError("Could not reload your account. Refresh the page."));
@@ -217,6 +223,7 @@ function Home(props: {
   onStats: () => void;
   onStore: () => void;
   onAccount: (reason?: string) => void;
+  onAccountStart: (start: "create" | "signin") => void;
   onFiles: () => void;
 }) {
   const { today, view, result } = props;
@@ -284,6 +291,30 @@ function Home(props: {
         </span>
         <span aria-hidden>→</span>
       </button>
+      {account.enabled &&
+        (account.anonymous ? (
+          <div className="mt-3">
+            <p className="mb-2 text-center text-sm text-muted">Save your streak and play on any device</p>
+            <div className="flex gap-2">
+              <button
+                onClick={() => props.onAccountStart("create")}
+                className="flex-1 rounded-md bg-string py-3 font-semibold"
+              >
+                Create account
+              </button>
+              <button
+                onClick={() => props.onAccountStart("signin")}
+                className="flex-1 rounded-md border border-manila-dark/40 bg-board-2 py-3"
+              >
+                Log in
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button onClick={() => props.onAccount()} className="mt-3 w-full py-2 text-center text-sm text-muted">
+            ✅ Signed in{account.email ? ` as ${account.email}` : ""} · <span className="underline">Account</span>
+          </button>
+        ))}
     </div>
   );
 }

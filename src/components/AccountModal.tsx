@@ -18,11 +18,13 @@ export default function AccountModal(props: {
   account: Account;
   reason?: string;
   initialError?: string | null;
+  /** Open straight on the create-account or sign-in form instead of the menu. */
+  start?: "create" | "signin";
   onClose: () => void;
   onChanged: () => void;
 }) {
   const { account } = props;
-  const [step, setStep] = useState<Step>({ kind: "menu" });
+  const [step, setStep] = useState<Step>(props.start ? { kind: "email", mode: props.start } : { kind: "menu" });
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
