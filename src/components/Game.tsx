@@ -243,7 +243,10 @@ function Home(props: {
       )}
       <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
         <h1 className="font-type text-5xl font-bold tracking-widest">EXHIBIT</h1>
-        <p className="text-muted">One real case a day. Work it out from the evidence.</p>
+        <TrueStoryBadge />
+        <p className="text-muted">
+          Every case really happened. Real crimes, real evidence. Work out what happened before you read the true story.
+        </p>
         {today.caseNumber === null ? (
           <p className="font-type text-muted">No case filed for today. Check back soon.</p>
         ) : finished && result ? (
@@ -260,7 +263,7 @@ function Home(props: {
           </div>
         ) : (
           <>
-            <p className="font-type text-lg">CASE #{today.caseNumber}</p>
+            <p className="font-type text-lg">CASE #{today.caseNumber} · A TRUE STORY</p>
             <button
               onClick={props.onOpen}
               className="card-paper font-type w-full rounded-md py-5 text-xl font-bold tracking-wider"
@@ -277,7 +280,7 @@ function Home(props: {
       >
         <span>
           <span className="font-type block font-bold">🗄️ Case Files</span>
-          <span className="block text-sm text-muted">15 more real cases to solve, any time</span>
+          <span className="block text-sm text-muted">15 more true crimes to solve, any time</span>
         </span>
         <span aria-hidden>→</span>
       </button>
@@ -346,8 +349,9 @@ function Countdown({ ms, prefix = "Next case in ", className }: { ms: number; pr
 
 function HowTo({ onDone }: { onDone: () => void }) {
   const cards = [
+    ["Real crimes", "Every case is a crime that really happened. When you finish, you read the true story, with sources."],
     ["6 questions", "What happened, who did it, how, why, how they were caught, and how it ended. Each has 6 possible answers."],
-    ["Exhibits", "A is free. B is free but drops the question from 1000 to 600 points. C and D cost a lifeline and keep 1000."],
+    ["Exhibits", "Each question starts with one clue. Tap the glowing exhibit for another: B is free but drops the question from 1000 to 600 points. C and D cost a lifeline each and keep 1000."],
     [`${START_HEARTS} hearts`, "Each wrong answer costs a heart and 100 points. Run out and the case goes cold."],
     ["Hunch", `Stuck? A hunch crosses out 2 wrong answers for ${HUNCH_COST} lifelines.`],
   ];
@@ -371,11 +375,30 @@ function HowTo({ onDone }: { onDone: () => void }) {
 
 /* ---------------------------------- Case ---------------------------------- */
 
-const EXHIBIT_COST: Record<"B" | "C" | "D", string> = {
-  B: "Free · max drops to 600",
-  C: "1 lifeline · keeps 1000",
-  D: "1 lifeline · keeps 1000",
-};
+/** What opening an exhibit costs, using this question's current max points. */
+function exhibitCost(label: "B" | "C" | "D", q: { wrong: number[]; opened: { label: string }[] }): string {
+  const penalty = 100 * q.wrong.length;
+  const now = Math.max(0, (q.opened.some((e) => e.label === "B") ? 600 : 1000) - penalty);
+  if (label === "B") return `Free, but max points drop ${now} → ${Math.max(0, 600 - penalty)}`;
+  return `Costs 1 💡 · keeps ${now} points`;
+}
+
+/** The next exhibit the player can open on this question, if any. */
+function nextExhibit(opened: string[]): "B" | "C" | "D" | null {
+  for (const l of ["B", "C", "D"] as const) if (!opened.includes(l)) return l;
+  return null;
+}
+
+/** Reminds players every case is real. */
+function TrueStoryBadge({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`font-type inline-block rounded border-2 border-string px-2 py-0.5 text-xs font-bold tracking-[0.2em] text-string ${className}`}
+    >
+      TRUE STORY
+    </span>
+  );
+}
 
 function CaseScreen(props: {
   view: PlayView;
@@ -444,6 +467,7 @@ function CaseScreen(props: {
   const earlier = view.questions.slice(0, qIndex).flatMap((qq, i) => qq.opened.map((e) => ({ ...e, q: i + 1 })));
   const openedLabels = q.opened.map((e) => e.label);
   const max = openedLabels.includes("B") ? 600 : 1000;
+  const next = nextExhibit(openedLabels);
 
   return (
     <div className="flex flex-col gap-3">
@@ -458,6 +482,10 @@ function CaseScreen(props: {
           ?
         </button>
       </div>
+      <p className="text-center text-xs text-muted">
+        <TrueStoryBadge className="mr-2 align-middle" />
+        This really happened. Work out what.
+      </p>
       <div className="flex justify-center gap-2" aria-label={`Question ${qIndex + 1} of 6`}>
         {Array.from({ length: 6 }, (_, i) => (
           <span
@@ -482,17 +510,22 @@ function CaseScreen(props: {
             );
           }
           const locked = label === "D" && !openedLabels.includes("C");
+          const glowing = label === next;
           return (
             <button
               key={label}
               disabled={busy || locked}
               onClick={() => openExhibit(label as "B" | "C" | "D")}
-              className="card-back flex min-h-24 flex-col items-center justify-center rounded-sm p-2 text-center text-xs disabled:opacity-50"
+              aria-label={`Open exhibit ${label} for another clue. ${exhibitCost(label as "B" | "C" | "D", q)}`}
+              className={`card-back flex min-h-24 flex-col items-center justify-center rounded-sm p-2 text-center text-xs disabled:opacity-50 ${
+                glowing ? "exhibit-glow" : ""
+              }`}
             >
               <span className="font-type text-sm font-bold">
                 {label === "B" ? "" : "🔒 "}EXHIBIT {label}
               </span>
-              <span className="mt-1 text-muted">{locked ? "Open C first" : EXHIBIT_COST[label as "B" | "C" | "D"]}</span>
+              {glowing && <span className="mt-1 font-semibold text-manila">👆 Tap for another clue</span>}
+              <span className="mt-1 text-muted">{locked ? "Open C first" : exhibitCost(label as "B" | "C" | "D", q)}</span>
             </button>
           );
         })}
@@ -512,6 +545,13 @@ function CaseScreen(props: {
             ))}
           </ul>
         </details>
+      )}
+
+      {next && q.wrong.length > 0 && (
+        <p role="status" className="rounded-md border border-manila-dark/40 bg-board-2 px-3 py-2 text-sm">
+          Not sure? Tap <span className="font-semibold text-manila">Exhibit {next}</span> above for another clue.{" "}
+          <span className="text-muted">{exhibitCost(next, q)}.</span>
+        </p>
       )}
 
       {/* Question */}
@@ -594,7 +634,8 @@ function CaseFileScreen({ result, onNext }: { result: ResultResponse; onNext: ()
         </div>
       </div>
       <article className="card-paper rounded-md p-5">
-        <h2 className="font-type text-xl font-bold">{f.headline}</h2>
+        <p className="font-type text-xs font-bold tracking-[0.2em] text-string">THE TRUE STORY</p>
+        <h2 className="font-type mt-1 text-xl font-bold">{f.headline}</h2>
         {f.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={f.image_url} alt="" className="mt-3 w-full rounded-sm" />

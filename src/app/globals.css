@@ -66,7 +66,18 @@ body {
 }
 .animate-shake { animation: shake 420ms both; }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-stamp, .animate-shake { animation: none; }
+/* The next exhibit a player can open: a soft pulsing glow so it reads as tappable. */
+@keyframes exhibit-glow {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(232, 213, 168, 0.55), 0 0 10px 1px rgba(232, 213, 168, 0.25); }
+  50% { box-shadow: 0 0 0 2px rgba(232, 213, 168, 0.95), 0 0 22px 5px rgba(232, 213, 168, 0.5); }
 }
-.reduce-motion .animate-stamp, .reduce-motion .animate-shake { animation: none; }
+.exhibit-glow {
+  border: 1px solid var(--color-manila);
+  animation: exhibit-glow 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stamp, .animate-shake, .exhibit-glow { animation: none; }
+  .exhibit-glow { box-shadow: 0 0 0 2px var(--color-manila); }
+}
+.reduce-motion .animate-stamp, .reduce-motion .animate-shake, .reduce-motion .exhibit-glow { animation: none; }
