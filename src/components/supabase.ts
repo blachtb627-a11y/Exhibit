@@ -29,7 +29,9 @@ export function ensureSession(): Promise<void> {
     const { data } = await sb.auth.getSession();
     if (!data.session) {
       const { error } = await sb.auth.signInAnonymously();
-      if (error) throw error;
+      // Don't block the game: if the server needs a session it answers
+      // "no_session" and the page shows a clear error instead of hanging.
+      if (error) console.warn("Anonymous sign-in failed:", error.message);
     }
   })().finally(() => {
     pending = null;
