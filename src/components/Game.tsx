@@ -22,6 +22,8 @@ export default function Game() {
     reason?: string;
     error?: string | null;
     start?: "create" | "signin";
+    // Reopen the lifeline store once the account is ready.
+    thenStore?: boolean;
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
   // null = today's case; otherwise the Case Files case being played.
@@ -190,7 +192,10 @@ export default function Game() {
           onClose={() => setStoreOpen(false)}
           onNeedAccount={() => {
             setStoreOpen(false);
-            setAccountModal({ reason: "Create a free account to buy lifelines, so your purchases are safe on any device." });
+            setAccountModal({
+              reason: "Create a free account to buy lifelines, so the lifelines you buy are saved to your account and never lost.",
+              thenStore: true,
+            });
           }}
         />
       )}
@@ -203,7 +208,12 @@ export default function Game() {
           start={accountModal.start}
           onClose={() => setAccountModal(null)}
           onChanged={() => {
-            refresh().catch(() => setError("Could not reload your account. Refresh the page."));
+            const thenStore = accountModal.thenStore;
+            refresh()
+              .then(() => {
+                if (thenStore) setStoreOpen(true);
+              })
+              .catch(() => setError("Could not reload your account. Refresh the page."));
           }}
         />
       )}
@@ -843,7 +853,7 @@ function StoreModal({
     <Modal onClose={onClose}>
       <p className="font-type text-xl font-bold">Lifelines: {balance}</p>
       <p className="mt-1 text-sm text-muted">You get 2 free each day (up to 4). Paid help shows as 💡 in your share result.</p>
-      {needsAccount && <p className="mt-2 text-sm">Buying needs a free account, so your purchases are safe on any device.</p>}
+      {needsAccount && <p className="mt-2 text-sm">Buying needs a free account, so the lifelines you buy are saved and never lost.</p>}
       <div className="mt-4 flex flex-col gap-2">
         {packs.map(([id, name, price]) => (
           <button key={id} onClick={() => buy(id)} className="flex justify-between rounded bg-board-2 px-4 py-3">
