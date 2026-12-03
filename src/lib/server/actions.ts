@@ -1,51 +1,102 @@
-// Shared plumbing for the /api/play/* route handlers.
+// Shared plumbing for the API route handlers.
 import "server-only";
 import type { GameError, Result } from "@/lib/game";
 import type { CaseData, Play, Player } from "@/lib/types";
-import { getPlayer, getTodaysCase, updateStreak } from "./session";
+import { getSession, getTodaysCase, NoSessionError, recordFinish, type Account } from "./session";
 import { store, type PlayEvent } from "./store";
-import { playView } from "./view";
+import { playView, type PlayView } from "./view";
 
 export function json(body: unknown, status = 200) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-export function gameError(error: GameError | "no_case" | "no_play" | "no_lifelines" | "bad_request" | "not_finished") {
-  const status = error === "no_case" || error === "no_play" ? 404 : error === "no_lifelines" ? 402 : 409;
-  return json({ error }, status);
+type ApiError =
+  | GameError
+  | "no_case"
+  | "no_play"
+  | "no_lifelines"
+  | "bad_request"
+  | "not_finished"
+  | "conflict"
+  | "no_session"
+  | "account_required";
+
+const STATUS: Partial<Record<ApiError, number>> = {
+  no_case: 404,
+  no_play: 404,
+  no_lifelines: 402,
+  bad_request: 400,
+  no_session: 401,
+  account_required: 401,
+};
+
+export function apiError(error: ApiError) {
+  return json({ error }, STATUS[error] ?? 409);
+}
+
+/** Wraps a route handler: a missing session becomes a 401 the client can recover from. */
+export function route<A extends unknown[]>(fn: (...args: A) => Promise<Response>) {
+  return async (...args: A) => {
+    try {
+      return await fn(...args);
+    } catch (e) {
+      if (e instanceof NoSessionError) return apiError("no_session");
+      throw e;
+    }
+  };
 }
 
 export interface Ctx {
   player: Player;
+  account: Account;
   c: CaseData;
   play: Play;
 }
 
 /** Loads player, today's case and their play, or returns an error response. */
 export async function loadCtx(): Promise<Ctx | Response> {
-  const player = await getPlayer();
+  const { player, account } = await getSession();
   const c = getTodaysCase();
-  if (!c) return gameError("no_case");
+  if (!c) return apiError("no_case");
   const play = await store.getDailyPlay(player.id, c.id);
-  if (!play) return gameError("no_play");
-  return { player, c, play };
+  if (!play) return apiError("no_play");
+  return { player, account, c, play };
 }
 
-/** Saves the play (and player), stamps the finish and streak, logs the event. */
-export async function commit(ctx: Ctx, next: Play, event: Omit<PlayEvent, "playId" | "at" | "question">) {
-  const question = ctx.play.current;
-  if (ctx.play.status === "in_progress" && next.status !== "in_progress") {
-    next.finishedAt = Date.now();
-    if (!next.isArchive) updateStreak(ctx.player);
+/**
+ * Applies a move: spends lifelines (atomically), saves the play only if no
+ * other request changed it first (refunding on conflict), records a finish
+ * and logs the event.
+ */
+export async function commit(
+  ctx: Ctx,
+  next: Play,
+  event: Omit<PlayEvent, "playId" | "at" | "question">,
+  lifelineCost = 0,
+): Promise<PlayView | Response> {
+  const { player } = ctx;
+  if (lifelineCost > 0) {
+    const balance = await store.adjustLifelines(player.id, -lifelineCost);
+    if (balance === null) return apiError("no_lifelines");
+    player.lifelineBalance = balance;
   }
-  await store.savePlay(next);
-  await store.savePlayer(ctx.player);
-  await store.logEvent({ ...event, playId: next.id, question, at: Date.now() });
-  return playView(ctx.c, next, ctx.player);
+
+  const finishing = ctx.play.status === "in_progress" && next.status !== "in_progress";
+  if (finishing) next.finishedAt = Date.now();
+
+  if (!(await store.updatePlay(next))) {
+    if (lifelineCost > 0) await store.adjustLifelines(player.id, lifelineCost);
+    return apiError("conflict");
+  }
+  next.version += 1;
+
+  if (finishing && !next.isArchive) await recordFinish(player);
+  await store.logEvent({ ...event, playId: next.id, question: ctx.play.current, at: Date.now() });
+  return playView(ctx.c, next, player);
 }
 
 export function unwrap<T>(r: Result<T>): T | Response {
-  return r.ok ? r.value : gameError(r.error);
+  return r.ok ? r.value : apiError(r.error);
 }
 
 export async function readBody(req: Request): Promise<Record<string, unknown>> {

@@ -7,17 +7,71 @@ A daily true crime game. Everyone gets the same real case and answers six questi
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # game rules + search-safety checker
+npm test           # game rules, search-safety checker, storage
 npm run check:cases
 ```
+
+With no Supabase keys, the game runs on in-memory storage with no accounts (data resets on restart). To run with the real database and accounts locally (needs Docker):
+
+```bash
+npx supabase start          # local Postgres + Auth + a test email inbox at http://127.0.0.1:54324
+npx supabase status -o env  # copy API_URL, PUBLISHABLE_KEY and SECRET_KEY into .env.local (see .env.example)
+npm run dev
+```
+
+`npm test` also runs the storage tests against the database when `.env.local` has Supabase keys.
 
 In development, if no case is scheduled for today, the most recent case is served so there is always something to play. In production, `draft` cases are never served unless `EXHIBIT_ALLOW_DRAFTS=1` is set (local testing only).
 
 | Env var | Default | Purpose |
 | --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | unset | Supabase project. Unset = no accounts, in-memory storage |
+| `SUPABASE_SECRET_KEY` | unset | Server-only key for the database. Never expose it |
+| `EXHIBIT_SECRET` | unset | 32+ random characters; signs the anonymous-to-account merge token |
+| `NEXT_PUBLIC_GOOGLE_AUTH` | unset | `1` shows "Continue with Google" |
 | `EXHIBIT_MIN_SAMPLE` | `50` | Finished plays needed before any percentages are shown |
 | `NEXT_PUBLIC_SITE_URL` | request origin | Link shown in the share text |
 | `EXHIBIT_ALLOW_DRAFTS` | unset | Serve draft cases in a production build (testing only) |
+
+## Accounts
+
+Nobody has to sign up to play. Every visitor gets an anonymous Supabase user on their first visit, so their progress is saved in the database from the first tap.
+
+| Situation | What happens |
+| --- | --- |
+| Playing | No account needed |
+| After a case, or on a 3+ day streak | "Save your streak" prompt |
+| Buying lifelines or the archive pass | Account required, so purchases can be restored on any device |
+| **Create account** (email code, or Google) | The anonymous user becomes permanent: same id, nothing moves, nothing is lost |
+| **Sign in** on a new device | This device's anonymous plays move into the account, except cases the account already played. The account's streak continues |
+| Sign out | The device starts again as a new anonymous player |
+
+Email sign-in uses a 6-digit code (no password, no leaving the game).
+
+How it's kept safe:
+- The anonymous sign-in happens **in the browser**. Supabase limits anonymous sign-ins per IP address, and doing it on the server would put every player behind the server's one IP.
+- The server checks every session with Supabase Auth (`getUser()`), never trusting the cookie alone.
+- Browsers can't touch the database. Every table has row-level security with no policies, and privileges are revoked from browser roles. Only the server, with the secret key, reads and writes.
+- Lifelines change only through atomic database updates, and each play has a version number. A double tap can't spend a lifeline twice or save two answers over each other. If a lifeline was spent but the play save lost a race, it is refunded.
+- Moving plays after sign-in only happens with a signed, httpOnly, 30-minute token proving which anonymous player that browser was.
+
+### Setting up the hosted Supabase project
+
+1. Create a project (US East suits a game whose day starts at US Eastern midnight).
+2. Apply the schema: `npx supabase link --project-ref <ref>` then `npx supabase db push` (or paste `supabase/migrations/*.sql` into the SQL editor).
+3. **Authentication > Sign In / Providers**: turn on **Allow anonymous sign-ins** and **Allow manual linking**. Keep **Confirm email** on.
+4. **Authentication > Emails**: make the **Magic link** and **Change email address** templates show the code with `{{ .Token }}`. Copy them from `supabase/templates/`.
+5. **Authentication > URL Configuration**: set the Site URL to your domain and add `https://<your-domain>/auth/callback` to the redirect URLs.
+6. Set up custom SMTP (Resend, Postmark, SendGrid...). Supabase's built-in email only sends a few emails an hour, which isn't enough for real players.
+7. Recommended: turn on CAPTCHA (Turnstile) for anonymous sign-ins to stop bots creating users.
+8. Optional Google: create OAuth credentials in Google Cloud, add them under Providers > Google, set `NEXT_PUBLIC_GOOGLE_AUTH=1`.
+9. Put the env vars from `.env.example` into Vercel.
+
+Anonymous users who never come back pile up. Supabase has no automatic cleanup; schedule something like:
+
+```sql
+delete from auth.users where is_anonymous and created_at < now() - interval '60 days';
+```
 
 ## Keeping cases un-googleable
 
@@ -53,15 +107,16 @@ src/lib/searchSafety.ts searchability + shape checks
 src/lib/game.ts         pure game rules (scoring, hearts, exhibits, lifelines)
 src/lib/stats.ts        funnel, percentile, titles (real counts only, 50-play minimum)
 src/lib/share.ts        spoiler-free share text
-src/lib/server/         storage, player cookie, what-the-browser-sees projection
+src/lib/server/         storage (memory + Supabase), sessions, merge token, what-the-browser-sees projection
+src/components/         Game.tsx (all screens), AccountModal.tsx, browser Supabase client
+supabase/               local config, migrations, email templates
 src/app/api/            route handlers from the spec
-src/components/Game.tsx all screens
 scripts/check-cases.ts  CLI for the checker
 ```
 
 ## Not built yet
 
-- **Storage**: `src/lib/server/store.ts` is in memory. It resets on restart and isn't shared between serverless instances. Swap in Supabase using the spec's tables.
-- **Payments**: `/api/store/checkout` returns 501. Needs Stripe Checkout, Billing and a webhook.
-- Archive, settings screen, accounts/restore purchases, admin page, rate limiting, analytics, PWA/offline.
+- **Hosted Supabase project**: everything is tested against local Supabase; the real project still needs creating and configuring (see above).
+- **Payments**: `/api/store/checkout` requires an account, then returns 501. Needs Stripe Checkout, Billing and a webhook (the `purchases` table is ready).
+- Archive, settings screen, admin page, rate limiting, analytics, PWA/offline.
 - The sample case (`case-0001`) is a **draft**: facts need checking and it needs 2+ sources before it can be scheduled.

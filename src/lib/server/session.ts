@@ -1,33 +1,67 @@
 import "server-only";
+import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { ALL_CASES } from "@/content/cases";
 import { addDays, gameDate } from "@/lib/time";
 import type { CaseData, Player } from "@/lib/types";
 import { store } from "./store";
+import { supabaseConfigured } from "./supabaseStore";
 
-const COOKIE = "exhibit_pid";
+const LOCAL_COOKIE = "exhibit_pid";
 const FREE_DAILY = 2;
 const FREE_DAILY_SUBSCRIBER = 5;
 const FREE_STACK_LIMIT = 4;
 
-/** Anonymous player identified by an httpOnly cookie. Creates one if needed. */
-export async function getPlayer(): Promise<Player> {
+export interface Account {
+  /** False when Supabase isn't configured: accounts can't be created. */
+  enabled: boolean;
+  anonymous: boolean;
+  email: string | null;
+}
+
+export interface Session {
+  player: Player;
+  account: Account;
+}
+
+export class NoSessionError extends Error {
+  constructor() {
+    super("no_session");
+  }
+}
+
+/** Supabase client acting as the signed-in user (reads/refreshes the auth cookies). */
+export async function supabaseForRequest() {
   const jar = await cookies();
-  let id = jar.get(COOKIE)?.value;
-  let player = id ? await store.getPlayer(id) : null;
-  if (!player) {
-    id = crypto.randomUUID();
-    player = {
-      id,
-      createdAt: Date.now(),
-      lifelineBalance: 0,
-      lastFreeGrantDate: null,
-      isSubscriber: false,
-      currentStreak: 0,
-      bestStreak: 0,
-      lastPlayedDate: null,
+  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    cookies: {
+      getAll: () => jar.getAll(),
+      setAll: (list) => {
+        for (const { name, value, options } of list) jar.set(name, value, options);
+      },
+    },
+  });
+}
+
+async function identify(): Promise<{ id: string; account: Account }> {
+  if (supabaseConfigured()) {
+    // getUser() checks the token with Supabase Auth; never trust the cookie alone.
+    const { data } = await (await supabaseForRequest()).auth.getUser();
+    // The browser signs in anonymously before calling the API (see AuthProvider).
+    // Doing it here would put every player behind the server's IP address and
+    // hit Supabase's per-IP limit on anonymous sign-ins.
+    if (!data.user) throw new NoSessionError();
+    return {
+      id: data.user.id,
+      account: { enabled: true, anonymous: data.user.is_anonymous ?? false, email: data.user.email || null },
     };
-    jar.set(COOKIE, id, {
+  }
+
+  const jar = await cookies();
+  let id = jar.get(LOCAL_COOKIE)?.value;
+  if (!id) {
+    id = crypto.randomUUID();
+    jar.set(LOCAL_COOKIE, id, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
@@ -35,18 +69,20 @@ export async function getPlayer(): Promise<Player> {
       path: "/",
     });
   }
-  // Free daily lifelines: top up, but free ones never stack past the limit.
-  const today = gameDate();
-  if (player.lastFreeGrantDate !== today) {
-    const grant = player.isSubscriber ? FREE_DAILY_SUBSCRIBER : FREE_DAILY;
-    const cap = Math.max(FREE_STACK_LIMIT, grant);
-    if (player.lifelineBalance < cap) {
-      player.lifelineBalance = Math.min(cap, player.lifelineBalance + grant);
-    }
-    player.lastFreeGrantDate = today;
-  }
-  await store.savePlayer(player);
-  return player;
+  return { id, account: { enabled: false, anonymous: true, email: null } };
+}
+
+/** The current player, with today's free lifelines granted. */
+export async function getSession(): Promise<Session> {
+  const { id, account } = await identify();
+  const existing = await store.getOrCreatePlayer(id);
+  const grant = existing.isSubscriber ? FREE_DAILY_SUBSCRIBER : FREE_DAILY;
+  const player = await store.grantDaily(id, gameDate(), grant, Math.max(FREE_STACK_LIMIT, grant));
+  return { player, account };
+}
+
+export async function getPlayer(): Promise<Player> {
+  return (await getSession()).player;
 }
 
 /**
@@ -67,14 +103,15 @@ export function getTodaysCase(): CaseData | null {
   return past[0] ?? playable[0] ?? null;
 }
 
-export function updateStreak(player: Player): number {
+/** Updates the streak for a play finished today. Saves it and pays the 7-day bonus. */
+export async function recordFinish(player: Player): Promise<void> {
   const today = gameDate();
-  if (player.lastPlayedDate === today) return 0;
+  if (player.lastPlayedDate === today) return;
   player.currentStreak = player.lastPlayedDate === addDays(today, -1) ? player.currentStreak + 1 : 1;
   player.bestStreak = Math.max(player.bestStreak, player.currentStreak);
   player.lastPlayedDate = today;
-  // +2 lifelines every 7 days in a row
-  const bonus = player.currentStreak % 7 === 0 ? 2 : 0;
-  player.lifelineBalance += bonus;
-  return bonus;
+  await store.saveStreak(player);
+  if (player.currentStreak % 7 === 0) {
+    player.lifelineBalance = (await store.adjustLifelines(player.id, 2)) ?? player.lifelineBalance;
+  }
 }

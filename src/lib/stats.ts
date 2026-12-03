@@ -11,7 +11,7 @@ export interface CaseStats {
   closed: number;
   clean: number;
   finished: number;
-  finishedScores: number[];
+  histogram: Record<string, number>; // finished plays: score -> count
 }
 
 export function computeCaseStats(plays: Play[]): CaseStats {
@@ -22,13 +22,15 @@ export function computeCaseStats(plays: Play[]): CaseStats {
     for (let i = 0; i < 5; i++) if (n >= i + 1) solved[i]++;
   }
   const finishedPlays = counted.filter((p) => p.status !== "in_progress");
+  const histogram: Record<string, number> = {};
+  for (const p of finishedPlays) histogram[p.score] = (histogram[p.score] ?? 0) + 1;
   return {
     started: counted.length,
     solved,
     closed: counted.filter((p) => p.status === "closed").length,
     clean: counted.filter(isCleanSolve).length,
     finished: finishedPlays.length,
-    finishedScores: finishedPlays.map((p) => p.score),
+    histogram,
   };
 }
 
@@ -49,7 +51,8 @@ export function gotThisFarPct(s: CaseStats, n: number): number | null {
 /** Share of finished players with a strictly lower score. */
 export function percentile(s: CaseStats, score: number): number | null {
   if (!hasEnoughData(s)) return null;
-  const lower = s.finishedScores.filter((x) => x < score).length;
+  let lower = 0;
+  for (const [k, n] of Object.entries(s.histogram)) if (Number(k) < score) lower += n;
   return pct(lower, s.finished);
 }
 

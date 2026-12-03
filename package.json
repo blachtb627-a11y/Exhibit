@@ -7,10 +7,12 @@
     "build": "npm run check:cases && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "NODE_OPTIONS=--conditions=react-server tsx --env-file-if-exists=.env.local --test tests/*.test.ts",
     "check:cases": "tsx scripts/check-cases.ts"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -23,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "supabase": "^3.5.0",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"

@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { api, ApiError, type AnswerResponse, type MyStats, type PlayView, type ResultResponse, type TodayResponse } from "./api";
+import AccountModal from "./AccountModal";
+import { api, ApiError, type Account, type AnswerResponse, type MyStats, type PlayView, type ResultResponse, type TodayResponse } from "./api";
 
 type Screen = "loading" | "home" | "howto" | "case" | "casefile" | "results";
 
@@ -14,6 +15,7 @@ export default function Game() {
   const [result, setResult] = useState<ResultResponse | null>(null);
   const [storeOpen, setStoreOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
+  const [accountModal, setAccountModal] = useState<{ reason?: string; error?: string | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const loadResult = useCallback(async () => {
@@ -22,19 +24,39 @@ export default function Game() {
     setView(r.view);
   }, []);
 
+  const refresh = useCallback(async () => {
+    const t = await api<TodayResponse>("/api/case/today");
+    setToday(t);
+    setView(t.play);
+    setResult(null);
+    if (t.play && t.play.status !== "in_progress") await loadResult();
+    return t;
+  }, [loadResult]);
+
   useEffect(() => {
     (async () => {
       try {
-        const t = await api<TodayResponse>("/api/case/today");
-        setToday(t);
-        setView(t.play);
-        if (t.play && t.play.status !== "in_progress") await loadResult();
+        // Back from Google sign-in: move this device's anonymous plays into the account.
+        const params = new URLSearchParams(location.search);
+        const authDone = params.get("auth") === "done";
+        const authError = params.get("auth_error");
+        if (authDone || authError) history.replaceState(null, "", location.pathname);
+        if (authDone) await api("/api/auth/merge", {});
+        await refresh();
         setScreen("home");
+        if (authError) {
+          setAccountModal({
+            error:
+              authError === "identity_already_exists"
+                ? "That Google account already has an Exhibit account. Use \"Sign in with Google\" instead."
+                : "Sign-in didn't finish. Please try again.",
+          });
+        }
       } catch {
         setError("Could not load today's case. Check your connection and try again.");
       }
     })();
-  }, [loadResult]);
+  }, [refresh]);
 
   async function openCase() {
     const v = await api<PlayView>("/api/play/start", {});
@@ -63,6 +85,7 @@ export default function Game() {
           onResults={() => setScreen("results")}
           onStats={() => setStatsOpen(true)}
           onStore={() => setStoreOpen(true)}
+          onAccount={(reason) => setAccountModal({ reason })}
         />
       )}
       {screen === "howto" && (
@@ -84,10 +107,37 @@ export default function Game() {
       )}
       {screen === "casefile" && result && <CaseFileScreen result={result} onNext={() => setScreen("results")} />}
       {screen === "results" && result && (
-        <Results result={result} onCaseFile={() => setScreen("casefile")} onHome={() => setScreen("home")} />
+        <Results
+          result={result}
+          account={today.account}
+          onCaseFile={() => setScreen("casefile")}
+          onHome={() => setScreen("home")}
+          onAccount={() => setAccountModal({})}
+        />
       )}
-      {storeOpen && <StoreModal balance={view?.lifelineBalance ?? today.lifelineBalance} onClose={() => setStoreOpen(false)} />}
+      {storeOpen && (
+        <StoreModal
+          balance={view?.lifelineBalance ?? today.lifelineBalance}
+          account={today.account}
+          onClose={() => setStoreOpen(false)}
+          onNeedAccount={() => {
+            setStoreOpen(false);
+            setAccountModal({ reason: "Create a free account to buy lifelines, so your purchases are safe on any device." });
+          }}
+        />
+      )}
       {statsOpen && <StatsModal onClose={() => setStatsOpen(false)} />}
+      {accountModal && today.account.enabled && (
+        <AccountModal
+          account={today.account}
+          reason={accountModal.reason}
+          initialError={accountModal.error}
+          onClose={() => setAccountModal(null)}
+          onChanged={() => {
+            refresh().catch(() => setError("Could not reload your account. Refresh the page."));
+          }}
+        />
+      )}
     </>
   );
 }
@@ -103,9 +153,11 @@ function Home(props: {
   onResults: () => void;
   onStats: () => void;
   onStore: () => void;
+  onAccount: (reason?: string) => void;
 }) {
   const { today, view, result } = props;
   const finished = view && view.status !== "in_progress";
+  const { account } = today;
   return (
     <div className="flex min-h-[80vh] flex-col">
       <TopIcons
@@ -114,7 +166,17 @@ function Home(props: {
         onHowTo={props.onHowTo}
         onStats={props.onStats}
         onStore={props.onStore}
+        account={account}
+        onAccount={() => props.onAccount()}
       />
+      {account.enabled && account.anonymous && today.streak >= 3 && (
+        <button
+          onClick={() => props.onAccount(`You're on a ${today.streak}-day streak. Create a free account so you don't lose it.`)}
+          className="mt-3 w-full rounded-md border border-string/60 bg-board-2 px-4 py-3 text-left text-sm"
+        >
+          🔥 {today.streak}-day streak. <span className="underline">Save it with a free account</span>
+        </button>
+      )}
       <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
         <h1 className="font-type text-5xl font-bold tracking-widest">EXHIBIT</h1>
         <p className="text-muted">One real case a day. Work it out from the evidence.</p>
@@ -149,7 +211,15 @@ function Home(props: {
   );
 }
 
-function TopIcons(props: { balance: number; streak: number; onHowTo: () => void; onStats: () => void; onStore: () => void }) {
+function TopIcons(props: {
+  balance: number;
+  streak: number;
+  account: Account;
+  onHowTo: () => void;
+  onStats: () => void;
+  onStore: () => void;
+  onAccount: () => void;
+}) {
   return (
     <div className="flex items-center justify-between text-sm">
       <span title="Current streak" aria-label={`Streak ${props.streak} days`}>
@@ -161,6 +231,11 @@ function TopIcons(props: { balance: number; streak: number; onHowTo: () => void;
         <IconButton label={`Store, ${props.balance} lifelines`} onClick={props.onStore}>
           💡 {props.balance}
         </IconButton>
+        {props.account.enabled && (
+          <IconButton label={props.account.anonymous ? "Create account or sign in" : "Your account"} onClick={props.onAccount}>
+            {props.account.anonymous ? "👤" : "✅"}
+          </IconButton>
+        )}
       </div>
     </div>
   );
@@ -483,7 +558,19 @@ function CaseFileScreen({ result, onNext }: { result: ResultResponse; onNext: ()
 
 /* --------------------------------- Results -------------------------------- */
 
-function Results({ result, onCaseFile, onHome }: { result: ResultResponse; onCaseFile: () => void; onHome: () => void }) {
+function Results({
+  result,
+  account,
+  onCaseFile,
+  onHome,
+  onAccount,
+}: {
+  result: ResultResponse;
+  account: Account;
+  onCaseFile: () => void;
+  onHome: () => void;
+  onAccount: () => void;
+}) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
@@ -541,6 +628,14 @@ function Results({ result, onCaseFile, onHome }: { result: ResultResponse; onCas
       <button onClick={share} className="rounded-md bg-string py-4 font-semibold">
         {copied ? "Copied" : "Share"}
       </button>
+      {account.enabled && account.anonymous && (
+        <button onClick={onAccount} className="rounded-md border border-manila-dark/50 bg-board-2 p-4 text-left">
+          <span className="font-type font-bold">Save your streak</span>
+          <span className="mt-1 block text-sm text-muted">
+            Create a free account to keep your streak and stats, and play on any device.
+          </span>
+        </button>
+      )}
       <Countdown ms={result.msUntilNext} className="text-center text-sm text-muted" />
       <div className="flex gap-2">
         <button onClick={onCaseFile} className="flex-1 rounded-md bg-board-2 py-3">
@@ -566,12 +661,25 @@ function Modal({ children, onClose }: { children: React.ReactNode; onClose: () =
   );
 }
 
-function StoreModal({ balance, onClose }: { balance: number; onClose: () => void }) {
+function StoreModal({
+  balance,
+  account,
+  onClose,
+  onNeedAccount,
+}: {
+  balance: number;
+  account: Account;
+  onClose: () => void;
+  onNeedAccount: () => void;
+}) {
   const [msg, setMsg] = useState<string | null>(null);
+  const needsAccount = account.enabled && account.anonymous;
   async function buy(product: string) {
+    if (needsAccount) return onNeedAccount();
     try {
       await api("/api/store/checkout", { product });
-    } catch {
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "account_required") return onNeedAccount();
       setMsg("Payments aren't set up yet.");
     }
   }
@@ -584,6 +692,7 @@ function StoreModal({ balance, onClose }: { balance: number; onClose: () => void
     <Modal onClose={onClose}>
       <p className="font-type text-xl font-bold">Lifelines: {balance}</p>
       <p className="mt-1 text-sm text-muted">You get 2 free each day (up to 4). Paid help shows as 💡 in your share result.</p>
+      {needsAccount && <p className="mt-2 text-sm">Buying needs a free account, so your purchases are safe on any device.</p>}
       <div className="mt-4 flex flex-col gap-2">
         {packs.map(([id, name, price]) => (
           <button key={id} onClick={() => buy(id)} className="flex justify-between rounded bg-board-2 px-4 py-3">

@@ -1,19 +1,19 @@
 // Final result, stats and the case file. Only once the play is finished.
 import { solvedCount } from "@/lib/game";
-import { gameError, json, loadCtx } from "@/lib/server/actions";
+import { apiError, json, loadCtx, route } from "@/lib/server/actions";
 import { store } from "@/lib/server/store";
 import { playView } from "@/lib/server/view";
 import { shareText } from "@/lib/share";
-import { computeCaseStats, funnel, gotThisFarPct, percentile, titleFor } from "@/lib/stats";
+import { funnel, gotThisFarPct, percentile, titleFor } from "@/lib/stats";
 import { msUntilNextCase } from "@/lib/time";
 
-export async function GET(req: Request) {
+export const GET = route(async (req: Request) => {
   const ctx = await loadCtx();
   if (ctx instanceof Response) return ctx;
   const { c, play, player } = ctx;
-  if (play.status === "in_progress") return gameError("not_finished");
+  if (play.status === "in_progress") return apiError("not_finished");
 
-  const stats = computeCaseStats(await store.playsForCase(c.id));
+  const stats = await store.caseStats(c.id);
   const closed = play.status === "closed";
   const solved = solvedCount(play);
   const gotThisFar = gotThisFarPct(stats, closed ? 6 : solved);
@@ -35,4 +35,4 @@ export async function GET(req: Request) {
     caseFile: c.case_file,
     msUntilNext: msUntilNextCase(),
   });
-}
+});

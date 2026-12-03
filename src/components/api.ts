@@ -1,14 +1,17 @@
 import type { PlayView } from "@/lib/server/view";
 import type { CaseFile } from "@/lib/types";
 import type { FunnelRow } from "@/lib/stats";
+import type { Account } from "@/lib/server/session";
+import { ensureSession } from "./supabase";
 
-export type { PlayView };
+export type { PlayView, Account };
 
 export interface TodayResponse {
   date: string;
   msUntilNext: number;
   lifelineBalance: number;
   streak: number;
+  account: Account;
   caseNumber: number | null;
   play: PlayView | null;
 }
@@ -50,7 +53,8 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T>(path: string, body?: unknown): Promise<T> {
+export async function api<T>(path: string, body?: unknown, retried = false): Promise<T> {
+  await ensureSession();
   const res = await fetch(path, {
     method: body === undefined ? "GET" : "POST",
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
@@ -58,6 +62,8 @@ export async function api<T>(path: string, body?: unknown): Promise<T> {
     cache: "no-store",
   });
   const data = await res.json().catch(() => ({}));
+  // Session expired or was cleared: get a fresh one and try once more.
+  if (res.status === 401 && data.error === "no_session" && !retried) return api<T>(path, body, true);
   if (!res.ok) throw new ApiError(data.error ?? "error", res.status);
   return data as T;
 }

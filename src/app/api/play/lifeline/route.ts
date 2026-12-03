@@ -1,17 +1,16 @@
 // Spends a lifeline: "hunch" removes two wrong answers, "heart" adds a heart after the last one is lost.
 import { extraHeart, hunch } from "@/lib/game";
-import { commit, gameError, json, loadCtx, readBody, unwrap } from "@/lib/server/actions";
+import { apiError, commit, json, loadCtx, readBody, route, unwrap } from "@/lib/server/actions";
 
-export async function POST(req: Request) {
+export const POST = route(async (req: Request) => {
   const { type } = await readBody(req);
-  if (type !== "hunch" && type !== "heart") return gameError("bad_request");
+  if (type !== "hunch" && type !== "heart") return apiError("bad_request");
   const ctx = await loadCtx();
   if (ctx instanceof Response) return ctx;
-  if (ctx.player.lifelineBalance < 1) return gameError("no_lifelines");
 
   const next = type === "hunch" ? unwrap(hunch(ctx.play, ctx.c)) : unwrap(extraHeart(ctx.play));
   if (next instanceof Response) return next;
   const play = "play" in next ? next.play : next;
-  ctx.player.lifelineBalance -= 1;
-  return json(await commit(ctx, play, { type: "lifeline", value: type }));
-}
+  const view = await commit(ctx, play, { type: "lifeline", value: type }, 1);
+  return view instanceof Response ? view : json(view);
+});

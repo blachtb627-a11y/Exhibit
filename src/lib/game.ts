@@ -42,6 +42,7 @@ export function newPlay(id: string, playerId: string, caseId: string, isArchive:
     questions: [emptyProgress()],
     lifelinesUsed: 0,
     score: 0,
+    version: 0,
   };
 }
 

@@ -78,6 +78,7 @@ export interface Play {
   questions: QuestionProgress[];
   lifelinesUsed: number;
   score: number;
+  version: number; // optimistic lock: bumped on every save
 }
 
 export interface Player {
