@@ -28,7 +28,7 @@
     {
       "key": "what",
       "prompt": "What happened?",
-      "options": ["Bank robbery", "Safe deposit burglary", "Art theft", "Insurance fraud", "Armored truck robbery"],
+      "options": ["Bank robbery", "Safe deposit burglary", "Art theft", "Insurance fraud", "Armored truck robbery", "Kidnapping for ransom"],
       "correct_index": 1,
       "exhibits": [
         { "label": "A", "type": "report", "text": "Nobody realised anything was wrong until staff came back after a long holiday weekend." },
@@ -40,7 +40,7 @@
     {
       "key": "who",
       "prompt": "Who did it?",
-      "options": ["An insider employee", "A gang of older career criminals", "A lone teenager", "A corrupt security guard", "A rival dealer"],
+      "options": ["An insider employee", "A gang of older career criminals", "A lone teenager", "A corrupt security guard", "A rival dealer", "A disgruntled former tenant"],
       "correct_index": 1,
       "exhibits": [
         { "label": "A", "type": "report", "text": "Whoever did it was patient. They worked through the night and came back a second time." },
@@ -52,7 +52,7 @@
     {
       "key": "how",
       "prompt": "How did they pull it off?",
-      "options": ["Picked the vault lock", "Posed as police officers", "Drilled through the vault wall", "Tunnelled in from next door", "Bribed a guard for the code"],
+      "options": ["Picked the vault lock", "Posed as police officers", "Drilled through the vault wall", "Tunnelled in from next door", "Bribed a guard for the code", "Hid inside before closing"],
       "correct_index": 2,
       "exhibits": [
         { "label": "A", "type": "report", "text": "The vault door itself showed no sign of being forced." },
@@ -64,7 +64,7 @@
     {
       "key": "why",
       "prompt": "Why did they do it?",
-      "options": ["Gambling debts", "Revenge on the owners", "To fund a business", "One last big score before retiring", "To prove the vault could be beaten"],
+      "options": ["Gambling debts", "Revenge on the owners", "To fund a business", "One last big score before retiring", "To prove the vault could be beaten", "Paid to do it by a crime boss"],
       "correct_index": 3,
       "exhibits": [
         { "label": "A", "type": "report", "text": "None of the men were known to be desperate for money at the time." },
@@ -76,7 +76,7 @@
     {
       "key": "caught",
       "prompt": "How were they caught?",
-      "options": ["Pawning a stolen ring", "The getaway car", "A paid informant", "Fingerprints on a tool", "One of them confessed"],
+      "options": ["Pawning a stolen ring", "The getaway car", "A paid informant", "Fingerprints on a tool", "One of them confessed", "Caught in the act by a patrol"],
       "correct_index": 1,
       "exhibits": [
         { "label": "A", "type": "report", "text": "The gang was careful inside the building and left almost no forensic trace." },
@@ -88,7 +88,7 @@
     {
       "key": "ending",
       "prompt": "How did it end?",
-      "options": ["Life sentences", "Prison terms of a few years", "Acquitted at trial", "Escaped abroad", "Died before trial"],
+      "options": ["Life sentences", "Prison terms of a few years", "Acquitted at trial", "Escaped abroad", "Died before trial", "Charges were dropped"],
       "correct_index": 1,
       "exhibits": [
         { "label": "A", "type": "report", "text": "Most of the gang ended up pleading guilty." },

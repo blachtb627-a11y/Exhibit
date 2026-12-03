@@ -44,7 +44,7 @@ test("D needs C first", () => {
 test("wrong pick costs a heart and 100 points, never below 0", () => {
   let p = start();
   p = must(answer(p, c, wrong(p))).play;
-  assert.equal(p.hearts, 3);
+  assert.equal(p.hearts, 2);
   assert.equal(must(answer(p, c, right(p))).points, 900);
   // can't pick the same wrong option twice
   assert.equal(answer(must(answer(start(), c, wrong(start()))).play, c, wrong(start())).ok, false);
@@ -53,7 +53,7 @@ test("wrong pick costs a heart and 100 points, never below 0", () => {
 test("out of hearts: extra heart (max 2) or give up -> cold", () => {
   let p = start();
   const opts = c.questions[0].options.map((_, i) => i).filter((i) => i !== right(p));
-  for (const o of opts.slice(0, 4)) p = must(answer(p, c, o)).play;
+  for (const o of opts.slice(0, 3)) p = must(answer(p, c, o)).play;
   assert.equal(p.hearts, 0);
   assert.equal(answer(p, c, right(p)).ok, false);
   p = must(extraHeart(p));
@@ -64,11 +64,12 @@ test("out of hearts: extra heart (max 2) or give up -> cold", () => {
   assert.deepEqual(questionMarkers(cold), ["failed", "unreached", "unreached", "unreached", "unreached", "unreached"]);
 });
 
-test("hunch removes 2 wrong answers, never the right one", () => {
+test("hunch removes 2 wrong answers, never the right one, for 2 lifelines", () => {
   for (let seed = 0; seed < 5; seed++) {
     const r = must(hunch(start(), c, (n) => seed % n));
     assert.equal(r.removed.length, 2);
     assert.ok(!r.removed.includes(right(start())));
+    assert.equal(r.play.lifelinesUsed, 2, "a hunch costs 2 lifelines");
   }
 });
 

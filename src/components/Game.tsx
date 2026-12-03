@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { HUNCH_COST, START_HEARTS } from "@/lib/game";
 import AccountModal from "./AccountModal";
 import { api, ApiError, type Account, type AnswerResponse, type MyStats, type PlayView, type ResultResponse, type TodayResponse } from "./api";
 
@@ -272,9 +273,10 @@ function Countdown({ ms, prefix = "Next case in ", className }: { ms: number; pr
 
 function HowTo({ onDone }: { onDone: () => void }) {
   const cards = [
-    ["6 questions", "What happened, who did it, how, why, how they were caught, and how it ended."],
+    ["6 questions", "What happened, who did it, how, why, how they were caught, and how it ended. Each has 6 possible answers."],
     ["Exhibits", "A is free. B is free but drops the question from 1000 to 600 points. C and D cost a lifeline and keep 1000."],
-    ["4 hearts", "Each wrong answer costs a heart and 100 points. Run out and the case goes cold."],
+    [`${START_HEARTS} hearts`, "Each wrong answer costs a heart and 100 points. Run out and the case goes cold."],
+    ["Hunch", `Stuck? A hunch crosses out 2 wrong answers for ${HUNCH_COST} lifelines.`],
   ];
   return (
     <div className="flex min-h-[80vh] flex-col justify-center gap-4">
@@ -352,7 +354,7 @@ function CaseScreen(props: {
   }
 
   async function lifeline(type: "hunch" | "heart") {
-    if (view.lifelineBalance < 1) return props.onStore();
+    if (view.lifelineBalance < (type === "hunch" ? HUNCH_COST : 1)) return props.onStore();
     const v = await run(() => api<PlayView>("/api/play/lifeline", { type }));
     if (v) setView(v);
   }
@@ -475,7 +477,7 @@ function CaseScreen(props: {
           onClick={() => lifeline("hunch")}
           className="min-h-10 rounded bg-board px-3 disabled:opacity-40"
         >
-          Hunch: remove 2
+          Hunch: cross out 2 for 💡{HUNCH_COST}
         </button>
       </div>
 

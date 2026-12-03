@@ -11,6 +11,7 @@
 //  - The case file (shown after the case ends) is not checked.
 
 import type { CaseData } from "./types";
+import { OPTION_COUNT } from "./game";
 
 export type Severity = "error" | "warning";
 
@@ -120,8 +121,8 @@ export function checkCaseShape(c: CaseData): string[] {
   c.questions.forEach((q, i) => {
     const qn = `Q${i + 1}`;
     if (q.key !== keys[i]) problems.push(`${qn}: key should be "${keys[i]}", found "${q.key}"`);
-    if (q.options.length < 4 || q.options.length > 6)
-      problems.push(`${qn}: needs 4-6 options, found ${q.options.length}`);
+    if (q.options.length !== OPTION_COUNT)
+      problems.push(`${qn}: needs ${OPTION_COUNT} options, found ${q.options.length}`);
     if (q.correct_index < 0 || q.correct_index >= q.options.length)
       problems.push(`${qn}: correct_index out of range`);
     const labels = q.exhibits.map((e) => e.label).join("");

@@ -2,11 +2,14 @@
 
 import type { CaseData, ExhibitLabel, Play, QuestionProgress } from "./types";
 
-export const START_HEARTS = 4;
+export const START_HEARTS = 3;
 export const MAX_EXTRA_HEARTS = 2;
 export const FULL_POINTS = 1000;
 export const REDUCED_POINTS = 600;
 export const WRONG_PENALTY = 100;
+/** Lifelines a hunch costs. Lifelines are what players buy, so this is the paid shortcut. */
+export const HUNCH_COST = 2;
+export const OPTION_COUNT = 6;
 
 export type GameError =
   | "finished"
@@ -117,7 +120,7 @@ export function answer(play: Play, c: CaseData, option: number): Result<{ play: 
   return ok({ play: next, correct: true, points });
 }
 
-/** Removes two wrong, still-available answers. `pick` chooses randomly (injectable for tests). */
+/** Removes two wrong, still-available answers. Caller charges HUNCH_COST lifelines. `pick` chooses randomly (injectable for tests). */
 export function hunch(
   play: Play,
   c: CaseData,
@@ -138,7 +141,7 @@ export function hunch(
   }
   const next = clone(play);
   next.questions[next.current].hunchRemoved = removed.sort((a, b) => a - b);
-  next.lifelinesUsed += 1;
+  next.lifelinesUsed += HUNCH_COST;
   return ok({ play: next, removed });
 }
 
