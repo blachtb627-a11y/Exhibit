@@ -147,7 +147,59 @@ for (const [kind, make] of stores) {
     await s.recordPurchase({ ...buy, paymentId: `${paymentId}-pack`, product: "case_files_1", lifelines: 0 });
     assert.deepEqual((await s.ownedProducts(id)).sort(), ["case_files_1", "lifelines_small"]);
   });
+
+  test(`${kind}: a refund or chargeback takes the purchase back`, async () => {
+    const s = make();
+    const id = await newUserId(k);
+    await s.getOrCreatePlayer(id);
+    const pi = `pi_test_${crypto.randomUUID()}`;
+    await s.recordPurchase({ playerId: id, paymentId: `cs_${pi}`, product: "case_files_1", amountCents: 499, lifelines: 0, paymentIntent: pi });
+    const pi2 = `pi_test_${crypto.randomUUID()}`;
+    await s.recordPurchase({ playerId: id, paymentId: `cs_${pi2}`, product: "lifelines_small", amountCents: 99, lifelines: 5, paymentIntent: pi2 });
+    assert.equal(await s.adjustLifelines(id, -3), 2, "spent 3 of the 5");
+
+    assert.equal(await s.revokePurchase(pi), 1);
+    assert.deepEqual(await s.ownedProducts(id), ["lifelines_small"], "Case Files no longer owned");
+    assert.equal(await s.revokePurchase(pi), 0, "a repeat event does nothing");
+
+    assert.equal(await s.revokePurchase(pi2), 1);
+    assert.equal(await s.adjustLifelines(id, 0), 0, "takes back what's left, never below zero");
+  });
 }
+
+test("fulfil only grants paid, full-price sessions for the right player", async () => {
+  const { fulfil } = await import("../src/lib/server/payments");
+  const base = {
+    id: "cs_test_fulfil",
+    url: null,
+    payment_status: "paid" as const,
+    amount_total: 499,
+    currency: "usd",
+    payment_intent: "pi_test_fulfil",
+    client_reference_id: "p1",
+    metadata: { player_id: "p1", product: "case_files_1" },
+  };
+  assert.equal(await fulfil({ ...base, id: "cs_a", payment_status: "unpaid" }), null, "unpaid");
+  assert.equal(await fulfil({ ...base, id: "cs_b", amount_total: 1 }), null, "underpaid");
+  assert.equal(await fulfil({ ...base, id: "cs_c", currency: "eur" }), null, "wrong currency");
+  assert.equal(await fulfil({ ...base, id: "cs_d", client_reference_id: "p2" }), null, "player mismatch");
+  assert.equal(await fulfil({ ...base, id: "cs_e", metadata: { player_id: "p1", product: "free_stuff" } }), null, "unknown product");
+});
+
+test("fake payments are never on in the live deployment", async () => {
+  const { fakePayments } = await import("../src/lib/server/payments");
+  const saved = { ...process.env };
+  try {
+    delete process.env.STRIPE_SECRET_KEY;
+    process.env.EXHIBIT_FAKE_PAYMENTS = "1";
+    process.env.VERCEL_ENV = "production";
+    assert.equal(fakePayments(), false);
+    delete process.env.VERCEL_ENV;
+    assert.equal(fakePayments(), true);
+  } finally {
+    process.env = saved;
+  }
+});
 
 test("stripe webhook signatures: genuine, tampered, stale", () => {
   const secret = "whsec_test";

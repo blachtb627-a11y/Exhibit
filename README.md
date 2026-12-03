@@ -101,7 +101,9 @@ A one-time purchase ($4.99, set in `src/lib/products.ts`) unlocks a pack of 15 c
 Checkout uses Stripe Checkout through its REST API. Prices come from the server, never the browser.
 
 1. In Stripe, copy the secret key into Vercel as `STRIPE_SECRET_KEY` (sensitive). Use a test key (`sk_test_...`) first.
-2. In Stripe, **Developers > Webhooks > Add endpoint**: `https://<your-domain>/api/stripe/webhook`, events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Put its signing secret in Vercel as `STRIPE_WEBHOOK_SECRET`.
+2. In Stripe, **Developers > Webhooks > Add endpoint**: `https://<your-domain>/api/stripe/webhook`, events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `charge.refunded` and `charge.dispute.created`. Put its signing secret in Vercel as `STRIPE_WEBHOOK_SECRET`.
+   - A full refund or a chargeback revokes the purchase: Case Files stop being owned and bought lifelines are taken back (never below zero). Partial refunds keep it.
+   - A purchase only counts if Stripe says it was paid, in USD, at the full price, by the player who started it. `EXHIBIT_FAKE_PAYMENTS` is ignored on the live Vercel deployment.
 3. Redeploy. Buy something with Stripe's test card `4242 4242 4242 4242`, then switch to live keys.
 
 A purchase is recorded when Stripe calls the webhook or when the player lands back on the site, whichever comes first. Each payment is only counted once, so lifelines can't be added twice.

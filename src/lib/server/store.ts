@@ -44,6 +44,12 @@ export interface Store {
    * Returns false if this payment was already recorded (webhook and return page both call it).
    */
   recordPurchase(x: Purchase): Promise<boolean>;
+  /**
+   * After a full refund or a chargeback: the purchase stops counting as owned
+   * and its lifelines are taken back (never below zero). Returns how many
+   * purchases were revoked; repeats are no-ops.
+   */
+  revokePurchase(paymentIntent: string): Promise<number>;
 }
 
 export interface Purchase {
@@ -52,13 +58,15 @@ export interface Purchase {
   product: string;
   amountCents: number;
   lifelines: number;
+  /** Stripe payment intent, used to match refunds and disputes. */
+  paymentIntent?: string | null;
 }
 
 export class MemoryStore implements Store {
   players = new Map<string, Player>();
   plays = new Map<string, Play>();
   events: PlayEvent[] = [];
-  purchases: Purchase[] = [];
+  purchases: (Purchase & { revoked?: boolean })[] = [];
 
   private key(playerId: string, caseId: string, archive = false) {
     return `${playerId}|${caseId}|${archive ? "archive" : "daily"}`;
@@ -136,13 +144,24 @@ export class MemoryStore implements Store {
     return moved;
   }
   async ownedProducts(playerId: string) {
-    return this.purchases.filter((x) => x.playerId === playerId).map((x) => x.product);
+    return this.purchases.filter((x) => x.playerId === playerId && !x.revoked).map((x) => x.product);
   }
   async recordPurchase(x: Purchase) {
     if (this.purchases.some((y) => y.paymentId === x.paymentId)) return false;
     this.purchases.push({ ...x });
     if (x.lifelines > 0) await this.adjustLifelines(x.playerId, x.lifelines);
     return true;
+  }
+  async revokePurchase(paymentIntent: string) {
+    let n = 0;
+    for (const x of this.purchases) {
+      if (x.paymentIntent !== paymentIntent || x.revoked) continue;
+      x.revoked = true;
+      n++;
+      const p = this.players.get(x.playerId);
+      if (p && x.lifelines > 0) p.lifelineBalance = Math.max(0, p.lifelineBalance - x.lifelines);
+    }
+    return n;
   }
 }
 

@@ -16,10 +16,16 @@ export function stripeConfigured(): boolean {
   return Boolean(process.env.STRIPE_SECRET_KEY);
 }
 
-/** Testing only: with no Stripe key, purchases are granted without paying. Never set in production. */
+/**
+ * Testing only: with no Stripe key, purchases are granted without paying.
+ * Ignored on the live Vercel deployment, even if someone sets it there.
+ */
 export function fakePayments(): boolean {
+  if (process.env.VERCEL_ENV === "production") return false;
   return !stripeConfigured() && process.env.EXHIBIT_FAKE_PAYMENTS === "1";
 }
+
+const CURRENCY = "usd";
 
 async function stripe<T>(path: string, form?: Record<string, string>): Promise<T> {
   const res = await fetch(`${API}${path}`, {
@@ -41,6 +47,8 @@ export interface CheckoutSession {
   url: string | null;
   payment_status: "paid" | "unpaid" | "no_payment_required";
   amount_total: number | null;
+  currency: string | null;
+  payment_intent: string | null;
   client_reference_id: string | null;
   metadata: Record<string, string>;
 }
@@ -60,7 +68,7 @@ export async function createCheckout(opts: {
     "metadata[player_id]": playerId,
     "metadata[product]": product.id,
     "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
+    "line_items[0][price_data][currency]": CURRENCY,
     "line_items[0][price_data][unit_amount]": String(product.priceCents),
     "line_items[0][price_data][product_data][name]": product.name,
   };
@@ -81,14 +89,35 @@ export async function fulfil(s: CheckoutSession): Promise<Product | null> {
   const product = getProduct(s.metadata?.product);
   const playerId = s.metadata?.player_id;
   if (!product || !playerId || playerId !== s.client_reference_id) return null;
+  // Only grant what was actually paid for, at the full price.
+  if (s.currency !== CURRENCY || s.amount_total === null || s.amount_total < product.priceCents) return null;
   await store.recordPurchase({
     playerId,
     paymentId: s.id,
     product: product.id,
-    amountCents: s.amount_total ?? product.priceCents,
+    amountCents: s.amount_total,
     lifelines: product.lifelines,
+    paymentIntent: s.payment_intent,
   });
   return product;
+}
+
+/** A charge (refund events) or a dispute (chargebacks): both name the payment intent. */
+export interface ChargeOrDispute {
+  object: "charge" | "dispute";
+  payment_intent: string | null;
+  /** On a charge: true once the whole amount has been refunded. */
+  refunded?: boolean;
+}
+
+/**
+ * Takes back a purchase after a full refund or when a chargeback is opened.
+ * Partial refunds keep the purchase. Returns how many purchases were revoked.
+ */
+export async function revoke(o: ChargeOrDispute): Promise<number> {
+  if (!o.payment_intent) return 0;
+  if (o.object === "charge" && !o.refunded) return 0;
+  return store.revokePurchase(o.payment_intent);
 }
 
 /**

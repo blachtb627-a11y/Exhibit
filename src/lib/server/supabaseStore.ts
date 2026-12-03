@@ -196,7 +196,12 @@ export class SupabaseStore implements Store {
 
   async ownedProducts(playerId: string) {
     const rows = check(
-      await this.db.from("purchases").select("product").eq("player_id", playerId).returns<{ product: string }[]>(),
+      await this.db
+        .from("purchases")
+        .select("product")
+        .eq("player_id", playerId)
+        .is("revoked_at", null)
+        .returns<{ product: string }[]>(),
       "purchases",
     );
     return (rows ?? []).map((r) => r.product);
@@ -210,8 +215,16 @@ export class SupabaseStore implements Store {
         p_product: x.product,
         p_amount_cents: x.amountCents,
         p_lifelines: x.lifelines,
+        p_payment_intent: x.paymentIntent ?? null,
       }),
       "record purchase",
     ) as boolean;
+  }
+
+  async revokePurchase(paymentIntent: string) {
+    return check(
+      await this.db.rpc("revoke_purchase", { p_payment_intent: paymentIntent }),
+      "revoke purchase",
+    ) as number;
   }
 }
