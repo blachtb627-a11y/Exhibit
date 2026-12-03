@@ -57,6 +57,8 @@ How it's kept safe:
 
 ### Setting up the hosted Supabase project
 
+The project **Exhibit** (`gygiankccnvwzffeaqax`, US East, URL `https://gygiankccnvwzffeaqax.supabase.co`) exists and has the schema from `supabase/migrations/` applied. Steps 1 and 2 below are done; 3 onwards are dashboard settings still to do.
+
 1. Create a project (US East suits a game whose day starts at US Eastern midnight).
 2. Apply the schema: `npx supabase link --project-ref <ref>` then `npx supabase db push` (or paste `supabase/migrations/*.sql` into the SQL editor).
 3. **Authentication > Sign In / Providers**: turn on **Allow anonymous sign-ins** and **Allow manual linking**. Keep **Confirm email** on.
@@ -116,7 +118,7 @@ scripts/check-cases.ts  CLI for the checker
 
 ## Not built yet
 
-- **Hosted Supabase project**: everything is tested against local Supabase; the real project still needs creating and configuring (see above).
+- **Hosted Supabase project**: created with the schema applied; the dashboard auth settings, email service and keys in the hosting environment are still to do (see above).
 - **Payments**: `/api/store/checkout` requires an account, then returns 501. Needs Stripe Checkout, Billing and a webhook (the `purchases` table is ready).
 - Archive, settings screen, admin page, rate limiting, analytics, PWA/offline.
 - The sample case (`case-0001`) is a **draft**: facts need checking and it needs 2+ sources before it can be scheduled.
