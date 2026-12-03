@@ -1,0 +1,264 @@
+{
+  "id": "file-08",
+  "number": 8,
+  "publish_date": "",
+  "title": "The Scream Goes Missing",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "The Scream",
+    "Scream",
+    "Munch",
+    "Edvard",
+    "Oslo",
+    "Norway",
+    "Norwegian",
+    "National Gallery",
+    "Lillehammer",
+    "1994",
+    "1996",
+    "Olympics",
+    "Olympic",
+    "Pål Enger",
+    "Enger",
+    "Charley Hill",
+    "Charles Hill",
+    "Getty",
+    "Åsgårdstrand",
+    "Asgardstrand",
+    "Vampire",
+    "Vålerenga",
+    "Scotland Yard"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A royal tomb was robbed",
+        "A sculpture was smashed",
+        "A famous painting was stolen from a gallery",
+        "A forgery was sold at auction",
+        "A collector's home was burgled",
+        "A gallery was set on fire"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Staff arrived early to find an empty space on a wall upstairs."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "A ransom demand soon followed, and the owners refused to pay."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The thieves left a note mocking the gallery's security."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The missing item showed one of the most recognisable images in the world."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "An art student",
+        "A local thief who had once played top-level football",
+        "A security guard",
+        "An international gang",
+        "A rival museum",
+        "Protesters wanting publicity"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Security cameras caught two men, but the picture was too blurry to identify them."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "A campaign group hinted it could help get the item back, but that turned out to be a red herring."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The main suspect had stolen another work by the same artist years before."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "As a young man he had been a professional footballer."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they pull it off?",
+      "options": [
+        "Climbed a ladder and smashed a window",
+        "Hid in the gallery overnight",
+        "Tunnelled in from next door",
+        "Swapped it during restoration",
+        "Walked out among tourists",
+        "Posed as cleaners"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The whole thing took less than a minute."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Nobody had come in through the front door."
+        },
+        {
+          "label": "C",
+          "type": "observation",
+          "text": "A ladder was still leaning against the outside wall, under a smashed window."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The thieves cut the wire holding the item and slid it out through the window."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "What did they want?",
+      "options": [
+        "To sell it to a private collector",
+        "To make a political statement",
+        "To prove the security was weak",
+        "Revenge on the artist's family",
+        "To claim the insurance",
+        "Money for its return"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The thieves didn't try to sell it on the open market."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Contact was made through middlemen weeks later."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "A large sum was demanded for its safe return."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The gallery publicly refused to pay."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How did it come back?",
+      "options": [
+        "A fingerprint on the ladder",
+        "A tip from a jealous girlfriend",
+        "Customs found it at an airport",
+        "One thief bragged on television",
+        "An undercover detective posed as a buyer",
+        "A cleaner found it in a cupboard"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Police in the country got help from detectives abroad."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "A buyer claiming to represent a famous museum overseas appeared, ready to pay."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The buyer was actually a police officer in disguise."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The item was handed over at a seaside hotel, undamaged."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Life sentences",
+        "The painting was destroyed",
+        "The thieves were never found",
+        "Convictions were overturned on appeal",
+        "The gallery paid the ransom",
+        "They were deported"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Several men were convicted, and the main suspect got one of the longest theft sentences the country had seen."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "On appeal, the way the evidence was gathered became the issue."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The undercover officers had entered the country under false names."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Key evidence was ruled out, and the convictions fell apart."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The theft of The Scream, Oslo, 1994",
+    "story": "On 12 February 1994, the morning the Lillehammer Winter Olympics opened, two men put a ladder against Norway's National Gallery in Oslo, smashed a window and took Edvard Munch's The Scream in under a minute, leaving a note mocking the security. A ransom of about $1 million was demanded, and the gallery refused. Norwegian police worked with Scotland Yard's art squad: detective Charley Hill posed as a buyer from the Getty Museum. In May 1994 the painting was recovered undamaged at a hotel in the seaside town of Åsgårdstrand. Pål Enger, a former professional footballer who had stolen Munch's Vampire in 1988, was convicted in 1996 and given six years and three months.",
+    "what_next": "On appeal, the thieves were freed on legal grounds because the British undercover officers had entered Norway using false identities. Enger died in 2024. Another version of The Scream was stolen from the Munch Museum in 2004 and recovered in 2006.",
+    "sources": [
+      {
+        "title": "History.com: The Scream recovered",
+        "url": "https://www.history.com/this-day-in-history/may-7/the-scream-recovered"
+      },
+      {
+        "title": "Irish Times: Detective who found Munch's Scream dies",
+        "url": "https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569"
+      },
+      {
+        "title": "Spokesman-Review (AP): Scream thief gets six-year sentence",
+        "url": "https://www.spokesman.com/stories/1996/jan/18/scream-thief-gets-six-year-sentence-in-norway/"
+      }
+    ]
+  }
+}

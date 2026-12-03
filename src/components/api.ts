@@ -47,6 +47,41 @@ export interface MyStats {
   lifelineBalance: number;
 }
 
+export interface PackCase {
+  id: string;
+  number: number;
+  status: "new" | "in_progress" | "closed" | "cold";
+  score: number;
+  title: string | null;
+}
+
+export interface PackInfo {
+  id: string;
+  product: string;
+  name: string;
+  subtitle: string;
+  priceCents: number;
+  caseCount: number;
+  owned: boolean;
+  cases: PackCase[];
+}
+
+export interface PacksResponse {
+  account: Account;
+  paymentsEnabled: boolean;
+  packs: PackInfo[];
+}
+
+/** Starts a purchase: sends the player to Stripe, or (testing) grants it at once. */
+export async function checkout(product: string): Promise<"redirected" | "granted"> {
+  const r = await api<{ url?: string; granted?: string }>("/api/store/checkout", { product });
+  if (r.url) {
+    location.href = r.url;
+    return "redirected";
+  }
+  return "granted";
+}
+
 export class ApiError extends Error {
   constructor(public code: string, public status: number) {
     super(code);

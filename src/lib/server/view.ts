@@ -18,6 +18,8 @@ export interface QuestionView {
 
 export interface PlayView {
   caseNumber: number;
+  /** Case Files case id, or null for the daily case. */
+  caseId: string | null;
   status: Play["status"];
   hearts: number;
   totalHearts: number;
@@ -53,6 +55,7 @@ export function playView(c: CaseData, play: Play, player: Player): PlayView {
   }
   return {
     caseNumber: c.number,
+    caseId: c.pack ? c.id : null,
     status: play.status,
     hearts: play.hearts,
     totalHearts: START_HEARTS + play.extraHearts,

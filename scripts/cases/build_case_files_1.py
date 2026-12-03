@@ -1,0 +1,47 @@
+# Builds src/content/packs/case-files-1/file-NN.json from the source text in
+# case_files_1_part1.py and case_files_1_part2.py. Run from the repo root:
+#   python3 scripts/cases/build_case_files_1.py
+# The correct option is written first in the source; here it is moved to a
+# varied position so players can't learn a pattern.
+import json
+import pathlib
+import sys
+
+here = pathlib.Path(__file__).parent
+sys.path.insert(0, str(here))
+from case_files_1_part1 import CASES as PART1  # noqa: E402
+from case_files_1_part2 import CASES as PART2  # noqa: E402
+
+out = here.parent.parent / "src/content/packs/case-files-1"
+out.mkdir(parents=True, exist_ok=True)
+LABELS = "ABCD"
+
+for n, case in enumerate(PART1 + PART2, start=1):
+    questions = []
+    for qi, (key, prompt, options, exhibits) in enumerate(case["questions"]):
+        assert len(options) == 6, (n, key)
+        assert len(exhibits) == 4, (n, key)
+        pos = (n * 7 + qi * 5) % 6
+        correct, wrong = options[0], options[1:]
+        opts = wrong[:pos] + [correct] + wrong[pos:]
+        questions.append({
+            "key": key,
+            "prompt": prompt,
+            "options": opts,
+            "correct_index": pos,
+            "exhibits": [{"label": LABELS[i], "type": t, "text": text} for i, (t, text) in enumerate(exhibits)],
+        })
+    data = {
+        "id": f"file-{n:02d}",
+        "number": n,
+        "publish_date": "",
+        "title": case["title"],
+        "difficulty": case["difficulty"],
+        "status": "live",
+        "search_terms": case["search_terms"],
+        "questions": questions,
+        "case_file": case["case_file"],
+    }
+    path = out / f"file-{n:02d}.json"
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    print(path.relative_to(here.parent.parent))

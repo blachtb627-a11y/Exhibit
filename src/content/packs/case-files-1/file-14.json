@@ -1,0 +1,261 @@
+{
+  "id": "file-14",
+  "number": 14,
+  "publish_date": "",
+  "title": "The Treasure Room",
+  "difficulty": 3,
+  "status": "live",
+  "search_terms": [
+    "Dresden",
+    "Green Vault",
+    "Grünes Gewölbe",
+    "Gruenes Gewoelbe",
+    "Saxony",
+    "Germany",
+    "German",
+    "Berlin",
+    "Remmo",
+    "2019",
+    "2020",
+    "2023",
+    "Big Maple Leaf",
+    "Maple Leaf",
+    "Bode",
+    "Augustus",
+    "Audi",
+    "Residenzschloss",
+    "Neukölln",
+    "Neukolln"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A bank vault was robbed",
+        "A giant gold coin was stolen",
+        "Royal jewels were stolen from a museum",
+        "A church treasury was looted",
+        "A palace was set on fire",
+        "A diamond dealer was robbed"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Before dawn, the area around an old building went dark."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Glass cases had been smashed, and glittering pieces were missing."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The pieces were centuries-old sets of jewels made for a royal court."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Some items were so famous they could never be sold openly."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "Museum guards",
+        "Members of a big crime family",
+        "Art students",
+        "A foreign spy agency",
+        "Climate protesters",
+        "A lone collector"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The thieves wore dark clothes and masks and worked very fast."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "A getaway car was found burning in a car park nearby."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Police later raided homes in another city, hundreds of kilometres away."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Several suspects belonged to the same extended family, already known for another daring museum theft."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they get in?",
+      "options": [
+        "Through a window whose bars they had cut",
+        "Up from a cellar tunnel",
+        "Posing as visitors",
+        "Hiding overnight",
+        "With codes from a guard",
+        "Through the roof"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Just before the break-in, there was a power cut nearby."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Nearby street lights went off."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "A fire had been started in an electrical box under a bridge."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Investigators believe the bars over one window had been cut days earlier, then put back in place."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did they do it?",
+      "options": [
+        "To ransom the jewels back",
+        "As a political protest",
+        "To keep them as trophies",
+        "On orders from a foreign collector",
+        "Revenge on the museum",
+        "To sell the gems and gold"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The same family had earlier stolen a huge gold coin, which police believe was cut up."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Experts feared the pieces would be broken apart so the stones could be sold one by one."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Pieces this famous are almost impossible to sell whole."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Some items have never been seen again."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "A guard confessed",
+        "A tip from an art dealer",
+        "Stones turned up at auction",
+        "They bragged online",
+        "A long investigation ended in mass police raids",
+        "A fingerprint on the axe"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "For months, there were no arrests."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Investigators studied camera footage and traces left at the scene and in the car."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "About a year after the theft, well over a thousand officers took part in early-morning raids."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Several young men from the same family were arrested."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Life sentences",
+        "All were acquitted",
+        "Nothing was ever found",
+        "A plea deal: much of the jewellery came back for shorter sentences",
+        "They escaped abroad",
+        "A ransom was paid"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The trial went on for more than a year."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Partway through, some of the accused agreed to a deal."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "In return for confessions, much of the stolen jewellery was handed back."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Five men got sentences of roughly four to six years; some important pieces are still missing."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Green Vault heist, Dresden, 2019",
+    "story": "Early on 25 November 2019, thieves set fire to an electrical junction box under a bridge near Dresden's Royal Palace, knocking out nearby street lights. They climbed in through a ground-floor window of the Green Vault museum, whose iron grille had been cut in advance, smashed display cases with an axe, and took 21 pieces of 18th-century jewellery set with thousands of diamonds, collected by Augustus the Strong of Saxony. They escaped in an Audi that was later found burning in a car park. About a year later, 1,600 police officers raided properties in Berlin, arresting members of the Remmo crime family, some of whom had already been convicted of stealing the 100kg Big Maple Leaf gold coin from Berlin's Bode Museum in 2017.",
+    "what_next": "In 2023, after a plea deal in which much of the jewellery was returned, five men were sentenced to between four years four months and six years three months; one was acquitted. Some of the most important pieces are still missing.",
+    "sources": [
+      {
+        "title": "Al Jazeera: Five gang members sentenced for Green Vault heist",
+        "url": "https://www.aljazeera.com/news/2023/5/16/german-court-sentences-five-people-over-spectacular-museum-heist"
+      },
+      {
+        "title": "Smithsonian: Five convicted in Green Vault heist",
+        "url": "https://www.smithsonianmag.com/smart-news/five-convicted-green-vault-heist-180982196/"
+      },
+      {
+        "title": "Artnet: A burnt-out car, a bigger gang",
+        "url": "https://news.artnet.com/art-world/dresden-museum-heist-follow-up-1718022"
+      }
+    ]
+  }
+}

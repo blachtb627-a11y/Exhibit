@@ -5,7 +5,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { solvedCount } from "@/lib/game";
 import type { CaseStats } from "@/lib/stats";
 import type { Play, Player, PlayStatus, QuestionProgress } from "@/lib/types";
-import type { PlayEvent, Store } from "./store";
+import type { PlayEvent, Purchase, Store } from "./store";
 
 export function supabaseConfigured(): boolean {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SECRET_KEY);
@@ -125,33 +125,33 @@ export class SupabaseStore implements Store {
     );
   }
 
-  async getDailyPlay(playerId: string, caseId: string) {
+  async getPlay(playerId: string, caseId: string, archive = false) {
     const row = check(
       await this.db
         .from("plays")
         .select("*")
         .eq("player_id", playerId)
         .eq("case_id", caseId)
-        .eq("is_archive", false)
+        .eq("is_archive", archive)
         .maybeSingle<PlayRow>(),
       "get play",
     );
     return row ? toPlay(row) : null;
   }
 
-  async createDailyPlay(p: Play) {
+  async createPlay(p: Play) {
     const res = await this.db.from("plays").insert({
       id: p.id,
       player_id: p.playerId,
       case_id: p.caseId,
-      is_archive: false,
+      is_archive: p.isArchive,
       started_at: new Date(p.startedAt).toISOString(),
       ...playFields(p),
       version: 0,
     });
     // 23505 = unique violation: another request created it first.
     if (res.error && res.error.code !== "23505") throw new Error(`create play: ${res.error.message}`);
-    return (await this.getDailyPlay(p.playerId, p.caseId))!;
+    return (await this.getPlay(p.playerId, p.caseId, p.isArchive))!;
   }
 
   async updatePlay(p: Play) {
@@ -192,5 +192,26 @@ export class SupabaseStore implements Store {
 
   async mergePlayers(fromId: string, toId: string) {
     return check(await this.db.rpc("merge_players", { p_from: fromId, p_to: toId }), "merge") as number;
+  }
+
+  async ownedProducts(playerId: string) {
+    const rows = check(
+      await this.db.from("purchases").select("product").eq("player_id", playerId).returns<{ product: string }[]>(),
+      "purchases",
+    );
+    return (rows ?? []).map((r) => r.product);
+  }
+
+  async recordPurchase(x: Purchase) {
+    return check(
+      await this.db.rpc("record_purchase", {
+        p_player: x.playerId,
+        p_payment_id: x.paymentId,
+        p_product: x.product,
+        p_amount_cents: x.amountCents,
+        p_lifelines: x.lifelines,
+      }),
+      "record purchase",
+    ) as boolean;
   }
 }

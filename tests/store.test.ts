@@ -2,12 +2,14 @@
 // Supabase keys are set (e.g. `npx supabase start` + .env.local), the real database.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { answer, newPlay, openExhibit } from "../src/lib/game";
 import { MemoryStore, type Store } from "../src/lib/server/store";
 import { SupabaseStore } from "../src/lib/server/supabaseStore";
 import { makeMergeToken, readMergeToken } from "../src/lib/server/mergeToken";
+import { verifyWebhook } from "../src/lib/server/payments";
 import type { CaseData } from "../src/lib/types";
 
 const c: CaseData = JSON.parse(readFileSync(new URL("../src/content/cases/case-0001.json", import.meta.url), "utf8"));
@@ -58,8 +60,8 @@ for (const [kind, make] of stores) {
     const s = make();
     const id = await newUserId(k);
     await s.getOrCreatePlayer(id);
-    const a = await s.createDailyPlay(newPlay(crypto.randomUUID(), id, caseId, false, Date.now()));
-    const b = await s.createDailyPlay(newPlay(crypto.randomUUID(), id, caseId, false, Date.now()));
+    const a = await s.createPlay(newPlay(crypto.randomUUID(), id, caseId, false, Date.now()));
+    const b = await s.createPlay(newPlay(crypto.randomUUID(), id, caseId, false, Date.now()));
     assert.equal(b.id, a.id, "second create returns the existing play");
 
     // Two requests read the same version (a double tap) and both try to save.
@@ -68,7 +70,7 @@ for (const [kind, make] of stores) {
     assert.ok(first.ok && second.ok);
     assert.equal(await s.updatePlay(first.value.play), true);
     assert.equal(await s.updatePlay(second.value.play), false, "stale write rejected");
-    const saved = (await s.getDailyPlay(id, caseId))!;
+    const saved = (await s.getPlay(id, caseId))!;
     assert.deepEqual(saved.questions[0].opened, ["A", "C"]);
     assert.equal(saved.version, 1);
   });
@@ -78,12 +80,12 @@ for (const [kind, make] of stores) {
     for (const solve of [0, 2, 6]) {
       const id = await newUserId(k);
       await s.getOrCreatePlayer(id);
-      let p = await s.createDailyPlay(newPlay(crypto.randomUUID(), id, caseId, false, Date.now()));
+      let p = await s.createPlay(newPlay(crypto.randomUUID(), id, caseId, false, Date.now()));
       for (let i = 0; i < solve; i++) {
         const r = answer(p, c, c.questions[p.current].correct_index);
         assert.ok(r.ok);
         assert.ok(await s.updatePlay(r.value.play));
-        p = (await s.getDailyPlay(id, caseId))!;
+        p = (await s.getPlay(id, caseId))!;
       }
       if (p.status === "in_progress" && solve > 0) {
         assert.ok(await s.updatePlay({ ...p, status: "cold", finishedAt: Date.now() }));
@@ -108,15 +110,57 @@ for (const [kind, make] of stores) {
     await s.getOrCreatePlayer(acct);
     const caseA = `${caseId}-a`;
     const caseB = `${caseId}-b`;
-    await s.createDailyPlay(newPlay(crypto.randomUUID(), anon, caseA, false, Date.now()));
-    const anonB = await s.createDailyPlay(newPlay(crypto.randomUUID(), anon, caseB, false, Date.now()));
-    const acctB = await s.createDailyPlay(newPlay(crypto.randomUUID(), acct, caseB, false, Date.now()));
+    await s.createPlay(newPlay(crypto.randomUUID(), anon, caseA, false, Date.now()));
+    const anonB = await s.createPlay(newPlay(crypto.randomUUID(), anon, caseB, false, Date.now()));
+    const acctB = await s.createPlay(newPlay(crypto.randomUUID(), acct, caseB, false, Date.now()));
     assert.equal(await s.mergePlayers(anon, acct), 1);
-    assert.ok(await s.getDailyPlay(acct, caseA), "case A moved");
-    assert.equal((await s.getDailyPlay(acct, caseB))!.id, acctB.id, "account's case B kept");
-    assert.equal((await s.getDailyPlay(anon, caseB))!.id, anonB.id, "anonymous case B left behind");
+    assert.ok(await s.getPlay(acct, caseA), "case A moved");
+    assert.equal((await s.getPlay(acct, caseB))!.id, acctB.id, "account's case B kept");
+    assert.equal((await s.getPlay(anon, caseB))!.id, anonB.id, "anonymous case B left behind");
+  });
+
+  test(`${kind}: Case Files plays are separate from daily plays and stay out of daily stats`, async () => {
+    const s = make();
+    const id = await newUserId(k);
+    await s.getOrCreatePlayer(id);
+    const fileCase = `${caseId}-file`;
+    const daily = await s.createPlay(newPlay(crypto.randomUUID(), id, fileCase, false, Date.now()));
+    const file = await s.createPlay(newPlay(crypto.randomUUID(), id, fileCase, true, Date.now()));
+    assert.notEqual(file.id, daily.id);
+    assert.equal((await s.getPlay(id, fileCase, true))!.id, file.id);
+    assert.equal((await s.getPlay(id, fileCase))!.id, daily.id);
+    const again = await s.createPlay(newPlay(crypto.randomUUID(), id, fileCase, true, Date.now()));
+    assert.equal(again.id, file.id, "one Case Files play per case");
+    assert.equal((await s.caseStats(fileCase)).started, 1, "only the daily play counts");
+  });
+
+  test(`${kind}: a payment is recorded once and adds lifelines once`, async () => {
+    const s = make();
+    const id = await newUserId(k);
+    await s.getOrCreatePlayer(id);
+    assert.deepEqual(await s.ownedProducts(id), []);
+    const paymentId = `cs_test_${crypto.randomUUID()}`;
+    const buy = { playerId: id, paymentId, product: "lifelines_small", amountCents: 99, lifelines: 5 };
+    assert.equal(await s.recordPurchase(buy), true);
+    assert.equal(await s.recordPurchase(buy), false, "webhook and return page both report it");
+    assert.equal(await s.adjustLifelines(id, 0), 5);
+    await s.recordPurchase({ ...buy, paymentId: `${paymentId}-pack`, product: "case_files_1", lifelines: 0 });
+    assert.deepEqual((await s.ownedProducts(id)).sort(), ["case_files_1", "lifelines_small"]);
   });
 }
+
+test("stripe webhook signatures: genuine, tampered, stale", () => {
+  const secret = "whsec_test";
+  const body = JSON.stringify({ type: "checkout.session.completed" });
+  const t = 1_800_000_000;
+  const sig = createHmac("sha256", secret).update(`${t}.${body}`).digest("hex");
+  const header = `t=${t},v1=${sig}`;
+  assert.equal(verifyWebhook(body, header, secret, t * 1000), true);
+  assert.equal(verifyWebhook(body + " ", header, secret, t * 1000), false, "body changed");
+  assert.equal(verifyWebhook(body, header, "whsec_other", t * 1000), false, "wrong secret");
+  assert.equal(verifyWebhook(body, header, secret, (t + 600) * 1000), false, "too old");
+  assert.equal(verifyWebhook(body, null, secret, t * 1000), false);
+});
 
 test("merge token: genuine, tamper-proof, expires", () => {
   process.env.EXHIBIT_SECRET ??= "x".repeat(32);

@@ -1,0 +1,259 @@
+{
+  "id": "file-04",
+  "number": 4,
+  "publish_date": "",
+  "title": "The Biggest Fraud Ever",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Madoff",
+    "Bernie",
+    "Bernard",
+    "Ponzi",
+    "Markopolos",
+    "NASDAQ",
+    "Nasdaq",
+    "SEC",
+    "Wall Street",
+    "New York",
+    "2008",
+    "2009",
+    "Denny Chin",
+    "Butner",
+    "Lipstick Building",
+    "Mark Madoff",
+    "Andrew Madoff",
+    "Ruth"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A bank robbery",
+        "An insurance scam",
+        "Insider trading",
+        "A rigged lottery",
+        "A huge investment fraud",
+        "A counterfeit cash ring"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "For years, clients got steady, impressive returns, in good markets and bad."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Account statements were full of trades that, it turned out, had never happened."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "An outside analyst had warned regulators again and again that the numbers were impossible."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Victims included charities, banks and ordinary retirees around the world."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A mafia boss",
+        "A young computer programmer",
+        "A bank teller",
+        "A respected financier",
+        "A gang of hackers",
+        "A celebrity accountant"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The man behind it was trusted by charities, celebrities and wealthy families."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He had spent decades building a respected business."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "His firm was a family business, and relatives worked there."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He had once been chairman of a major stock market."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did it work?",
+      "options": [
+        "Hackers stole from bank accounts",
+        "Share certificates were forged",
+        "Old investors were paid with new investors' money",
+        "Lottery machines were rigged",
+        "Pension funds were skimmed directly",
+        "Fake gold was sold"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "There was no real trading strategy behind the returns."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "A small team produced fake account statements on old computers."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "When clients asked for money back, it came from what other clients had paid in."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "It only worked as long as new money kept coming in."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did he do it?",
+      "options": [
+        "To fund a terror group",
+        "To hide losses and keep up the image of a genius",
+        "To pay off gambling debts",
+        "To fund a political campaign",
+        "He was being blackmailed",
+        "To test the regulators"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He lived very well, with several homes and a yacht."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Investors begged to get into his funds, and he often turned people away."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He later claimed it began as a way to cover losses and meet clients' expectations."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He said he kept going because he couldn't find a way out."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How was he caught?",
+      "options": [
+        "He confessed to his sons, who reported him",
+        "A whistleblower's report",
+        "A routine audit",
+        "An undercover agent",
+        "A newspaper investigation",
+        "A client sued him"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "A market crash meant clients wanted their money back all at once."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He couldn't pay what was being asked for."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He told family members that the business was one big lie."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "They went to the authorities, and he was arrested at home the next day."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "A fine and probation",
+        "House arrest",
+        "He fled abroad",
+        "Ten years in prison",
+        "He was acquitted",
+        "The maximum sentence: he died in prison"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He pleaded guilty to every charge."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The judge gave him one hundred and fifty years."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Efforts to get money back for victims went on for well over a decade."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He never left prison."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "Bernie Madoff's Ponzi scheme, New York, 2008",
+    "story": "Bernard Madoff was a Wall Street veteran and former chairman of the Nasdaq stock market. For decades, his investment business reported smooth, steady returns. In reality there was no trading: money from new investors paid withdrawals for earlier ones, and staff produced fake statements. The analyst Harry Markopolos warned the SEC for years that the returns were impossible. When the 2008 financial crisis hit, clients asked for billions back that Madoff didn't have. On 10 December 2008 he told his sons the business was 'one big lie'. They reported him, and he was arrested the next day. Investors' paper losses were estimated at around $65 billion.",
+    "what_next": "Madoff pleaded guilty and was sentenced in 2009 to 150 years, the maximum. He died in prison in April 2021. A court-appointed trustee spent years recovering money for victims.",
+    "sources": [
+      {
+        "title": "History.com: Bernard Madoff arrested",
+        "url": "https://www.history.com/this-day-in-history/December-11/billionaire-conman-bernard-madoff-arrested"
+      },
+      {
+        "title": "NPR: Bernie Madoff dies in prison",
+        "url": "https://www.npr.org/2021/04/14/987165621/bernie-madoff-whose-ponzi-scheme-bilked-thousands-dies-in-prison"
+      },
+      {
+        "title": "PBS NewsHour: Ponzi schemer Bernie Madoff dies in federal prison",
+        "url": "https://www.pbs.org/newshour/nation/ponzi-schemer-bernie-madoff-dies-in-federal-prison-at-82"
+      }
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "id": "file-01",
+  "number": 1,
+  "publish_date": "",
+  "title": "The Mona Lisa Theft",
+  "difficulty": 1,
+  "status": "live",
+  "search_terms": [
+    "Mona Lisa",
+    "Louvre",
+    "Paris",
+    "1911",
+    "1913",
+    "Peruggia",
+    "Vincenzo",
+    "Leonardo",
+    "da Vinci",
+    "Gioconda",
+    "Florence",
+    "Uffizi",
+    "Alfredo Geri",
+    "Geri",
+    "Apollinaire",
+    "Picasso",
+    "Italy",
+    "Italian",
+    "France",
+    "French",
+    "Salon Carré"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A bank vault was emptied",
+        "A painting was stolen from a museum",
+        "A ship's cargo was hijacked",
+        "A collector was swindled by forgers",
+        "A jewellery shop was robbed",
+        "A museum guard was kidnapped"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "At first, nobody was worried that something was missing from its usual place."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Only bare hooks remained on the wall."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "A glass case and a wooden frame turned up in a back stairwell."
+        },
+        {
+          "label": "D",
+          "type": "headline",
+          "text": "Newspapers around the world printed the missing item's picture for months, making it more famous than ever."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A former worker at the building",
+        "A rival art dealer",
+        "A famous poet and his friend",
+        "A gang of professional burglars",
+        "A wealthy foreign collector",
+        "The night watchman"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Whoever did it seemed to know their way around the building."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The thief left a fingerprint on the glass, but the police filing system of the day couldn't match it."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The suspect had once been hired to fit protective glass over pictures in that very building."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He walked out wearing the same plain white smock the staff wore."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did he pull it off?",
+      "options": [
+        "Climbed in through a skylight",
+        "Swapped it for a forgery",
+        "Bribed the guards",
+        "Broke in with explosives",
+        "Lowered it out of a window on a rope",
+        "Walked out with it hidden under his work clothes"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Nothing was broken: no smashed windows, no forced outer doors."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Without its frame and glass, the stolen item was a thin wooden panel small enough to carry under an arm."
+        },
+        {
+          "label": "C",
+          "type": "witness",
+          "text": "A plumber later remembered helping a man in work clothes open a locked door."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The thief is believed to have hidden in a storeroom, then left early in the morning while the building was quiet."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did he do it?",
+      "options": [
+        "To sell it to a millionaire",
+        "For a ransom",
+        "Revenge on his old employer",
+        "A dare from friends",
+        "He said it belonged in his home country",
+        "To pay off gambling debts"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "For over two years, the thief made no attempt to sell it."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He kept it in a trunk with a false bottom in his small rented room."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "When he finally offered it to someone, it was to a dealer in another country."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He told police he wanted to return it to the land where its painter was born."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How was he caught?",
+      "options": [
+        "A fingerprint match",
+        "A tip from his landlady",
+        "A guard recognised him",
+        "He tried to sell it to a gallery owner",
+        "His accomplice confessed",
+        "He was searched at a border"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "For more than two years, police had no real leads."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "A letter arrived, signed with a false first name, offering to bring the item home."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The dealer who got the letter asked a museum director to come along and check it was genuine."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Once they were sure it was real, they called the police, who arrested the man at his hotel."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Life in prison",
+        "He was found not guilty",
+        "A short prison sentence",
+        "He escaped and was never seen again",
+        "Twenty years of hard labour",
+        "He was deported and banned for life"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Many people in his home country saw him as a hero rather than a criminal."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The item was shown off in several cities before going back where it came from."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The court accepted that his motive was, at least partly, patriotic."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He ended up serving well under a year."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Mona Lisa theft, Paris, 1911",
+    "story": "In August 1911, Leonardo da Vinci's Mona Lisa vanished from the Louvre. The thief was Vincenzo Peruggia, an Italian handyman who had worked at the museum fitting glass over paintings. Wearing a worker's smock, he took the small wooden panel off the wall, left the frame and glass in a stairwell, and walked out with the painting under his clothes. Staff first assumed it had been taken to be photographed. The theft made headlines around the world, and for more than two years the police had no idea where it was. Peruggia kept it in a trunk in his Paris room. In late 1913 he took it to Florence and wrote to the art dealer Alfredo Geri, offering to return it to Italy. Geri brought in the director of the Uffizi Gallery, who confirmed it was real, and police arrested Peruggia at his hotel.",
+    "what_next": "Peruggia said he wanted to return the painting to Italy. The court was lenient, and he served only about seven months. The Mona Lisa toured Italy before going back to the Louvre, more famous than ever.",
+    "sources": [
+      {
+        "title": "Smithsonian: The theft that made the Mona Lisa a masterpiece",
+        "url": "https://www.smithsonianmag.com/history/the-theft-that-made-the-mona-lisa-a-masterpiece-16406234/"
+      },
+      {
+        "title": "History.com: The heist that made the Mona Lisa famous",
+        "url": "https://www.history.com/articles/the-heist-that-made-the-mona-lisa-famous"
+      },
+      {
+        "title": "Wikipedia: Vincenzo Peruggia",
+        "url": "https://en.wikipedia.org/wiki/Vincenzo_Peruggia"
+      }
+    ]
+  }
+}

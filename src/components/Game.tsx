@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { HUNCH_COST, START_HEARTS } from "@/lib/game";
+import { formatPrice, PRODUCTS } from "@/lib/products";
 import AccountModal from "./AccountModal";
-import { api, ApiError, type Account, type AnswerResponse, type MyStats, type PlayView, type ResultResponse, type TodayResponse } from "./api";
+import CaseFiles from "./CaseFiles";
+import { api, ApiError, checkout, type Account, type AnswerResponse, type MyStats, type PlayView, type ResultResponse, type TodayResponse } from "./api";
 
-type Screen = "loading" | "home" | "howto" | "case" | "casefile" | "results";
+type Screen = "loading" | "home" | "howto" | "case" | "casefile" | "results" | "files";
 
 const SEEN_HOWTO = "exhibit_seen_howto";
 
@@ -18,9 +20,12 @@ export default function Game() {
   const [statsOpen, setStatsOpen] = useState(false);
   const [accountModal, setAccountModal] = useState<{ reason?: string; error?: string | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // null = today's case; otherwise the Case Files case being played.
+  const [activeCase, setActiveCase] = useState<string | null>(null);
+  const [filesNotice, setFilesNotice] = useState<string | null>(null);
 
-  const loadResult = useCallback(async () => {
-    const r = await api<ResultResponse>("/api/play/result");
+  const loadResult = useCallback(async (caseId: string | null = null) => {
+    const r = await api<ResultResponse>(caseId ? `/api/play/result?case=${encodeURIComponent(caseId)}` : "/api/play/result");
     setResult(r);
     setView(r.view);
   }, []);
@@ -41,10 +46,28 @@ export default function Game() {
         const params = new URLSearchParams(location.search);
         const authDone = params.get("auth") === "done";
         const authError = params.get("auth_error");
-        if (authDone || authError) history.replaceState(null, "", location.pathname);
+        // Back from Stripe Checkout.
+        const checkoutState = params.get("checkout");
+        const checkoutSession = params.get("session_id");
+        if (authDone || authError || checkoutState) history.replaceState(null, "", location.pathname);
         if (authDone) await api("/api/auth/merge", {});
         await refresh();
         setScreen("home");
+        if (checkoutState === "done" && checkoutSession) {
+          const r = await api<{ paid: boolean; product: string | null }>(
+            `/api/store/confirm?session_id=${encodeURIComponent(checkoutSession)}`,
+          ).catch(() => null);
+          setFilesNotice(
+            r?.paid
+              ? "Payment received. Thank you!"
+              : "We're still confirming your payment. It can take a minute; refresh if it doesn't appear.",
+          );
+          if (!r?.product || r.product.startsWith("case_files")) setScreen("files");
+          else await refresh();
+        } else if (checkoutState === "cancelled") {
+          setFilesNotice("Payment cancelled. You weren't charged.");
+          setScreen("files");
+        }
         if (authError) {
           setAccountModal({
             error:
@@ -61,13 +84,37 @@ export default function Game() {
 
   async function openCase() {
     const v = await api<PlayView>("/api/play/start", {});
+    setActiveCase(null);
     setView(v);
     if (!localStorage.getItem(SEEN_HOWTO)) setScreen("howto");
     else setScreen("case");
   }
 
+  async function openFile(caseId: string) {
+    try {
+      const v = await api<PlayView>("/api/play/start", { caseId });
+      setActiveCase(caseId);
+      setView(v);
+      if (v.status !== "in_progress") {
+        await loadResult(caseId);
+        setScreen("results");
+      } else setScreen(localStorage.getItem(SEEN_HOWTO) ? "case" : "howto");
+    } catch {
+      setFilesNotice("Couldn't open that file. Try again.");
+    }
+  }
+
+  /** Back to the home screen, showing today's case again. */
+  async function goHome() {
+    if (activeCase) {
+      setActiveCase(null);
+      await refresh().catch(() => {});
+    }
+    setScreen("home");
+  }
+
   async function onFinished() {
-    await loadResult();
+    await loadResult(activeCase);
     setScreen("casefile");
   }
 
@@ -87,6 +134,20 @@ export default function Game() {
           onStats={() => setStatsOpen(true)}
           onStore={() => setStoreOpen(true)}
           onAccount={(reason) => setAccountModal({ reason })}
+          onFiles={() => {
+            setFilesNotice(null);
+            setScreen("files");
+          }}
+        />
+      )}
+      {screen === "files" && (
+        <CaseFiles
+          // Remount (and reload) when the player signs in or out.
+          key={`${today.account.anonymous}-${today.account.email}`}
+          notice={filesNotice}
+          onOpen={openFile}
+          onHome={goHome}
+          onNeedAccount={(reason) => setAccountModal({ reason })}
         />
       )}
       {screen === "howto" && (
@@ -111,8 +172,9 @@ export default function Game() {
         <Results
           result={result}
           account={today.account}
+          isFile={activeCase !== null}
           onCaseFile={() => setScreen("casefile")}
-          onHome={() => setScreen("home")}
+          onHome={activeCase ? () => setScreen("files") : goHome}
           onAccount={() => setAccountModal({})}
         />
       )}
@@ -155,6 +217,7 @@ function Home(props: {
   onStats: () => void;
   onStore: () => void;
   onAccount: (reason?: string) => void;
+  onFiles: () => void;
 }) {
   const { today, view, result } = props;
   const finished = view && view.status !== "in_progress";
@@ -208,6 +271,16 @@ function Home(props: {
           </>
         )}
       </div>
+      <button
+        onClick={props.onFiles}
+        className="mt-6 flex w-full items-center justify-between rounded-md border border-manila-dark/40 bg-board-2 px-4 py-3 text-left"
+      >
+        <span>
+          <span className="font-type block font-bold">🗄️ Case Files</span>
+          <span className="block text-sm text-muted">15 more real cases to solve, any time</span>
+        </span>
+        <span aria-hidden>→</span>
+      </button>
     </div>
   );
 }
@@ -333,12 +406,12 @@ function CaseScreen(props: {
 
   async function openExhibit(label: "B" | "C" | "D") {
     if (label !== "B" && view.lifelineBalance < 1) return props.onStore();
-    const v = await run(() => api<PlayView>("/api/play/exhibit", { label }));
+    const v = await run(() => api<PlayView>("/api/play/exhibit", { label, caseId: view.caseId }));
     if (v) setView(v);
   }
 
   async function pick(option: number) {
-    const r = await run(() => api<AnswerResponse>("/api/play/answer", { option }));
+    const r = await run(() => api<AnswerResponse>("/api/play/answer", { option, caseId: view.caseId }));
     if (!r) return;
     if (r.correct) {
       setFlash({ points: r.points, gotThisFar: r.gotThisFar });
@@ -355,12 +428,12 @@ function CaseScreen(props: {
 
   async function lifeline(type: "hunch" | "heart") {
     if (view.lifelineBalance < (type === "hunch" ? HUNCH_COST : 1)) return props.onStore();
-    const v = await run(() => api<PlayView>("/api/play/lifeline", { type }));
+    const v = await run(() => api<PlayView>("/api/play/lifeline", { type, caseId: view.caseId }));
     if (v) setView(v);
   }
 
   async function giveUp() {
-    const v = await run(() => api<PlayView>("/api/play/giveup", {}));
+    const v = await run(() => api<PlayView>("/api/play/giveup", { caseId: view.caseId }));
     if (v) {
       setView(v);
       props.onFinished();
@@ -376,7 +449,7 @@ function CaseScreen(props: {
     <div className="flex flex-col gap-3">
       {/* Top bar */}
       <div className="flex items-center justify-between text-sm">
-        <span className="font-type">#{view.caseNumber}</span>
+        <span className="font-type">{view.caseId ? `File #${view.caseNumber}` : `#${view.caseNumber}`}</span>
         <span aria-label={`${view.hearts} of ${view.totalHearts} hearts left`}>
           {Array.from({ length: view.totalHearts }, (_, i) => (i < view.hearts ? "❤️" : "🖤")).join("")}
         </span>
@@ -563,12 +636,15 @@ function CaseFileScreen({ result, onNext }: { result: ResultResponse; onNext: ()
 function Results({
   result,
   account,
+  isFile,
   onCaseFile,
   onHome,
   onAccount,
 }: {
   result: ResultResponse;
   account: Account;
+  /** A Case Files case: no daily stats, streak or countdown. */
+  isFile: boolean;
   onCaseFile: () => void;
   onHome: () => void;
   onAccount: () => void;
@@ -599,7 +675,7 @@ function Results({
   return (
     <div className="flex flex-col gap-4 pb-8">
       <p className="font-type mt-4 text-xl font-bold leading-snug">{headline}</p>
-      {result.gotThisFar === null && <p className="text-muted">You&apos;re one of the first detectives on this case. Check back later for how everyone else did.</p>}
+      {result.gotThisFar === null && !isFile && <p className="text-muted">You&apos;re one of the first detectives on this case. Check back later for how everyone else did.</p>}
       <div className="card-paper rounded-md p-4">
         <p className="font-type text-3xl font-bold">{result.score.toLocaleString("en-US")}</p>
         <p className="mt-1 font-semibold">{result.title}</p>
@@ -630,7 +706,7 @@ function Results({
       <button onClick={share} className="rounded-md bg-string py-4 font-semibold">
         {copied ? "Copied" : "Share"}
       </button>
-      {account.enabled && account.anonymous && (
+      {account.enabled && account.anonymous && !isFile && (
         <button onClick={onAccount} className="rounded-md border border-manila-dark/50 bg-board-2 p-4 text-left">
           <span className="font-type font-bold">Save your streak</span>
           <span className="mt-1 block text-sm text-muted">
@@ -638,13 +714,13 @@ function Results({
           </span>
         </button>
       )}
-      <Countdown ms={result.msUntilNext} className="text-center text-sm text-muted" />
+      {!isFile && <Countdown ms={result.msUntilNext} className="text-center text-sm text-muted" />}
       <div className="flex gap-2">
         <button onClick={onCaseFile} className="flex-1 rounded-md bg-board-2 py-3">
           Case file
         </button>
         <button onClick={onHome} className="flex-1 rounded-md bg-board-2 py-3">
-          Home
+          {isFile ? "Case Files" : "Home"}
         </button>
       </div>
     </div>
@@ -679,17 +755,18 @@ function StoreModal({
   async function buy(product: string) {
     if (needsAccount) return onNeedAccount();
     try {
-      await api("/api/store/checkout", { product });
+      if ((await checkout(product)) === "granted") setMsg("Added to your lifelines.");
     } catch (e) {
       if (e instanceof ApiError && e.code === "account_required") return onNeedAccount();
-      setMsg("Payments aren't set up yet.");
+      if (e instanceof ApiError && e.code === "payments_not_configured") setMsg("Payments aren't switched on yet.");
+      else setMsg("Couldn't start the payment. Try again.");
     }
   }
-  const packs = [
-    ["small", "5 lifelines", "$0.99"],
-    ["medium", "15 lifelines", "$1.99"],
-    ["large", "40 lifelines", "$3.99"],
-  ];
+  const packs = (["lifelines_small", "lifelines_medium", "lifelines_large"] as const).map((id) => [
+    id,
+    `${PRODUCTS[id].lifelines} lifelines`,
+    formatPrice(PRODUCTS[id].priceCents),
+  ]);
   return (
     <Modal onClose={onClose}>
       <p className="font-type text-xl font-bold">Lifelines: {balance}</p>
@@ -702,10 +779,6 @@ function StoreModal({
             <span className="font-semibold">{price}</span>
           </button>
         ))}
-        <button onClick={() => buy("archive")} className="flex justify-between rounded bg-board-2 px-4 py-3">
-          <span>Archive pass</span>
-          <span className="font-semibold">$2.99/mo</span>
-        </button>
       </div>
       {msg && <p className="mt-3 text-sm text-string">{msg}</p>}
       <button onClick={onClose} className="mt-4 w-full rounded py-2 text-muted">

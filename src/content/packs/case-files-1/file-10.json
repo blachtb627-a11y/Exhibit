@@ -1,0 +1,260 @@
+{
+  "id": "file-10",
+  "number": 10,
+  "publish_date": "",
+  "title": "The Gold Rush",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Brink's-Mat",
+    "Brinks-Mat",
+    "Brink's Mat",
+    "Brinks Mat",
+    "Heathrow",
+    "1983",
+    "Unit 7",
+    "McAvoy",
+    "Micky",
+    "Brian Robinson",
+    "Anthony Black",
+    "Tony Black",
+    "Kenneth Noye",
+    "Noye",
+    "John Palmer",
+    "Hounslow",
+    "London",
+    "The Gold",
+    "bullion"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A cash van was hijacked",
+        "A bank was tunnelled into",
+        "A mint was burgled",
+        "A jeweller was conned",
+        "A warehouse full of gold bars was robbed",
+        "An airport baggage hall was raided"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Early one morning, armed men walked into a secure warehouse."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Guards were tied up and threatened while the robbers worked."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "What they took was so heavy it had to be loaded onto a van."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The haul was worth far more than the robbers ever expected."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "Airport staff",
+        "A foreign gang",
+        "Ex-soldiers",
+        "A gang with an inside man",
+        "Police officers",
+        "A lone robber"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The robbers knew the alarms, the vault and the guards' routine."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They got in without forcing the outer door."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "One guard's story didn't quite add up."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "That guard turned out to be related by marriage to one of the robbers."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they get in?",
+      "options": [
+        "They tunnelled in",
+        "They hid in a lorry",
+        "An insider gave them a key and the layout",
+        "They cut through the roof",
+        "They used explosives",
+        "They posed as police"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The robbers walked straight in through a door they could unlock."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They knew exactly where everything was, inside and out."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Guards were doused with fuel and threatened until they gave up the vault combinations."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Weeks earlier, an inside man had passed on a key, photos and details of the building."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "What were they after?",
+      "options": [
+        "Gold bars",
+        "Cash they'd been told was in the vault",
+        "Diamonds",
+        "Secret documents",
+        "Weapons",
+        "Drugs"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The inside man had heard that a large delivery would be stored there."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "When they opened the vault, the robbers were surprised by what they found."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "They had come for something lighter and easier to spend."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Instead of a fortune in notes, they found tonnes of something much harder to sell."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "The inside man's story fell apart",
+        "The haul was traced to a jeweller",
+        "Fingerprints on the van",
+        "A getaway crash",
+        "Phone records",
+        "An anonymous tip"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Detectives checked the background of every guard on shift."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Every guard's family connections were looked into."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "One guard turned out to be related to a well-known armed robber."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Under questioning, he confessed and named names."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "All were acquitted",
+        "They fled abroad and were never caught",
+        "Short sentences",
+        "Life for everyone",
+        "All of it was returned",
+        "Long sentences, but most of the haul was never found"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Two of the robbers got twenty-five years each."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The inside man got six years."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Melting down and selling the haul drew in many more people than the original gang."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Over the years, several people linked to the haul were murdered."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Brink's-Mat robbery, Heathrow, 1983",
+    "story": "On 26 November 1983, six armed men entered the Brink's-Mat warehouse near Heathrow Airport expecting about £3 million in cash. Inside, they found 6,800 gold bars worth about £26 million, along with diamonds and cash. The gang had help from a security guard, Anthony Black, who gave them a key and details of the building. The robbers poured petrol over two guards and threatened to set them alight to get the vault combinations. Detectives quickly focused on Black, who turned out to be the brother-in-law of robber Brian Robinson. He confessed and named names.",
+    "what_next": "Micky McAvoy and Brian Robinson were each jailed for 25 years in 1984; Black got six. Laundering the gold through people including Kenneth Noye spread the crime far wider, and several people linked to it were later killed. Most of the gold was never recovered.",
+    "sources": [
+      {
+        "title": "History Hit: What was the Brink's-Mat robbery?",
+        "url": "https://www.historyhit.com/what-was-the-brinks-mat-robbery/"
+      },
+      {
+        "title": "World History Encyclopedia: The Brink's-Mat robbery",
+        "url": "https://www.worldhistory.org/article/2778/the-brinks-mat-robbery/"
+      },
+      {
+        "title": "Crime+Investigation: The curse of Brink's-Mat",
+        "url": "https://www.crimeandinvestigation.co.uk/articles/brinks-mat-heist-robbery-century"
+      }
+    ]
+  }
+}

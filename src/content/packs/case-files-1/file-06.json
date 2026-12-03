@@ -1,0 +1,264 @@
+{
+  "id": "file-06",
+  "number": 6,
+  "publish_date": "",
+  "title": "The Fake Heiress",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Anna Delvey",
+    "Delvey",
+    "Anna Sorokin",
+    "Sorokin",
+    "SoHo",
+    "Soho",
+    "New York",
+    "Manhattan",
+    "Rachel Williams",
+    "Marrakech",
+    "Morocco",
+    "Mamounia",
+    "Malibu",
+    "Passages",
+    "Inventing Anna",
+    "Netflix",
+    "2017",
+    "2019",
+    "Germany",
+    "Russia",
+    "heiress",
+    "Beekman",
+    "11 Howard"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "Hotels, banks and friends were swindled",
+        "A diamond was stolen",
+        "Hackers stole people's identities",
+        "A kidnapping for ransom",
+        "A charity was robbed",
+        "A forged painting was sold"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Staff at expensive hotels remembered a young guest who tipped with large notes."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "She often had trouble paying bills, always blaming a bank transfer that hadn't arrived yet."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "She claimed her family abroad was enormously wealthy."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "She applied for a huge loan to open a private arts club."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A professional gang",
+        "A hotel manager",
+        "A banker",
+        "A famous actor",
+        "An art dealer",
+        "A young woman inventing a wealthy past"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "She was in her mid-twenties."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "She went by a surname that wasn't the one on her birth certificate."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Her parents weren't rich at all. Her father had driven lorries for a living."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "She had grown up in another country and moved to the city as a fashion magazine intern."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did she pull it off?",
+      "options": [
+        "Stolen credit cards",
+        "Hacking",
+        "Blackmail",
+        "Forged art",
+        "Fake bank documents and bad cheques",
+        "Counterfeit cash"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Banks were shown papers claiming she had a fortune waiting abroad."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "She paid in cheques that later bounced, and spent the money before they did."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Some of the paperwork came from accounts and advisers that didn't exist."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "She persuaded a friend to put a luxury trip abroad on her own card."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did she do it?",
+      "options": [
+        "To pay a ransom",
+        "To fund a cult",
+        "To support her family",
+        "To live in luxury and fund her dream club",
+        "To pay gambling debts",
+        "Revenge on the banks"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "She lived in hotels for months at a time."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "She wore designer clothes and threw expensive dinners."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "She tried to lease a whole historic building for a private club and gallery."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "She later said she had wanted to build something of her own."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How was she caught?",
+      "options": [
+        "A bank's fraud team",
+        "An informer",
+        "Unpaid bills, and a friend who helped police set a trap",
+        "A DNA test",
+        "Camera footage",
+        "She turned herself in"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Hotels began locking her out of her room for not paying."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "She was arrested for walking out on a restaurant bill."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "A friend left with a huge card bill went to the police."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Police caught up with her across the country with that friend's help."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "She was acquitted",
+        "A prison sentence of several years",
+        "A small fine",
+        "Life in prison",
+        "She fled abroad",
+        "Probation only"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "A jury found her guilty of several theft charges."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "She was sentenced to between four and twelve years."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "She was released early, then held by immigration authorities."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Her story became a hit television series."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "Anna Sorokin, the fake heiress, New York, 2017",
+    "story": "Between 2016 and 2017, a young woman calling herself Anna Delvey moved through New York's high society claiming to be a German heiress with a fortune in trust. Her real name was Anna Sorokin; she was born in Russia, grew up in Germany, and her father had been a truck driver. She lived in luxury hotels, tipped in $100 bills, and applied for a $22 million loan to open a private arts club, using forged bank documents. She paid with cheques that bounced and left hotels, a private jet company and friends with large bills. A friend, Rachel Williams, was left with about $62,000 in charges from a trip to Morocco. Sorokin was arrested in October 2017 in a sting at a rehab centre in Malibu, with Williams' help.",
+    "what_next": "In 2019 she was convicted of grand larceny and theft of services and sentenced to 4 to 12 years. She was released early in 2021, then detained by US immigration. Netflix's Inventing Anna was based on her story.",
+    "sources": [
+      {
+        "title": "Rolling Stone: Anna Delvey sentenced to four to 12 years",
+        "url": "https://www.rollingstone.com/culture/culture-news/soho-grifter-anna-delvey-prison-sentence-833653/"
+      },
+      {
+        "title": "The Week: Who is Anna Delvey?",
+        "url": "https://theweek.com/culture/1020614/who-is-anna-delvey"
+      },
+      {
+        "title": "ABC News: Anna Sorokin on life after prison",
+        "url": "https://abc7ny.com/post/anna-sorokin-2020-sinfluencer-delvey/11072234/"
+      }
+    ]
+  }
+}

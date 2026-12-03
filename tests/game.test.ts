@@ -78,7 +78,7 @@ test("full clean solve closes the case with 6000", () => {
   for (let i = 0; i < 6; i++) p = must(answer(p, c, right(p))).play;
   assert.equal(p.status, "closed");
   assert.equal(p.score, 6000);
-  const text = shareText({ caseNumber: 1, play: p, title: "Lead Detective", gotThisFar: null, siteUrl: "https://exhibit.game" });
+  const text = shareText({ label: "Case #1", play: p, title: "Lead Detective", gotThisFar: null, siteUrl: "https://exhibit.game" });
   assert.match(text, /🟢🟢🟢🟢🟢🟢  Case closed  6,000/);
   assert.doesNotMatch(text, /💡/);
   // The share text must never contain the crime or any answer.

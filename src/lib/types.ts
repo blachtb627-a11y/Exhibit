@@ -40,7 +40,7 @@ export interface CaseFile {
 export interface CaseData {
   id: string;
   number: number;
-  publish_date: string; // YYYY-MM-DD, US Eastern day
+  publish_date: string; // YYYY-MM-DD, US Eastern day ("" for Case Files cases, which aren't scheduled)
   title: string; // never sent to the browser before the case ends
   difficulty: number;
   status: "draft" | "scheduled" | "live";
@@ -52,6 +52,8 @@ export interface CaseData {
   search_terms: string[];
   questions: Question[];
   case_file: CaseFile;
+  /** Set by the pack registry for Case Files cases; never in the JSON. */
+  pack?: string;
 }
 
 export type PlayStatus = "in_progress" | "closed" | "cold";

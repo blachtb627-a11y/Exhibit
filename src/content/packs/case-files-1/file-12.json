@@ -1,0 +1,262 @@
+{
+  "id": "file-12",
+  "number": 12,
+  "publish_date": "",
+  "title": "The Depot Job",
+  "difficulty": 3,
+  "status": "live",
+  "search_terms": [
+    "Securitas",
+    "Tonbridge",
+    "Kent",
+    "2006",
+    "Colin Dixon",
+    "Dixon",
+    "Lee Murray",
+    "Murray",
+    "Paul Allen",
+    "Stuart Royle",
+    "Michelle Hogg",
+    "Hogg",
+    "Herne Bay",
+    "Morocco",
+    "Rabat",
+    "Bank of England",
+    "Elderslie",
+    "Ashford",
+    "Stockbury",
+    "A249",
+    "UFC"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A cash depot was robbed",
+        "A bank was hacked",
+        "An armoured van was hijacked",
+        "A jewellery store was raided",
+        "A casino was cheated",
+        "A train was robbed"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "In the early hours, staff at a secure building were tied up."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "A lorry was loaded with crates and driven away."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The building stored banknotes for the country's central bank."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "It became the biggest cash robbery in the country's history."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who was behind it?",
+      "options": [
+        "Bank staff",
+        "Terrorists",
+        "Corrupt police officers",
+        "Hackers",
+        "A family of farmers",
+        "A gang led by a cage fighter"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The robbers wore masks, but some had disguises of a much stranger kind."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Some of the gang changed how they looked before the job."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "A make-up artist had been hired to change their faces."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The suspected ringleader was a well-known mixed martial arts fighter."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they get in?",
+      "options": [
+        "They tunnelled in",
+        "They hid in a delivery",
+        "They hacked the doors",
+        "A guard let them in",
+        "They kidnapped the manager and his family",
+        "They rammed the gates"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The manager was stopped on his drive home."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The men who stopped him looked like police officers."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "An unmarked car with flashing lights had pulled him over, and his wife was told he'd been in an accident."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "With his wife and child held at gunpoint, he was forced to help the gang get inside."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did they leave most of the money behind?",
+      "options": [
+        "An alarm went off",
+        "Police arrived",
+        "The notes were marked",
+        "Their lorry was full",
+        "Staff fought back",
+        "They couldn't open the last vault"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The robbers spent a little over an hour inside."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Nothing and nobody stopped them."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Cages of notes were still standing in the building after they left."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "They had brought just one vehicle for the cash."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "An undercover officer in the gang",
+        "Marked notes",
+        "Abandoned vehicles and stashed cash led police to them",
+        "A dog found the cash",
+        "One robber confessed on television",
+        "Satellite tracking"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Within days, a van turned up in a hotel car park, still holding cash and weapons."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "More cash was found in a storage unit and at a house."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The make-up artist was tracked down and became a witness for the prosecution."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The suspected ringleader had already fled the country, but was arrested abroad months later."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "All were acquitted",
+        "Long sentences, and much of the money is still missing",
+        "Short sentences",
+        "The money was all recovered",
+        "Nobody was charged",
+        "They were pardoned"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Several men got long prison sentences."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The suspected ringleader couldn't be sent back, because there was no extradition deal."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He was jailed where he was caught instead, and his sentence was later increased."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Much of the money has never been recovered."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Securitas depot robbery, Kent, 2006",
+    "story": "On 21 February 2006, Colin Dixon, manager of the Securitas cash depot in Tonbridge, Kent, was pulled over on his way home by men in what looked like an unmarked police car. Other gang members, also posing as police, told his wife Lynn he had been in an accident and took her and their young son from their home. Held at gunpoint, Dixon was forced to help the gang into the depot, where 14 staff were tied up and locked in cash cages. The robbers left with about £53 million in banknotes, and left behind more than £150 million because their lorry was full. Police found a getaway van with cash and guns in a hotel car park, and more money elsewhere; a make-up artist who had disguised some of the gang gave evidence. Within days most of the gang had been arrested.",
+    "what_next": "Five men were convicted in 2008 and given long sentences; others were convicted later. The suspected ringleader, cage fighter Lee Murray, fled to Morocco, which had no extradition treaty with the UK; he was jailed there and his sentence was later increased. Much of the money was never found.",
+    "sources": [
+      {
+        "title": "Kent Police: Solving Securitas, the UK's biggest cash robbery",
+        "url": "https://www.kent.police.uk/news/kent/latest/policing-news/solving-securitas---the-uks-biggest-cash-robbery/"
+      },
+      {
+        "title": "History.com: Gang commits largest robbery in British history",
+        "url": "https://www.history.com/this-day-in-history/february-22/gang-commits-largest-robbery-in-british-history"
+      },
+      {
+        "title": "Irish Times: Gang jailed over Britain's biggest heist",
+        "url": "https://www.irishtimes.com/news/gang-jailed-over-britain-s-biggest-heist-1.817899"
+      }
+    ]
+  }
+}

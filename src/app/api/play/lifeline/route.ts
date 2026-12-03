@@ -3,9 +3,9 @@ import { extraHeart, hunch, HUNCH_COST } from "@/lib/game";
 import { apiError, commit, json, loadCtx, readBody, route, unwrap } from "@/lib/server/actions";
 
 export const POST = route(async (req: Request) => {
-  const { type } = await readBody(req);
+  const { type, caseId } = await readBody(req);
   if (type !== "hunch" && type !== "heart") return apiError("bad_request");
-  const ctx = await loadCtx();
+  const ctx = await loadCtx(caseId);
   if (ctx instanceof Response) return ctx;
 
   const next = type === "hunch" ? unwrap(hunch(ctx.play, ctx.c)) : unwrap(extraHeart(ctx.play));

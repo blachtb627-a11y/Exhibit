@@ -26,9 +26,10 @@ export interface Store {
   adjustLifelines(id: string, delta: number): Promise<number | null>;
   /** Saves streak fields only. */
   saveStreak(p: Player): Promise<void>;
-  getDailyPlay(playerId: string, caseId: string): Promise<Play | null>;
-  /** Inserts a new daily play, or returns the existing one if another request won the race. */
-  createDailyPlay(p: Play): Promise<Play>;
+  /** The player's play of a case: the daily (counted) one, or with `archive` the Case Files one. */
+  getPlay(playerId: string, caseId: string, archive?: boolean): Promise<Play | null>;
+  /** Inserts a new play, or returns the existing one if another request won the race. */
+  createPlay(p: Play): Promise<Play>;
   /** Saves if nobody saved since `p.version` was read. Returns false on conflict. */
   updatePlay(p: Play): Promise<boolean>;
   caseStats(caseId: string): Promise<CaseStats>;
@@ -36,15 +37,31 @@ export interface Store {
   logEvent(e: PlayEvent): Promise<void>;
   /** Moves an anonymous player's plays to an account (skipping cases the account played). */
   mergePlayers(fromId: string, toId: string): Promise<number>;
+  /** Products this player has bought (one row per purchase). */
+  ownedProducts(playerId: string): Promise<string[]>;
+  /**
+   * Records a paid purchase and adds any lifelines, once per payment id.
+   * Returns false if this payment was already recorded (webhook and return page both call it).
+   */
+  recordPurchase(x: Purchase): Promise<boolean>;
+}
+
+export interface Purchase {
+  playerId: string;
+  paymentId: string;
+  product: string;
+  amountCents: number;
+  lifelines: number;
 }
 
 export class MemoryStore implements Store {
   players = new Map<string, Player>();
   plays = new Map<string, Play>();
   events: PlayEvent[] = [];
+  purchases: Purchase[] = [];
 
-  private key(playerId: string, caseId: string) {
-    return `${playerId}|${caseId}`;
+  private key(playerId: string, caseId: string, archive = false) {
+    return `${playerId}|${caseId}|${archive ? "archive" : "daily"}`;
   }
   async getOrCreatePlayer(id: string) {
     let p = this.players.get(id);
@@ -83,23 +100,23 @@ export class MemoryStore implements Store {
     cur.bestStreak = p.bestStreak;
     cur.lastPlayedDate = p.lastPlayedDate;
   }
-  async getDailyPlay(playerId: string, caseId: string) {
-    return structuredClone(this.plays.get(this.key(playerId, caseId)) ?? null);
+  async getPlay(playerId: string, caseId: string, archive = false) {
+    return structuredClone(this.plays.get(this.key(playerId, caseId, archive)) ?? null);
   }
-  async createDailyPlay(p: Play) {
-    const k = this.key(p.playerId, p.caseId);
+  async createPlay(p: Play) {
+    const k = this.key(p.playerId, p.caseId, p.isArchive);
     if (!this.plays.has(k)) this.plays.set(k, structuredClone(p));
     return structuredClone(this.plays.get(k)!);
   }
   async updatePlay(p: Play) {
-    const k = this.key(p.playerId, p.caseId);
+    const k = this.key(p.playerId, p.caseId, p.isArchive);
     const cur = this.plays.get(k);
     if (!cur || cur.version !== p.version) return false;
     this.plays.set(k, { ...structuredClone(p), version: p.version + 1 });
     return true;
   }
   async caseStats(caseId: string) {
-    return computeCaseStats([...this.plays.values()].filter((p) => p.caseId === caseId));
+    return computeCaseStats([...this.plays.values()].filter((p) => p.caseId === caseId && !p.isArchive));
   }
   async playsForPlayer(playerId: string) {
     return [...this.plays.values()].filter((p) => p.playerId === playerId).map((p) => structuredClone(p));
@@ -111,12 +128,21 @@ export class MemoryStore implements Store {
     if (fromId === toId) return 0;
     let moved = 0;
     for (const [k, p] of [...this.plays]) {
-      if (p.playerId !== fromId || this.plays.has(this.key(toId, p.caseId))) continue;
+      if (p.playerId !== fromId || this.plays.has(this.key(toId, p.caseId, p.isArchive))) continue;
       this.plays.delete(k);
-      this.plays.set(this.key(toId, p.caseId), { ...p, playerId: toId });
+      this.plays.set(this.key(toId, p.caseId, p.isArchive), { ...p, playerId: toId });
       moved++;
     }
     return moved;
+  }
+  async ownedProducts(playerId: string) {
+    return this.purchases.filter((x) => x.playerId === playerId).map((x) => x.product);
+  }
+  async recordPurchase(x: Purchase) {
+    if (this.purchases.some((y) => y.paymentId === x.paymentId)) return false;
+    this.purchases.push({ ...x });
+    if (x.lifelines > 0) await this.adjustLifelines(x.playerId, x.lifelines);
+    return true;
   }
 }
 

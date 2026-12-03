@@ -32,6 +32,9 @@ In development, if no case is scheduled for today, the most recent case is serve
 | `EXHIBIT_MIN_SAMPLE` | `50` | Finished plays needed before any percentages are shown |
 | `NEXT_PUBLIC_SITE_URL` | request origin | Link shown in the share text |
 | `EXHIBIT_ALLOW_DRAFTS` | unset | Serve draft cases in a production build (testing only) |
+| `STRIPE_SECRET_KEY` | unset | Turns on real payments (Case Files and lifelines). Unset = the buy buttons say payments aren't switched on |
+| `STRIPE_WEBHOOK_SECRET` | unset | Signing secret of the Stripe webhook endpoint (see Payments) |
+| `EXHIBIT_FAKE_PAYMENTS` | unset | `1` grants purchases without paying when Stripe isn't set up. Local testing only, never in production |
 
 ## Accounts
 
@@ -74,6 +77,25 @@ Anonymous users who never come back pile up. Supabase has no automatic cleanup; 
 ```sql
 delete from auth.users where is_anonymous and created_at < now() - interval '60 days';
 ```
+
+## Case Files
+
+A one-time purchase ($4.99, set in `src/lib/products.ts`) unlocks a pack of 15 cases that can be played any time, in any order, separately from the daily case.
+
+- **An account is required** to buy and to play them, so the purchase and progress follow the player to any device. Anonymous players see the offer and are asked to create a free account first.
+- Same rules as the daily case (6 questions, 6 answers each, 3 hearts, lifelines). Plays are stored with `is_archive = true`, one per player per case, and never touch daily stats, streaks or percentiles.
+- The server checks ownership on every request (`resolveCase` in `src/lib/server/actions.ts`); a case's questions and answers never reach a browser that hasn't unlocked it.
+- Pack 1 (`src/content/packs/case-files-1/`) covers 15 heists, cons and frauds, each with 2-3 sources in its case file. The JSON is generated: edit the text in `scripts/cases/case_files_1_part*.py`, then run `python3 scripts/cases/build_case_files_1.py` (it also spreads the correct answers evenly across positions). `npm run check:cases` checks pack cases too.
+
+### Payments (Stripe)
+
+Checkout uses Stripe Checkout through its REST API. Prices come from the server, never the browser.
+
+1. In Stripe, copy the secret key into Vercel as `STRIPE_SECRET_KEY` (sensitive). Use a test key (`sk_test_...`) first.
+2. In Stripe, **Developers > Webhooks > Add endpoint**: `https://<your-domain>/api/stripe/webhook`, events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Put its signing secret in Vercel as `STRIPE_WEBHOOK_SECRET`.
+3. Redeploy. Buy something with Stripe's test card `4242 4242 4242 4242`, then switch to live keys.
+
+A purchase is recorded when Stripe calls the webhook or when the player lands back on the site, whichever comes first. Each payment is only counted once, so lifelines can't be added twice.
 
 ## Keeping cases un-googleable
 
@@ -119,6 +141,6 @@ scripts/check-cases.ts  CLI for the checker
 ## Not built yet
 
 - **Hosted Supabase project**: created with the schema applied; the dashboard auth settings, email service and keys in the hosting environment are still to do (see above).
-- **Payments**: `/api/store/checkout` requires an account, then returns 501. Needs Stripe Checkout, Billing and a webhook (the `purchases` table is ready).
-- Archive, settings screen, admin page, rate limiting, analytics, PWA/offline.
+- **Payments**: built, but off until the Stripe keys are added (see Payments). No refunds screen yet: refund in the Stripe dashboard and remove the row from `purchases`.
+- Archive pass (replaying past daily cases), settings screen, admin page, rate limiting, analytics, PWA/offline.
 - The sample case (`case-0001`) is a **draft**: facts need checking and it needs 2+ sources before it can be scheduled.

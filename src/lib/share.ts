@@ -12,19 +12,20 @@ const MARKER_EMOJI: Record<Marker, string> = {
 };
 
 export function shareText(opts: {
-  caseNumber: number;
+  /** "Case #12" for the daily case, "Case File #3" for Case Files. */
+  label: string;
   play: Play;
   title: string;
   gotThisFar: number | null;
   siteUrl: string;
 }): string {
-  const { caseNumber, play, title, gotThisFar, siteUrl } = opts;
+  const { label, play, title, gotThisFar, siteUrl } = opts;
   const markers = questionMarkers(play).map((m) => MARKER_EMOJI[m]).join("");
   const reached = play.status === "closed" ? "Case closed" : `Reached Q${Math.min(6, solvedCount(play) + 1)}`;
   const total = START_HEARTS + play.extraHearts;
   const hearts = "❤️".repeat(Math.max(0, play.hearts)) + "🖤".repeat(Math.max(0, total - play.hearts));
   const lines = [
-    `EXHIBIT Case #${caseNumber} 🕵️ ${title}`,
+    `EXHIBIT ${label} 🕵️ ${title}`,
     `${markers}  ${reached}  ${play.score.toLocaleString("en-US")}`,
     hearts + (play.lifelinesUsed ? `  💡${play.lifelinesUsed}` : ""),
   ];

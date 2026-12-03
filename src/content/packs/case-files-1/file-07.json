@@ -1,0 +1,257 @@
+{
+  "id": "file-07",
+  "number": 7,
+  "publish_date": "",
+  "title": "The Crime of the Century",
+  "difficulty": 3,
+  "status": "live",
+  "search_terms": [
+    "Brink's",
+    "Brinks",
+    "Boston",
+    "North End",
+    "1950",
+    "1956",
+    "O'Keefe",
+    "Specs",
+    "Tony Pino",
+    "Pino",
+    "McGinnis",
+    "Prince Street",
+    "Halloween",
+    "FBI",
+    "Considine",
+    "Massachusetts"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A casino was cheated",
+        "An armoured-car company's counting room was robbed",
+        "A train was robbed",
+        "A mint was burgled",
+        "A payroll truck was hijacked",
+        "A bank manager was kidnapped"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Just before closing time, staff in a counting room looked up to find masked men already inside."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Money bags, coins and paperwork lay scattered across the floor."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The company moved cash for banks and businesses all over the city."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Staff were tied up while the robbers filled heavy canvas bags and loaded them into a truck."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A gang of local career criminals",
+        "Mob hitmen from another city",
+        "Disgruntled employees",
+        "Former soldiers",
+        "A lone thief",
+        "Corrupt police officers"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The robbers wore matching coats and masks."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They spoke very little and moved like a well-rehearsed team."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "About eleven men took part, several with long records for burglary."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Some of them had spent many months sneaking into the building at night to study it."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they get in?",
+      "options": [
+        "Through a tunnel under the floor",
+        "Dressed as delivery men",
+        "A guard let them in",
+        "Through the roof",
+        "Hidden in a delivery crate",
+        "With copied keys to every door"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "None of the doors the robbers passed through had been forced."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "There was no alarm; for a while, nobody outside knew anything had happened."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "In the months before, someone quietly removed lock cylinders from the building, one at a time, and put them back the same night."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "A locksmith had made keys to fit each of those locks."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "What did they plan to do with the money?",
+      "options": [
+        "Send it abroad at once",
+        "Give it to charity",
+        "Pay a ransom",
+        "Fund a political group",
+        "Hide it until the hunt cooled off",
+        "Burn it to destroy evidence"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The gang had watched the building for a long time, waiting for a night with plenty of cash inside."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Most of what they took was cash, though they also grabbed cheques they could never use."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "At the time, it was the biggest robbery in the country's history."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "They agreed not to spend anything until it was safe."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "Marked banknotes",
+        "Fingerprints on a mask",
+        "A getaway truck was traced",
+        "A gang member turned informer",
+        "A phone tap",
+        "An anonymous letter"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "For years, no one was charged, despite a huge investigation."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "One of the gang was later jailed for something else and felt the others had cheated him of his share."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Someone tried to have him shot. He survived."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "From a hospital bed, he decided to tell investigators everything."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Short prison terms",
+        "All charges were dropped",
+        "Life sentences for most of the gang",
+        "They fled abroad",
+        "Fines only",
+        "A hung jury set them free"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Arrests came just days before the time limit on some charges ran out."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Two of the accused died before they could be tried."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The informer got a much lighter sentence than the others."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Most of the money was never found."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Great Brink's Robbery, Boston, 1950",
+    "story": "On the evening of 17 January 1950, a gang of about eleven men in navy coats, chauffeur's caps and rubber masks walked into the Brink's armoured-car depot in Boston's North End, tied up the staff and walked out with more than $2.7 million in cash, cheques and securities. They had spent months preparing, slipping into the building at night, removing lock cylinders so a locksmith could make keys, then putting them back. The FBI called it the crime of the century, but for six years nobody was charged. Then Joseph 'Specs' O'Keefe, jailed on another charge and angry about his share, survived an attempt on his life and began talking to the FBI in January 1956, days before the statute of limitations ran out on some charges.",
+    "what_next": "Eight men were convicted and given life sentences; two others died before trial. O'Keefe got a much lighter sentence. Only a small part of the money was ever recovered.",
+    "sources": [
+      {
+        "title": "FBI: Brink's robbery artifact",
+        "url": "https://www.fbi.gov/history/artifacts/brinks-robbery-cap"
+      },
+      {
+        "title": "History.com: Brink's armored car depot robbery",
+        "url": "https://www.history.com/this-day-in-history/january-17/brinks-armored-car-depot-robbery-boston-1950"
+      },
+      {
+        "title": "Smithsonian: The famous 1950 robbery that took years to solve",
+        "url": "https://www.smithsonianmag.com/smart-news/on-this-day-in-1950-thieves-stole-millions-in-a-famous-robbery-that-took-years-for-the-police-to-solve-180985843/"
+      }
+    ]
+  }
+}

@@ -1,8 +1,9 @@
 // Shared plumbing for the API route handlers.
 import "server-only";
 import type { GameError, Result } from "@/lib/game";
+import { findPackCase } from "@/content/packs";
 import type { CaseData, Play, Player } from "@/lib/types";
-import { getSession, getTodaysCase, NoSessionError, recordFinish, type Account } from "./session";
+import { getSession, getTodaysCase, NoSessionError, packAccess, recordFinish, type Account, type Session } from "./session";
 import { store, type PlayEvent } from "./store";
 import { playView, type PlayView } from "./view";
 
@@ -19,7 +20,11 @@ type ApiError =
   | "not_finished"
   | "conflict"
   | "no_session"
-  | "account_required";
+  | "account_required"
+  | "not_owned"
+  | "already_owned"
+  | "unknown_product"
+  | "payments_not_configured";
 
 const STATUS: Partial<Record<ApiError, number>> = {
   no_case: 404,
@@ -28,6 +33,9 @@ const STATUS: Partial<Record<ApiError, number>> = {
   bad_request: 400,
   no_session: 401,
   account_required: 401,
+  not_owned: 403,
+  unknown_product: 400,
+  payments_not_configured: 501,
 };
 
 export function apiError(error: ApiError) {
@@ -53,14 +61,28 @@ export interface Ctx {
   play: Play;
 }
 
-/** Loads player, today's case and their play, or returns an error response. */
-export async function loadCtx(): Promise<Ctx | Response> {
-  const { player, account } = await getSession();
-  const c = getTodaysCase();
-  if (!c) return apiError("no_case");
-  const play = await store.getDailyPlay(player.id, c.id);
+/**
+ * Finds the case a request is about: today's case, or with a `caseId` a Case
+ * Files case the player has unlocked. Returns an error response otherwise.
+ */
+export async function resolveCase(session: Session, caseId: unknown): Promise<CaseData | Response> {
+  if (caseId === undefined || caseId === null || caseId === "") {
+    return getTodaysCase() ?? apiError("no_case");
+  }
+  const found = typeof caseId === "string" ? findPackCase(caseId) : null;
+  if (!found) return apiError("no_case");
+  const access = await packAccess(session, found.pack);
+  return access === "ok" ? found.c : apiError(access);
+}
+
+/** Loads player, the case (today's, or a Case Files one) and their play, or returns an error response. */
+export async function loadCtx(caseId?: unknown): Promise<Ctx | Response> {
+  const session = await getSession();
+  const c = await resolveCase(session, caseId);
+  if (c instanceof Response) return c;
+  const play = await store.getPlay(session.player.id, c.id, Boolean(c.pack));
   if (!play) return apiError("no_play");
-  return { player, account, c, play };
+  return { player: session.player, account: session.account, c, play };
 }
 
 /**

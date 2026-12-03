@@ -1,0 +1,259 @@
+{
+  "id": "file-02",
+  "number": 2,
+  "publish_date": "",
+  "title": "The Stolen Trophy",
+  "difficulty": 1,
+  "status": "live",
+  "search_terms": [
+    "Jules Rimet",
+    "Rimet",
+    "World Cup",
+    "1966",
+    "Pickles",
+    "Westminster",
+    "Central Hall",
+    "Methodist",
+    "Stanley Gibbons",
+    "Betchley",
+    "Edward Betchley",
+    "Joe Mears",
+    "Mears",
+    "David Corbett",
+    "Corbett",
+    "Norwood",
+    "Beulah Hill",
+    "Football Association",
+    "England",
+    "London",
+    "FIFA",
+    "Cugullere"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A royal crown was stolen",
+        "A painting was swapped for a fake",
+        "A trophy was stolen from an exhibition",
+        "A stamp collection vanished",
+        "A medal was stolen from a museum",
+        "A famous diamond was stolen"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Far more valuable items on show nearby were left untouched."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "A padlocked display cabinet had been opened from the back."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The missing item was small, gold-coloured, and only on show there for a few weeks."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "It was due to be handed out at a huge sporting tournament a few months later."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who was convicted?",
+      "options": [
+        "Supporters of a rival nation",
+        "A small-time crook acting as a go-between",
+        "A security guard",
+        "A wealthy collector",
+        "Students playing a prank",
+        "A gang from abroad"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Soon after, the head of the national sports association got a phone call, then a parcel."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The parcel held a removable piece of the missing item and a note."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The man who turned up to collect was a former soldier with a record of petty crime."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He insisted he was only a middleman for someone he would only describe by a nickname."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How was it taken?",
+      "options": [
+        "The cabinet was opened while nobody was watching it",
+        "Thieves cut through the roof at night",
+        "It was swapped for a replica during cleaning",
+        "A fake fire alarm cleared the hall",
+        "A guard was bribed",
+        "A delivery driver carried it out in a crate"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Guards were in the building, but not standing by the cabinet at that moment."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Screws and the back panel of the cabinet had been removed."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "A church service was being held in another part of the building at the time."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The thief got away unseen in the middle of the day."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why was it taken?",
+      "options": [
+        "To melt it down for the metal",
+        "To embarrass the host nation",
+        "To win a bet",
+        "To sell it to a collector",
+        "As a political protest",
+        "To demand a ransom"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The parcel came with a note demanding cash in used notes."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The note warned that the item would be melted down if police were told."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The demand came only days after the theft hit the front pages."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Whoever had it never seemed interested in selling it to a collector."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How was it found?",
+      "options": [
+        "Police raided a jeweller",
+        "The thief handed it in",
+        "A guard found it hidden in the building",
+        "Builders dug it up",
+        "A dog sniffed it out under a hedge",
+        "It was swapped at the handover"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "A week after the theft it still hadn't turned up, even though someone had been arrested."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "It turned up in a quiet suburban street."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The one who spotted it wasn't a police officer or a detective."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "A man was out on a walk when his companion started sniffing at something under a hedge."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Life in prison",
+        "Nobody was ever charged",
+        "Everyone got off with a fine",
+        "The go-between got two years in prison",
+        "The thief was deported",
+        "A six-month suspended sentence"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The real thief was never officially identified."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The man arrested at the handover was convicted of demanding money with menaces."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The hero of the story was invited to the celebration banquet after the tournament."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The host nation went on to win the tournament that summer."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The World Cup trophy theft, London, 1966",
+    "story": "Months before England hosted the 1966 World Cup, the Jules Rimet Trophy was on show at a stamp exhibition in Westminster's Central Hall. On a Sunday in March, while a church service was going on elsewhere in the building, someone removed the back of its cabinet and took it, leaving far more valuable stamps behind. Days later, the chairman of the Football Association, Joe Mears, got a phone call and a parcel containing the trophy's removable lining and a ransom demand, threatening to melt the trophy down. Police set up a handover and arrested Edward Betchley, a petty criminal and former soldier who said he was only a middleman. A week after the theft, David Corbett was walking his dog, Pickles, in south London when the dog found the trophy wrapped in newspaper under a hedge.",
+    "what_next": "Betchley was jailed for two years. The actual thief was never officially identified. England won the tournament, and Pickles became a celebrity and was invited to the winners' banquet.",
+    "sources": [
+      {
+        "title": "FIFA: Pickles and the stolen World Cup",
+        "url": "https://inside.fifa.com/news/pickles-and-the-stolen-world-cup-2771152"
+      },
+      {
+        "title": "Wikipedia: 1966 theft of the Jules Rimet Trophy",
+        "url": "https://en.wikipedia.org/wiki/1966_theft_of_the_Jules_Rimet_Trophy"
+      }
+    ]
+  }
+}

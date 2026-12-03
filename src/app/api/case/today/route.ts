@@ -17,6 +17,6 @@ export const GET = route(async () => {
     account,
   };
   if (!c) return json({ ...base, caseNumber: null, play: null });
-  const play = await store.getDailyPlay(player.id, c.id);
+  const play = await store.getPlay(player.id, c.id);
   return json({ ...base, caseNumber: c.number, play: play ? playView(c, play, player) : null });
 });

@@ -4,9 +4,9 @@ import { openExhibit } from "@/lib/game";
 import { apiError, commit, json, loadCtx, readBody, route, unwrap } from "@/lib/server/actions";
 
 export const POST = route(async (req: Request) => {
-  const { label } = await readBody(req);
+  const { label, caseId } = await readBody(req);
   if (label !== "B" && label !== "C" && label !== "D") return apiError("bad_request");
-  const ctx = await loadCtx();
+  const ctx = await loadCtx(caseId);
   if (ctx instanceof Response) return ctx;
 
   const r = unwrap(openExhibit(ctx.play, label));

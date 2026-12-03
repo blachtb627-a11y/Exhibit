@@ -4,16 +4,18 @@ import { apiError, json, loadCtx, route } from "@/lib/server/actions";
 import { store } from "@/lib/server/store";
 import { playView } from "@/lib/server/view";
 import { shareText } from "@/lib/share";
-import { funnel, gotThisFarPct, percentile, titleFor } from "@/lib/stats";
+import { computeCaseStats, funnel, gotThisFarPct, percentile, titleFor } from "@/lib/stats";
 import { msUntilNextCase } from "@/lib/time";
 
 export const GET = route(async (req: Request) => {
-  const ctx = await loadCtx();
+  const ctx = await loadCtx(new URL(req.url).searchParams.get("case"));
   if (ctx instanceof Response) return ctx;
   const { c, play, player } = ctx;
   if (play.status === "in_progress") return apiError("not_finished");
 
-  const stats = await store.caseStats(c.id);
+  // Case Files plays have no crowd stats: everyone plays them on different days.
+  const daily = !c.pack;
+  const stats = daily ? await store.caseStats(c.id) : computeCaseStats([]);
   const closed = play.status === "closed";
   const solved = solvedCount(play);
   const gotThisFar = gotThisFarPct(stats, closed ? 6 : solved);
@@ -29,9 +31,9 @@ export const GET = route(async (req: Request) => {
     gotThisFar,
     percentile: beats,
     title,
-    funnel: funnel(stats),
+    funnel: daily ? funnel(stats) : null,
     youStage: closed ? 6 : solved,
-    share: shareText({ caseNumber: c.number, play, title, gotThisFar, siteUrl }),
+    share: shareText({ label: daily ? `Case #${c.number}` : `Case File #${c.number}`, play, title, gotThisFar, siteUrl }),
     caseFile: c.case_file,
     msUntilNext: msUntilNextCase(),
   });

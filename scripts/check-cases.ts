@@ -5,15 +5,30 @@ import { join } from "node:path";
 import { checkCaseSearchSafety, checkCaseShape } from "../src/lib/searchSafety";
 import type { CaseData } from "../src/lib/types";
 
-const dir = join(process.cwd(), "src/content/cases");
-const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+// Daily cases, plus every Case Files pack (one folder per pack).
+const root = join(process.cwd(), "src/content");
+const dirs = [
+  "cases",
+  ...readdirSync(join(root, "packs"), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => `packs/${d.name}`),
+];
+const files = dirs.flatMap((d) =>
+  readdirSync(join(root, d))
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((f) => `${d}/${f}`),
+);
+const seenIds = new Set<string>();
 
 let errors = 0;
 let warnings = 0;
 
 for (const file of files) {
-  const c = JSON.parse(readFileSync(join(dir, file), "utf8")) as CaseData;
+  const c = JSON.parse(readFileSync(join(root, file), "utf8")) as CaseData;
   const shape = checkCaseShape(c);
+  if (seenIds.has(c.id)) shape.push(`duplicate case id "${c.id}"`);
+  seenIds.add(c.id);
   const findings = checkCaseSearchSafety(c);
   const caseErrors = shape.length + findings.filter((f) => f.severity === "error").length;
   const caseWarnings = findings.filter((f) => f.severity === "warning").length;

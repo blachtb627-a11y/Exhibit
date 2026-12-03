@@ -1,0 +1,259 @@
+{
+  "id": "file-13",
+  "number": 13,
+  "publish_date": "",
+  "title": "The Diamond Raid That Wasn't",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Millennium Dome",
+    "Dome",
+    "Millennium Star",
+    "De Beers",
+    "Greenwich",
+    "Thames",
+    "2000",
+    "JCB",
+    "Ray Betson",
+    "Betson",
+    "William Cockram",
+    "Cockram",
+    "Kevin Meredith",
+    "Operation Magician",
+    "Flying Squad",
+    "London",
+    "Bow Creek",
+    "Millennium"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A bank robbery",
+        "An attempted diamond raid",
+        "An art theft",
+        "A cash depot robbery",
+        "A kidnapping",
+        "A bomb threat"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Just after opening time, a loud crash shook a busy tourist attraction."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Men ran straight for a room where precious stones were on display."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The stones they wanted were some of the largest and most perfect ever found."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "One of them was famous for being completely flawless."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A gang of career robbers",
+        "Museum staff",
+        "Teenagers",
+        "Activists",
+        "Foreign mercenaries",
+        "Corrupt police officers"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The gang had tried robbing security vans before."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They had done their homework, visiting the building in advance."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "One of them later said his only regret was not getting away with it."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Police had been following some of them for weeks."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they plan to do it?",
+      "options": [
+        "Tunnel in from a sewer",
+        "Pose as cleaners",
+        "Hide inside overnight",
+        "Hack the alarms",
+        "Bribe a guard",
+        "Ram the building with a digger and flee by boat"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The gang didn't bother trying to be quiet."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They planned to leave a different way from how they came in."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Heavy machinery smashed through a fence and into the building."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "A fast boat was waiting at the riverbank nearby."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "What were they after?",
+      "options": [
+        "Cash from the ticket office",
+        "To free a prisoner",
+        "To make a protest",
+        "To destroy the exhibition",
+        "One of the world's most valuable diamonds",
+        "Insurance money"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "One stone on show was valued at many times the others."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Stones that famous would have to be recut or sold in secret."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The gang believed the real stones were in the case."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The stones had been swapped for worthless copies before the raid."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "A guard pressed an alarm",
+        "The boat broke down",
+        "An informer inside the gang",
+        "Police were waiting for them in disguise",
+        "Fingerprints",
+        "The digger got stuck"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Police had linked some of the gang to earlier failed robberies."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Officers watched the gang scout the building."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Many of the staff that morning were really armed officers in disguise."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The gang was arrested inside the vault room."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "All were acquitted",
+        "A fine",
+        "Long prison sentences",
+        "They escaped by boat",
+        "Community service",
+        "Charges dropped"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The gang was convicted of conspiracy to rob."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The two leaders got eighteen years each."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Those sentences were later cut on appeal."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The real diamonds were never in danger."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Millennium Dome diamond raid, London, 2000",
+    "story": "On 7 November 2000, a gang smashed into London's Millennium Dome with a JCB digger, aiming for the De Beers diamond exhibition and the 203-carat Millennium Star, then one of the most valuable diamonds in the world. They wore gas masks, threw smoke bombs, and used a nail gun and sledgehammer on the reinforced glass, with a speedboat waiting on the Thames. But the Flying Squad had been watching them for months in Operation Magician. About 200 armed officers were in place, many disguised as Dome staff, and the real diamonds had been swapped for replicas. The gang was arrested inside the vault.",
+    "what_next": "In 2002 the gang was convicted; leaders Ray Betson and William Cockram got 18 years, later reduced on appeal. The raid was later the subject of documentaries, including Netflix's The Diamond Heist.",
+    "sources": [
+      {
+        "title": "Irish Times: Four jailed for daring diamond raid on Dome",
+        "url": "https://www.irishtimes.com/news/four-jailed-for-daring-diamond-raid-on-dome-1.1050924"
+      },
+      {
+        "title": "Crime+Investigation: The Millennium Dome heist",
+        "url": "https://crimeandinvestigation.co.uk/crime-files/millennium-dome-heist"
+      },
+      {
+        "title": "Wikipedia: Millennium Dome raid",
+        "url": "https://en.wikipedia.org/wiki/Millennium_Dome_raid"
+      }
+    ]
+  }
+}

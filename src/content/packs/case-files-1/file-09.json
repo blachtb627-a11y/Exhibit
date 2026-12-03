@@ -1,0 +1,262 @@
+{
+  "id": "file-09",
+  "number": 9,
+  "publish_date": "",
+  "title": "The Blood Test That Wasn't",
+  "difficulty": 1,
+  "status": "live",
+  "search_terms": [
+    "Theranos",
+    "Elizabeth Holmes",
+    "Holmes",
+    "Sunny Balwani",
+    "Balwani",
+    "Edison",
+    "Walgreens",
+    "Stanford",
+    "Tyler Shultz",
+    "Shultz",
+    "Carreyrou",
+    "Wall Street Journal",
+    "Bad Blood",
+    "Palo Alto",
+    "Silicon Valley",
+    "2015",
+    "2018",
+    "2022",
+    "Siemens",
+    "Pfizer",
+    "nanotainer"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A drug company faked a vaccine",
+        "A hospital overbilled patients",
+        "A pharmacy sold fake pills",
+        "A health-tech company lied about its technology",
+        "A lab was burgled",
+        "A doctor sold prescriptions"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Investors poured money into a start-up promising faster, cheaper medical tests."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The company promised tests that needed far less than usual from each patient."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "It claimed a few drops of blood from a fingertip were enough for a huge range of tests."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Its own machines kept failing, so many tests were quietly run on ordinary lab equipment."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who was behind it?",
+      "options": [
+        "A rogue lab technician",
+        "A big drug company",
+        "A young founder who dropped out of university",
+        "A gang of hackers",
+        "A hospital board",
+        "A foreign government"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The founder was celebrated on magazine covers as a visionary."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "She rarely let outsiders see inside the lab."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "She had left a top university at nineteen to start the company."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "She dressed in black polo necks and spoke in a deep voice."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they hide it?",
+      "options": [
+        "Bribed the regulators",
+        "Staged demos, secrecy and misleading reports",
+        "Forged medical licences",
+        "Hacked hospital systems",
+        "Stole a rival's patent",
+        "Sold counterfeit drugs"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Demonstrations for important visitors were carefully managed."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Staff were told not to talk about their work, even to each other."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Investors were shown reports carrying the logos of big drug companies, which hadn't approved them."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Inconvenient test results were thrown out as outliers."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did they do it?",
+      "options": [
+        "To keep the money and the company going",
+        "On orders from a foreign government",
+        "To sabotage a rival",
+        "To harvest patients' data",
+        "To sell blood samples",
+        "To dodge taxes"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "At its peak, the company was one of the most valuable start-ups in the country."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "On paper, the founder's stake made her one of the richest women anywhere."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Every new round of investment depended on the technology seeming to work."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Admitting the problems would very likely have ended the company."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How did it unravel?",
+      "options": [
+        "A police raid",
+        "An audit by investors",
+        "A patient sued",
+        "A rival leaked their files",
+        "The founder confessed",
+        "A whistleblower and a newspaper investigation"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Some employees grew alarmed at what they saw in the lab."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "One young employee, whose grandfather sat on the company's board, raised concerns."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "A reporter at a major newspaper started asking questions."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "His articles led to inspections, lawsuits and the collapse of the company."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "She was acquitted",
+        "A fine",
+        "House arrest",
+        "She fled abroad",
+        "Over eleven years in prison",
+        "Community service"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "A jury found her guilty of defrauding investors, but not patients."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "She was sentenced to more than a decade in prison."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Her former partner was convicted separately and got an even longer sentence."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The company was shut down."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "Theranos, Silicon Valley, 2003-2018",
+    "story": "Elizabeth Holmes dropped out of Stanford at 19 to found Theranos, which claimed it could run hundreds of tests from a few drops of blood from a fingertip. She raised hundreds of millions of dollars, signed a deal with Walgreens, and at its peak the company was valued at about $9 billion. In reality its Edison machines didn't work reliably; many tests were run on modified commercial equipment, and some patients received wrong results. Employees including Tyler Shultz, whose grandfather George Shultz sat on the board, raised concerns. In 2015 Wall Street Journal reporter John Carreyrou published the first of a series of investigations, and regulators, investors and partners followed.",
+    "what_next": "Theranos was dissolved in 2018. In 2022 Holmes was convicted of defrauding investors and sentenced to 11 years and 3 months. Her former partner and company president, Sunny Balwani, got almost 13 years.",
+    "sources": [
+      {
+        "title": "NPR: Elizabeth Holmes sentenced to over 11 years",
+        "url": "https://www.npr.org/2022/11/18/1137606060/elizabeth-holmes-sentenced-11-years-prison%E2%80%9C"
+      },
+      {
+        "title": "CBS News: Elizabeth Holmes sentenced for Theranos fraud",
+        "url": "https://www.cbsnews.com/news/elizabeth-holmes-sentenced-theranos-fraud-11-years"
+      },
+      {
+        "title": "Euronews: Elizabeth Holmes sentenced",
+        "url": "https://www.euronews.com/2022/11/19/elizabeth-holmes-sentenced-to-more-than-11-years-in-prison-for-theranos-fraud"
+      }
+    ]
+  }
+}

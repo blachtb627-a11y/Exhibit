@@ -1,0 +1,256 @@
+{
+  "id": "file-05",
+  "number": 5,
+  "publish_date": "",
+  "title": "The Diamond Centre Heist",
+  "difficulty": 3,
+  "status": "live",
+  "search_terms": [
+    "Antwerp",
+    "Belgium",
+    "Diamond Centre",
+    "Diamond Center",
+    "2003",
+    "Notarbartolo",
+    "Leonardo",
+    "School of Turin",
+    "Turin",
+    "Italian",
+    "Speedy",
+    "King of Keys",
+    "Van Camp",
+    "E19",
+    "Wired"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "An armoured truck was robbed",
+        "A jewellery shop was raided",
+        "A cargo plane was robbed",
+        "A museum lost its crown jewels",
+        "A bank's computers were hacked",
+        "A diamond vault was emptied"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Staff came down after a quiet weekend to find the vault door wide open."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Dozens of small steel boxes had been forced open, their contents gone."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The building sat at the heart of a global trade in small, very valuable stones."
+        },
+        {
+          "label": "D",
+          "type": "observation",
+          "text": "Loose gems, gold and cash were scattered on the floor, left behind in the rush."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "Corrupt guards",
+        "A lone hacker",
+        "A military unit",
+        "Rival dealers",
+        "A gang led by a man posing as a gem trader",
+        "Teenage burglars"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Whoever did it had studied the security system very closely."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "One tenant had rented an office in the building for over two years."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He had his own box in the vault, which gave him regular access to it."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "His crew had a reputation in their home city as some of the best thieves anywhere."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they get in?",
+      "options": [
+        "They tunnelled in from a sewer",
+        "They took the guards hostage",
+        "They blew the door with explosives",
+        "They beat each layer of security with simple tricks",
+        "They hacked the alarm remotely",
+        "They bribed the night guard"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The vault had a heat and motion sensor, a magnetic door sensor, a combination dial and a huge key lock."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Nothing had been blown open or cut through."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "According to one account, a heat sensor was sprayed with something so it wouldn't notice body heat."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "According to one account, a real key to the vault was kept in a storeroom nearby, where the gang found it."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "What made the haul so hard to trace?",
+      "options": [
+        "It was melted down at once",
+        "It was shipped abroad by post",
+        "Much of it was uncut and unregistered",
+        "It was buried in a forest",
+        "It was sold at auction the next day",
+        "It was hidden in the building"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Box holders were often vague about what they had kept inside."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Many stones had never been cut, so they had no recorded shape or markings."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Some of what was stored there was never officially declared."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Almost none of the haul has ever been found."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "A fingerprint in the vault",
+        "Rubbish they dumped by a road",
+        "An informer",
+        "A tracking device in a gem",
+        "A border search",
+        "Camera footage of their faces"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The gang drove off planning to get rid of anything that linked them to the job."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "A local man found bags of rubbish dumped on his land near a motorway."
+        },
+        {
+          "label": "C",
+          "type": "observation",
+          "text": "Inside were vault paperwork, video tape and a half-eaten sandwich."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "A receipt and DNA led detectives to a tenant of the building."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "The leader got ten years in prison",
+        "Life in prison",
+        "All were acquitted",
+        "They escaped abroad",
+        "Community service",
+        "A fine only"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Several of the gang were convicted in the country where it happened."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The leader got the heaviest sentence; others got around five years each."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The leader insisted to the end that the true story was more complicated than police said."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Most of the stones were never recovered."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Antwerp diamond heist, Belgium, 2003",
+    "story": "Over the weekend of 15-16 February 2003, thieves emptied more than a hundred safe deposit boxes in the vault beneath the Antwerp Diamond Centre, two floors underground and protected by layers of alarms and locks. The ringleader, Leonardo Notarbartolo, had rented an office and a vault box in the building for over two years, posing as a gem trader, which let him study the security. His crew, from Turin, got past the sensors and locks without forcing anything. The haul was estimated at around $100 million. The gang dumped a bag of rubbish beside a road near the E19 motorway; the landowner found vault papers, video tape and a half-eaten salami sandwich. DNA and receipts led police to Notarbartolo.",
+    "what_next": "Notarbartolo was sentenced to ten years and his accomplices to about five each. He later claimed the job was an insurance fraud set up by dealers, which was never proved. Most of the diamonds were never found.",
+    "sources": [
+      {
+        "title": "National Geographic: The biggest diamond heist",
+        "url": "https://www.nationalgeographic.com/culture/article/130509-diamond-heist-crime-jewel-thief"
+      },
+      {
+        "title": "Wikipedia: Antwerp diamond heist",
+        "url": "https://en.wikipedia.org/wiki/Antwerp_diamond_heist"
+      },
+      {
+        "title": "Guinness World Records: Largest diamond heist",
+        "url": "https://www.guinnessworldrecords.com/world-records/112164-largest-diamond-heist"
+      }
+    ]
+  }
+}

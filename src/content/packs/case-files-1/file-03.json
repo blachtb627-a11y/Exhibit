@@ -1,0 +1,262 @@
+{
+  "id": "file-03",
+  "number": 3,
+  "publish_date": "",
+  "title": "The Great Train Robbery",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Great Train Robbery",
+    "1963",
+    "1964",
+    "Leatherslade",
+    "Bridego",
+    "Buckinghamshire",
+    "Cheddington",
+    "Ronnie Biggs",
+    "Biggs",
+    "Bruce Reynolds",
+    "Buster Edwards",
+    "Charlie Wilson",
+    "Jack Mills",
+    "Monopoly",
+    "Royal Mail",
+    "Glasgow",
+    "London",
+    "Brazil",
+    "Rio",
+    "ketchup",
+    "Aylesbury"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A bank was tunnelled into",
+        "A cargo plane was hijacked",
+        "An armoured van was ambushed",
+        "A mail train was robbed",
+        "A post office was burgled",
+        "A ship was boarded at sea"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "In the middle of the night, a driver stopped because a signal told him to."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Sacks were passed hand to hand down an embankment into waiting vehicles."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The coach behind the engine carried sacks of used banknotes."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The crew uncoupled the engine and the first two coaches, leaving the rest behind."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A group of railway workers",
+        "Soldiers on leave",
+        "A large gang of career criminals",
+        "A political group",
+        "A lone gunman",
+        "Corrupt police officers"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Around fifteen men took part."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Several already had records for robbery and theft."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "They had brought along an older man to drive the train, but he couldn't work that type of engine."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "One member later became famous for escaping from prison and living abroad for decades."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they stop it?",
+      "options": [
+        "They blew up the track",
+        "They faked a red signal",
+        "They rode on board as passengers",
+        "They bribed the driver",
+        "They derailed it at a bend",
+        "They pulled the emergency cord"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The driver's assistant walked to a trackside phone and found its wires had been cut."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "The signal had been tampered with."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "One light on the signal post was covered up, and a battery was wired to the other."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "With the light switched, the driver had no choice but to stop and wait."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "What were they after?",
+      "options": [
+        "A huge haul of used banknotes",
+        "Gold bars",
+        "Secret government papers",
+        "A prisoner being transferred",
+        "Diamonds from a mine",
+        "Weapons for a rebellion"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The gang had been tipped off about what the train would be carrying."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "After a long holiday weekend, there was more on board than usual."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The haul was so big it took the gang ages to count."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Each man's share was meant to set him up for life."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "An informer inside the gang",
+        "Marked banknotes",
+        "A getaway car crash",
+        "A phone tap",
+        "One of them confessed on television",
+        "Fingerprints at their hideout"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The gang hid at a remote farmhouse while they waited for the search to die down."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They planned to have the place cleaned after they left. It never happened."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Police found a board game the men had played using real stolen notes."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Prints on the game and on a sauce bottle tied several of them to the farm."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Short sentences and fines",
+        "All were acquitted",
+        "They were deported",
+        "Community service",
+        "Very long prison sentences",
+        "The case never came to trial"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Many of them were in custody within months."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The train driver had been hit over the head, and the judge wanted to send a message."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Most got thirty years."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Two of the men later escaped from prison, and most of the money was never found."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Great Train Robbery, England, 1963",
+    "story": "In the early hours of 8 August 1963, a gang of around fifteen men stopped the Royal Mail train from Glasgow to London at a signal in Buckinghamshire. They had covered the green light with a glove and wired a battery to the red one. They uncoupled the engine and the high-value coach, beat the driver, Jack Mills, and drove on to Bridego Bridge, where they unloaded over £2.6 million in used notes. The gang hid at Leatherslade Farm. The person paid to clean it never did, and police found fingerprints on a Monopoly set and a ketchup bottle. Most of the gang were arrested within months.",
+    "what_next": "In 1964 most of the robbers were sentenced to 30 years. Charlie Wilson and Ronnie Biggs later escaped; Biggs lived in Brazil until he returned in 2001. Most of the money was never recovered.",
+    "sources": [
+      {
+        "title": "British Transport Police: The Great Train Robbery",
+        "url": "https://www.btp.police.uk/police-forces/british-transport-police/areas/campaigns/our-history/crime-history/great-train-robbery/"
+      },
+      {
+        "title": "The National Archives blog: The Great Train Robbery",
+        "url": "https://blog.nationalarchives.gov.uk/the-great-train-robbery"
+      },
+      {
+        "title": "Crime+Investigation: The Great Train Robbery",
+        "url": "https://www.crimeandinvestigation.co.uk/crime-files/great-train-robbery"
+      }
+    ]
+  }
+}

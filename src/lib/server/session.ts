@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { ALL_CASES } from "@/content/cases";
+import type { Pack } from "@/content/packs";
 import { addDays, gameDate } from "@/lib/time";
 import type { CaseData, Player } from "@/lib/types";
 import { store } from "./store";
@@ -101,6 +102,17 @@ export function getTodaysCase(): CaseData | null {
     .filter((c) => c.publish_date <= today)
     .sort((a, b) => b.publish_date.localeCompare(a.publish_date));
   return past[0] ?? playable[0] ?? null;
+}
+
+/**
+ * Case Files need a real account (so a purchase follows the player to any
+ * device) and the pack's product. Without Supabase (local testing) there are
+ * no accounts, so only the purchase is checked.
+ */
+export async function packAccess(s: Session, pack: Pack): Promise<"ok" | "account_required" | "not_owned"> {
+  if (s.account.enabled && s.account.anonymous) return "account_required";
+  const owned = await store.ownedProducts(s.player.id);
+  return owned.includes(pack.product) ? "ok" : "not_owned";
 }
 
 /** Updates the streak for a play finished today. Saves it and pays the 7-day bonus. */

@@ -1,15 +1,19 @@
-// Creates or resumes today's play. One counted play per player per case.
+// Creates or resumes a play: today's case, or with `caseId` an unlocked Case Files case.
+// One play per player per case.
 import { newPlay } from "@/lib/game";
-import { apiError, json, route } from "@/lib/server/actions";
-import { getSession, getTodaysCase } from "@/lib/server/session";
+import { json, readBody, resolveCase, route } from "@/lib/server/actions";
+import { getSession } from "@/lib/server/session";
 import { store } from "@/lib/server/store";
 import { playView } from "@/lib/server/view";
 
-export const POST = route(async () => {
-  const { player } = await getSession();
-  const c = getTodaysCase();
-  if (!c) return apiError("no_case");
-  let play = await store.getDailyPlay(player.id, c.id);
-  if (!play) play = await store.createDailyPlay(newPlay(crypto.randomUUID(), player.id, c.id, false, Date.now()));
+export const POST = route(async (req: Request) => {
+  const { caseId } = await readBody(req);
+  const session = await getSession();
+  const { player } = session;
+  const c = await resolveCase(session, caseId);
+  if (c instanceof Response) return c;
+  const archive = Boolean(c.pack);
+  let play = await store.getPlay(player.id, c.id, archive);
+  if (!play) play = await store.createPlay(newPlay(crypto.randomUUID(), player.id, c.id, archive, Date.now()));
   return json(playView(c, play, player));
 });
