@@ -110,6 +110,7 @@ export function getTodaysCase(): CaseData | null {
  * no accounts, so only the purchase is checked.
  */
 export async function packAccess(s: Session, pack: Pack): Promise<"ok" | "account_required" | "not_owned"> {
+  if (!pack.product) return "ok";
   if (s.account.enabled && s.account.anonymous) return "account_required";
   const owned = await store.ownedProducts(s.player.id);
   return owned.includes(pack.product) ? "ok" : "not_owned";
@@ -126,4 +127,13 @@ export async function recordFinish(player: Player): Promise<void> {
   if (player.currentStreak % 7 === 0) {
     player.lifelineBalance = (await store.adjustLifelines(player.id, 2)) ?? player.lifelineBalance;
   }
+}
+
+/**
+ * The daily case needs a real account, so lifelines, streaks and past results
+ * are kept and compared fairly. Without Supabase (local testing, or before
+ * accounts are switched on) there are no accounts, so anyone can play it.
+ */
+export function dailyNeedsAccount(s: Session): boolean {
+  return s.account.enabled && s.account.anonymous;
 }

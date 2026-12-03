@@ -1,0 +1,264 @@
+{
+  "id": "daily-003",
+  "number": 3,
+  "publish_date": "2026-12-05",
+  "title": "The Stolen Coffin",
+  "difficulty": 1,
+  "status": "live",
+  "search_terms": [
+    "Chaplin",
+    "Charlie",
+    "Charles",
+    "Corsier",
+    "Vevey",
+    "Switzerland",
+    "Swiss",
+    "Lausanne",
+    "Geneva",
+    "Oona",
+    "Wardas",
+    "Ganev",
+    "Gantcho",
+    "Gantscho",
+    "Roman",
+    "1977",
+    "1978",
+    "Tramp",
+    "Rochat",
+    "Paschoud",
+    "Hollywood",
+    "Polish",
+    "Bulgarian"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A coffin was dug up and taken",
+        "A grave was vandalised with paint",
+        "A funeral was faked",
+        "A will was forged",
+        "A body was swapped at a morgue",
+        "A statue was stolen from a cemetery"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The ground in a small village graveyard had been freshly disturbed."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Whoever did it had worked through the night with shovels."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The grave belonged to one of the most famous entertainers who ever lived."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The funeral, a few months earlier, had been small and private."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A rival film studio",
+        "Two car mechanics short of money",
+        "Obsessed fans",
+        "Medical students",
+        "A political group",
+        "The cemetery gardener"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Both men had come from abroad to look for work."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They worked with engines, not with crime."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "One was the planner; the other did as he was told."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The planner said he got the idea from a similar crime he had read about."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they try to make money from it?",
+      "options": [
+        "Sold it to a museum",
+        "Sold the story to a newspaper",
+        "Demanded a ransom from the widow",
+        "Charged fans to see it",
+        "Sold it to a private collector",
+        "Auctioned it in secret"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The family started getting phone calls from a man with a foreign accent."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The caller wanted a huge payment."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The caller used a false name."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The widow refused to pay, saying her husband would have found the whole thing ridiculous."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did they do it?",
+      "options": [
+        "Revenge on the family",
+        "To win a bet",
+        "Fans wanting to be close to him",
+        "To pay for a business of their own",
+        "A collector paid them",
+        "To protest against the film industry"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Both men were broke."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They expected a rich family to pay quickly."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "One of them hoped to open his own garage."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "They had no grudge against the man in the grave."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "A fingerprint on a shovel",
+        "A tip from a neighbour",
+        "They confessed to a priest",
+        "A farmer saw them digging",
+        "Police traced calls to public phone boxes",
+        "Sniffer dogs found the coffin"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Police listened in on the family's phone line."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The calls always came from public phone boxes."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Police watched hundreds of phone boxes around the region."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Officers grabbed the caller while he was still making a call."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Life in prison for both",
+        "Both found not guilty",
+        "Both deported without trial",
+        "Hard labour for both",
+        "A fine and nothing more",
+        "Prison for one, a suspended sentence for the other"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The coffin was found buried in a farm field not far away."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The planner got the heavier punishment."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The judge decided the second man had mostly followed orders."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The family reburied the body under a thick layer of concrete."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "Charlie Chaplin's stolen coffin, Switzerland, 1978",
+    "story": "Charlie Chaplin died on Christmas Day 1977 and was buried in the village cemetery of Corsier-sur-Vevey, near Lake Geneva. On the night of 1-2 March 1978, his coffin was dug up and taken. The thieves were two car mechanics who had come to Switzerland for work: Roman Wardas, from Poland, and Gantcho Ganev, from Bulgaria. Wardas phoned the family under a false name and demanded a ransom of around $600,000. Chaplin's widow, Oona, refused to pay, reportedly saying Charlie would have thought it ridiculous. Police tapped the family's phone and watched about 200 phone boxes in the area. In May 1978, Wardas was arrested while making a call. He led police to a cornfield nearby, where the coffin had been buried.",
+    "what_next": "Wardas, the planner, was sentenced to four and a half years in prison. Ganev was judged to have played a lesser part and got an 18-month suspended sentence. Chaplin was reburied in a grave lined with concrete.",
+    "sources": [
+      {
+        "title": "History.com: Grave robbers steal Charlie Chaplin's body",
+        "url": "https://www.history.com/this-day-in-history/march-2/grave-robbers-steal-charlie-chaplins-body"
+      },
+      {
+        "title": "Smithsonian: Grave robbers once held Charlie Chaplin's body for ransom",
+        "url": "https://www.smithsonianmag.com/smart-news/grave-robbers-once-held-charlie-chaplins-body-ransom-180954443/"
+      },
+      {
+        "title": "History Today: Charlie Chaplin's coffin stolen",
+        "url": "https://www.historytoday.com/archive/charlie-chaplin%E2%80%99s-coffin-stolen"
+      }
+    ]
+  }
+}

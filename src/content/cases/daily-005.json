@@ -1,0 +1,267 @@
+{
+  "id": "daily-005",
+  "number": 5,
+  "publish_date": "2026-12-07",
+  "title": "The Lost Notebooks",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Hitler",
+    "Adolf",
+    "Kujau",
+    "Konrad",
+    "Heidemann",
+    "Gerd",
+    "Stern",
+    "Hamburg",
+    "Germany",
+    "German",
+    "1983",
+    "1985",
+    "Trevor-Roper",
+    "Bundesarchiv",
+    "Nazi",
+    "Third Reich",
+    "Sunday Times",
+    "Murdoch",
+    "Bormann",
+    "Börnersdorf",
+    "Dresden",
+    "diaries",
+    "diary",
+    "Führer",
+    "Fuhrer",
+    "Stuttgart"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A newspaper's printing press was sabotaged",
+        "A reporter invented an interview",
+        "Stolen letters were sold at auction",
+        "An archive was burgled",
+        "Forged notebooks were sold to a magazine",
+        "A spy sold secrets to a newspaper"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Editors believed they had the scoop of the century."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The handwriting was said to belong to one of the most hated men in history."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Dozens of volumes were handed over a few at a time."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Some covers bore metal initials."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who made them?",
+      "options": [
+        "A former secretary of the writer",
+        "A history professor",
+        "A rival editor",
+        "A secret service agent",
+        "A country priest",
+        "A dealer in wartime souvenirs"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The forger made his living selling old military souvenirs."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He had already faked paintings, poems and letters."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He practised the handwriting for years."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "A reporter acted as the middleman and kept some of the money."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did he make them?",
+      "options": [
+        "Wrote them himself in shop-bought notebooks",
+        "Copied real ones held in an archive",
+        "Used a typewriter from the right era",
+        "Hired a famous calligrapher",
+        "Translated an old novel",
+        "Bought them from a former soldier"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The notebooks were ordinary ones bought in a shop."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He made the pages look old by pouring tea over them."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He took facts from published history books, mistakes included."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The story was that they had survived a plane crash at the end of a war."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did he do it?",
+      "options": [
+        "Revenge on the reporter",
+        "For money: the magazine paid a fortune",
+        "To rewrite history",
+        "To win a bet",
+        "To research a novel",
+        "He was being blackmailed"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The magazine paid huge sums in cash."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The more the buyer paid, the more volumes appeared."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The middleman spent some of the cash on luxuries."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The forger later said he never expected anyone to publish them."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they exposed?",
+      "options": [
+        "The forger confessed on television",
+        "A wrong date on the cover",
+        "Lab tests found modern materials",
+        "A rival magazine found the source",
+        "The reporter was followed",
+        "Handwriting experts spotted them"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Handwriting experts compared them with real samples and said they looked genuine."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Then a government lab tested the paper and bindings."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The paper contained a whitening chemical not used until after the war."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Threads in the bindings were made from a material produced only after the writer's death."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Both were found not guilty",
+        "Only the editors were punished",
+        "They were fined and released",
+        "Both men were jailed for fraud",
+        "Life sentences for both",
+        "The case was never solved"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Top editors at the magazine resigned."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The forger and the middleman stood trial together."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Each got several years in prison."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The forger later became a minor celebrity, selling paintings openly sold as his own copies."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The fake Hitler Diaries, Germany, 1983",
+    "story": "In April 1983 the West German magazine Stern announced it had found Adolf Hitler's secret diaries: more than 60 volumes, said to have been rescued from a plane crash at the end of the Second World War. Stern had paid 9.3 million Deutsche Marks for them through its reporter Gerd Heidemann. They were forged by Konrad Kujau, a dealer in Nazi memorabilia who had already faked paintings and documents. He wrote them in shop-bought notebooks, aged the pages with tea and copied facts from history books. Handwriting experts were fooled, partly because some of the samples they compared them with had also been forged by Kujau. Within about two weeks, tests by the Federal Archives (Bundesarchiv) showed the paper contained whiteners and the bindings polyester threads that did not exist until after the war.",
+    "what_next": "Two of Stern's editors resigned. Kujau and Heidemann were tried together and each sentenced to more than four years in prison; Heidemann was found to have kept much of the money. Kujau later found fame selling 'genuine Kujau fakes' of famous paintings.",
+    "sources": [
+      {
+        "title": "Wikipedia: Hitler Diaries",
+        "url": "https://en.wikipedia.org/wiki/Hitler_Diaries"
+      },
+      {
+        "title": "Wikipedia: Konrad Kujau",
+        "url": "https://en.wikipedia.org/wiki/Konrad_Kujau"
+      },
+      {
+        "title": "Bundesarchiv: The trial over the forged Hitler diaries (German)",
+        "url": "https://www.bundesarchiv.de/themen-entdecken/online-entdecken/dokumente-zur-zeitgeschichte/auftakt-des-prozesses-um-die-gefaelschten-hitler-tagebuecher/"
+      }
+    ]
+  }
+}

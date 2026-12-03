@@ -1,0 +1,265 @@
+{
+  "id": "daily-001",
+  "number": 1,
+  "publish_date": "2026-12-03",
+  "title": "The Forger Who Fooled a Nazi",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "van Meegeren",
+    "Meegeren",
+    "Han ",
+    "Vermeer",
+    "Göring",
+    "Goering",
+    "Goring",
+    "Amsterdam",
+    "Netherlands",
+    "Dutch",
+    "Holland",
+    "1945",
+    "1947",
+    "Emmaus",
+    "Boijmans",
+    "Rotterdam",
+    "Miedl",
+    "Adulteress",
+    "Adultery",
+    "Bredius",
+    "Delft",
+    "Monuments Men",
+    "Nazi",
+    "Bakelite"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A gallery was robbed at night",
+        "Guards swapped a museum's paintings",
+        "A painter sold fake old masterpieces",
+        "A rich collector faked his own death",
+        "A famous statue was smuggled abroad",
+        "An auction house rigged its sales"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Experts hailed the find as one of the great art discoveries of the age."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "The pictures were covered in a web of tiny cracks, like paint that had aged for centuries."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He baked his canvases in an oven to harden the paint."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He used genuinely old canvases, scraping off cheap pictures painted long before."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A museum director",
+        "A team of art students",
+        "A wealthy art dealer",
+        "A painter scorned by the critics",
+        "A retired restorer and his wife",
+        "A wartime smuggler"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The culprit had trained as an artist and knew how to grind paints the old way."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Critics had dismissed his own work as unoriginal and old-fashioned."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "His own early paintings had won a prize, but the praise soon dried up."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The fakes made him very rich, and he lived in luxury while his country was occupied."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did he do it?",
+      "options": [
+        "Copied famous paintings exactly",
+        "Stole real paintings and sold copies",
+        "Bribed experts to sign certificates",
+        "Printed photos onto old canvas",
+        "Painted new pictures in an old master's style",
+        "Bought paintings from a museum basement"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The pictures were not copies of anything: nobody had ever seen them before."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They seemed to fill a gap experts had long imagined in one old painter's career."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He mixed his paints with a plastic-like resin that set hard in the heat, so they seemed centuries old."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He chose religious scenes, the kind experts believed the old painter had made as a young man."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did he do it?",
+      "options": [
+        "To pay for his sick wife's care",
+        "He was blackmailed by a gang",
+        "To win a bet with a friend",
+        "To fund a resistance group",
+        "To test a new kind of paint",
+        "To get even with the critics"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He said he wanted to show the experts up."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The people praising his fakes were the same kind of people who had mocked his own paintings."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He kept painting fakes long after he was rich."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "After his arrest, he clearly enjoyed telling how he had fooled everyone."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How was he caught?",
+      "options": [
+        "A fake was traced from a top enemy leader's collection",
+        "A chemist tested the paint",
+        "His wife reported him",
+        "A buyer spotted a modern signature",
+        "A museum guard saw him at work",
+        "He confessed on his deathbed"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "After the war, investigators were tracking down art that had been sold to the enemy."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "One painting turned up among the treasures of a top-ranking member of the defeated regime."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Investigators followed the chain of sellers back to one man."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He was arrested for selling a national treasure to the enemy, a crime that could mean death."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Executed for treason",
+        "A short sentence for forgery, not treason",
+        "Life in prison",
+        "Found not guilty and freed",
+        "Exiled from his country",
+        "Fined and banned from painting"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "To save himself, he had to convince everyone that he had fooled them."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "In front of witnesses, he painted a brand-new fake in the same style."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The charge of helping the enemy was dropped."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He died of a heart attack weeks later, before serving his sentence."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "Han van Meegeren, the man who forged Vermeer, 1930s-1947",
+    "story": "Han van Meegeren was a Dutch painter whose own work critics dismissed as old-fashioned. In the 1930s he set out to prove them wrong by painting brand-new pictures in the style of Johannes Vermeer, the 17th-century master. He used old canvases, mixed his paints with a resin and baked them hard in an oven so they cracked like centuries-old paint, and chose religious scenes that experts believed Vermeer might have painted early in his career. The art world was fooled: his Supper at Emmaus was hailed as a masterpiece and bought for Rotterdam's Boijmans museum. He sold more fakes during the German occupation and grew rich. After the war, Allied investigators found a 'Vermeer', Christ and the Woman Taken in Adultery, in the collection of Hermann Göring and traced its sale back to van Meegeren. Arrested in 1945 for selling a national treasure to the enemy, he confessed that it was his own forgery, and to prove it he painted one more 'Vermeer' in front of witnesses.",
+    "what_next": "The collaboration charge was dropped. In November 1947 he was convicted of forgery and fraud and sentenced to one year in prison, but he died of a heart attack weeks later, before serving it. Many Dutch people saw him as the man who swindled Göring.",
+    "sources": [
+      {
+        "title": "Britannica: Han van Meegeren",
+        "url": "https://www.britannica.com/biography/Han-van-Meegeren"
+      },
+      {
+        "title": "Essential Vermeer: Han van Meegeren",
+        "url": "https://www.essentialvermeer.com/misc/van_meegeren.html"
+      },
+      {
+        "title": "Wikipedia: Han van Meegeren",
+        "url": "https://en.wikipedia.org/wiki/Han_van_Meegeren"
+      }
+    ]
+  }
+}

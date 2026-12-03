@@ -1,0 +1,270 @@
+{
+  "id": "daily-006",
+  "number": 6,
+  "publish_date": "2026-12-08",
+  "title": "The Wine Forger",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Kurniawan",
+    "Rudy",
+    "Ponsot",
+    "Laurent",
+    "Clos Saint-Denis",
+    "Saint-Denis",
+    "Burgundy",
+    "Bordeaux",
+    "Petrus",
+    "Acker",
+    "Merrall",
+    "Arcadia",
+    "California",
+    "Los Angeles",
+    "Indonesia",
+    "Indonesian",
+    "Manhattan",
+    "New York",
+    "2006",
+    "2008",
+    "2012",
+    "2013",
+    "2021",
+    "Sour Grapes",
+    "Koch",
+    "FBI",
+    "Domaine",
+    "Dr. Conti",
+    "Conti"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A wine cellar was burgled",
+        "A vineyard was poisoned",
+        "A shipping container went missing",
+        "Fake rare bottles were sold to collectors",
+        "An auction house cooked its books",
+        "A restaurant watered down its drinks"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Some of the richest collectors in the world were eager buyers."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Prices at auction kept breaking records."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Experts later said the taste was close, but not quite right."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Some labels had small printing mistakes."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A winemaker's son",
+        "A sommelier at a famous restaurant",
+        "An auction house boss",
+        "A gang of smugglers",
+        "A young, charming collector",
+        "A warehouse clerk"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He seemed to appear out of nowhere, with huge amounts to spend."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He threw lavish dinners and opened bottles generously."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He said his family money came from abroad."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Friends gave him a nickname after a famously expensive wine."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did he do it?",
+      "options": [
+        "Swapped bottles in auction warehouses",
+        "Refilled old bottles with coloured water",
+        "Bribed the official tasters",
+        "Stole bottles from private cellars",
+        "Shipped empty crates and claimed losses",
+        "Blended cheaper wines and relabelled them"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He asked restaurants to send him the empty bottles after his dinners."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He was famous for an amazing ability to taste and remember wines."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He printed labels on an ordinary computer printer."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He mixed cheaper wines in his kitchen to imitate the taste of famous old ones."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did he do it?",
+      "options": [
+        "To pay for a lavish lifestyle",
+        "To pay off a kidnapper",
+        "Revenge on a winery",
+        "To fund a political party",
+        "To prove the experts wrong",
+        "To pay medical bills"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He bought designer clothes, art and supercars."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He spent far more than he was earning, and debts were building."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He borrowed heavily against his own collection."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He sold more wine as his money troubles grew."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How was he caught?",
+      "options": [
+        "A lab found modern grapes in a bottle",
+        "A winemaker said the vintages never existed",
+        "Scientists dated a cork",
+        "His assistant reported him",
+        "An auction house caught him on camera",
+        "A customs officer opened a crate"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "At one auction, many bottles came from the same small estate."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The estate's owner flew in to stop the sale."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The estate had not made that wine until decades after the years printed on the labels."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Police later found thousands of fake labels at his home."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "He was found not guilty",
+        "A fine and a ban from auctions",
+        "Ten years in prison, then deported",
+        "Life in prison",
+        "House arrest",
+        "Two years on probation"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Prosecutors called his home a counterfeiting laboratory."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "A jury found him guilty of fraud."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He was ordered to repay his victims."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "After prison, he was sent back to the country he was born in."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "Rudy Kurniawan, the wine forger, 2000s",
+    "story": "In the early 2000s Rudy Kurniawan, a young Indonesian living in California, became one of the biggest names in fine wine. He hosted lavish dinners, had a remarkable palate and sold millions of dollars of rare Burgundy and Bordeaux at auction. Much of it was fake. At home in Arcadia he blended cheaper wines to imitate famous old ones, poured them into old bottles that restaurants sent him, and printed labels on a computer. In 2008 he consigned bottles of Domaine Ponsot Clos Saint-Denis dated 1945 to 1971 to a New York auction. Laurent Ponsot flew to New York to stop the sale: his family had not made that wine until 1982. In March 2012 the FBI arrested Kurniawan and found what prosecutors called a counterfeit wine laboratory in his home, including about 19,000 fake labels.",
+    "what_next": "In December 2013 a jury in Manhattan convicted him of fraud. He was sentenced to ten years in prison, ordered to forfeit $20 million and pay about $28 million to his victims, and was deported to Indonesia in 2021 after his release.",
+    "sources": [
+      {
+        "title": "US Department of Justice: Kurniawan convicted",
+        "url": "https://www.justice.gov/usao-sdny/pr/wine-dealer-rudy-kurniawan-convicted-manhattan-federal-court-creating-and-selling"
+      },
+      {
+        "title": "US Department of Justice: Kurniawan sentenced to 10 years",
+        "url": "https://www.justice.gov/usao-sdny/pr/prominent-wine-dealer-rudy-kurniawan-sentenced-manhattan-federal-court-10-years-prison"
+      },
+      {
+        "title": "Decanter: 'This wine cannot exist', Ponsot tells court",
+        "url": "https://www.decanter.com/wine-news/kurniawan-trial-this-wine-cannot-exist-winemaker-ponsot-tells-court-30847/"
+      }
+    ]
+  }
+}

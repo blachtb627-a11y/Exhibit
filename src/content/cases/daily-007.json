@@ -1,0 +1,266 @@
+{
+  "id": "daily-007",
+  "number": 7,
+  "publish_date": "2026-12-09",
+  "title": "The Heir From Nowhere",
+  "difficulty": 3,
+  "status": "live",
+  "search_terms": [
+    "Tichborne",
+    "Roger",
+    "Orton",
+    "Arthur",
+    "Castro",
+    "Wagga",
+    "Australia",
+    "Australian",
+    "Wapping",
+    "Hampshire",
+    "Bella",
+    "1854",
+    "1865",
+    "1866",
+    "1871",
+    "1874",
+    "Henriette",
+    "Bogle",
+    "Kenealy",
+    "Gibbes",
+    "Chile",
+    "Valparaíso",
+    "Stonyhurst",
+    "Tichborne Claimant",
+    "London"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A lawyer forged a will",
+        "A country house was burgled",
+        "A stranger claimed a rich family's fortune",
+        "A rich heir was kidnapped",
+        "A bank was tricked with fake bonds",
+        "A family's jewels were swapped for fakes"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "A mother had never given up hope that her son was alive."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Her son had been lost at sea years earlier."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "She placed advertisements far and wide asking for news of him."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "A reply came from the other side of the world."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who was he really?",
+      "options": [
+        "The lost man's cousin",
+        "A ship's captain",
+        "The family lawyer",
+        "A butcher from a poor background",
+        "A travelling actor",
+        "A servant of the family"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The man who turned up was much heavier than the young man had been."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He had been working in a small country town far from home."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He knew how to cut meat but struggled to remember the schooling the heir had."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He had grown up in a poor riverside district."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did he make people believe him?",
+      "options": [
+        "He forged birth papers",
+        "He bribed a judge",
+        "He married the heir's widow",
+        "He hired a lookalike",
+        "He convinced the mother he was her son",
+        "He stole the family records"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The mother accepted him, even though most of the family did not."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He picked up family details from people who had known the lost son."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Many ordinary people believed him and gave money to his cause."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He said he had been rescued at sea and taken to a distant land."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did he do it?",
+      "options": [
+        "Revenge on the family",
+        "To marry the heir's sister",
+        "To win a bet",
+        "To get famous on the stage",
+        "Out of pity for the grieving mother",
+        "To inherit an estate and title"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The family owned large lands and a noble title."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He was in debt in the small town where he lived."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The prize was so big that he kept going even after the mother died."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Supporters lent him money against his future fortune."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How was he exposed?",
+      "options": [
+        "He didn't know things the real heir would",
+        "His fingerprints were checked",
+        "A photograph exposed him",
+        "His wife confessed",
+        "A sea captain recognised him",
+        "The ship's records listed him dead"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The real heir grew up speaking another language fluently; the claimant barely knew it."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "In court, he could not answer simple questions about the heir's schooling."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Soon after arriving, he had quietly visited a poor area to ask after a butcher's family."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Investigators matched him to a young man who had gone missing from that very area."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "He won the fortune",
+        "Years of hard labour for lying in court",
+        "He was hanged for fraud",
+        "He was shipped back across the world",
+        "He was fined and freed",
+        "The case was dropped"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He lost a long court battle over the estate."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He was then put on trial for lying under oath."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "It was one of the longest trials of its time."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "After his release, he lived in poverty, still telling his story to anyone who would listen."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Tichborne Claimant, England and Australia, 1866-1874",
+    "story": "In 1854 Roger Tichborne, heir to a baronetcy and large estates in Hampshire, was lost at sea off South America. His mother, Lady Tichborne, refused to believe he was dead and placed advertisements around the world. In 1866 a butcher in Wagga Wagga, Australia, calling himself Thomas Castro, came forward claiming to be Roger. He travelled to England, where Lady Tichborne accepted him as her son, though most of the family did not. He was much heavier than Roger, barely spoke French (Roger's first language), and stumbled over details of Roger's life, but he gathered many supporters. Investigators found he had visited Wapping, in London, soon after arriving to ask about the Orton family, and concluded he was Arthur Orton, a butcher's son from Wapping.",
+    "what_next": "He lost his civil claim to the estate in 1872 and was then tried for perjury in one of the longest trials in English history. In 1874 he was found to be Arthur Orton and sentenced to 14 years' hard labour. Released after about ten, he died in poverty in 1898.",
+    "sources": [
+      {
+        "title": "Wikipedia: Tichborne case",
+        "url": "https://en.wikipedia.org/wiki/Tichborne_case"
+      },
+      {
+        "title": "Australian Dictionary of Biography: Arthur Orton",
+        "url": "https://adb.anu.edu.au/biography/orton-arthur-4341"
+      },
+      {
+        "title": "State Library of New South Wales: The Tichborne case",
+        "url": "https://www2.sl.nsw.gov.au/archive/discover_collections/history_nation/justice/felons/tichborne/index.html"
+      }
+    ]
+  }
+}

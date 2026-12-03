@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { HUNCH_COST, START_HEARTS } from "@/lib/game";
+import { PRACTICE_CASE_ID } from "@/lib/practice";
 import { formatPrice, PRODUCTS } from "@/lib/products";
 import AccountModal from "./AccountModal";
 import CaseFiles from "./CaseFiles";
@@ -22,8 +23,8 @@ export default function Game() {
     reason?: string;
     error?: string | null;
     start?: "create" | "signin";
-    // Reopen the lifeline store once the account is ready.
-    thenStore?: boolean;
+    // What to open once the account is ready: the lifeline store or today's case.
+    then?: "store" | "daily";
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
   // null = today's case; otherwise the Case Files case being played.
@@ -88,8 +89,20 @@ export default function Game() {
     })();
   }, [refresh]);
 
+  const dailyAccountReason =
+    "The daily case needs a free account. Your lifelines, streak and past results are saved, and you can see how you compare with everyone else.";
+
   async function openCase() {
-    const v = await api<PlayView>("/api/play/start", {});
+    let v: PlayView;
+    try {
+      v = await api<PlayView>("/api/play/start", {});
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "account_required") {
+        setAccountModal({ reason: dailyAccountReason, then: "daily" });
+        return;
+      }
+      throw e;
+    }
     setActiveCase(null);
     setView(v);
     if (!localStorage.getItem(SEEN_HOWTO)) setScreen("howto");
@@ -135,12 +148,13 @@ export default function Game() {
           view={view}
           result={result}
           onOpen={openCase}
+          onPractice={() => openFile(today.practice.id)}
+          onDailyAccount={(start) => setAccountModal({ reason: dailyAccountReason, start, then: "daily" })}
           onHowTo={() => setScreen("howto")}
           onResults={() => setScreen("results")}
           onStats={() => setStatsOpen(true)}
           onStore={() => setStoreOpen(true)}
           onAccount={(reason) => setAccountModal({ reason })}
-          onAccountStart={(start) => setAccountModal({ start })}
           onFiles={() => {
             setFilesNotice(null);
             setScreen("files");
@@ -179,9 +193,9 @@ export default function Game() {
         <Results
           result={result}
           account={today.account}
-          isFile={activeCase !== null}
+          mode={activeCase === null ? "daily" : activeCase === PRACTICE_CASE_ID ? "practice" : "file"}
           onCaseFile={() => setScreen("casefile")}
-          onHome={activeCase ? () => setScreen("files") : goHome}
+          onHome={activeCase && activeCase !== PRACTICE_CASE_ID ? () => setScreen("files") : goHome}
           onAccount={() => setAccountModal({})}
         />
       )}
@@ -194,7 +208,7 @@ export default function Game() {
             setStoreOpen(false);
             setAccountModal({
               reason: "Create a free account to buy lifelines, so the lifelines you buy are saved to your account and never lost.",
-              thenStore: true,
+              then: "store",
             });
           }}
         />
@@ -208,10 +222,11 @@ export default function Game() {
           start={accountModal.start}
           onClose={() => setAccountModal(null)}
           onChanged={() => {
-            const thenStore = accountModal.thenStore;
+            const then = accountModal.then;
             refresh()
-              .then(() => {
-                if (thenStore) setStoreOpen(true);
+              .then(async (t) => {
+                if (then === "store") setStoreOpen(true);
+                if (then === "daily" && !t.dailyNeedsAccount && t.caseNumber !== null) await openCase();
               })
               .catch(() => setError("Could not reload your account. Refresh the page."));
           }}
@@ -228,19 +243,21 @@ function Home(props: {
   view: PlayView | null;
   result: ResultResponse | null;
   onOpen: () => void;
+  onPractice: () => void;
+  onDailyAccount: (start?: "create" | "signin") => void;
   onHowTo: () => void;
   onResults: () => void;
   onStats: () => void;
   onStore: () => void;
   onAccount: (reason?: string) => void;
-  onAccountStart: (start: "create" | "signin") => void;
   onFiles: () => void;
 }) {
   const { today, view, result } = props;
   const finished = view && view.status !== "in_progress";
-  const { account } = today;
+  const { account, practice } = today;
+  const practiceDone = practice.status === "closed" || practice.status === "cold";
   return (
-    <div className="flex min-h-[80vh] flex-col">
+    <div className="flex flex-col gap-5 pb-6">
       <TopIcons
         balance={view?.lifelineBalance ?? today.lifelineBalance}
         streak={today.streak}
@@ -250,50 +267,83 @@ function Home(props: {
         account={account}
         onAccount={() => props.onAccount()}
       />
-      {account.enabled && account.anonymous && today.streak >= 3 && (
-        <button
-          onClick={() => props.onAccount(`You're on a ${today.streak}-day streak. Create a free account so you don't lose it.`)}
-          className="mt-3 w-full rounded-md border border-string/60 bg-board-2 px-4 py-3 text-left text-sm"
-        >
-          🔥 {today.streak}-day streak. <span className="underline">Save it with a free account</span>
-        </button>
-      )}
-      <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+      <div className="flex flex-col items-center gap-3 pt-4 text-center">
         <h1 className="font-type text-5xl font-bold tracking-widest">EXHIBIT</h1>
         <TrueStoryBadge />
         <p className="text-muted">
           Every case really happened. Real crimes, real evidence. Work out what happened before you read the true story.
         </p>
+      </div>
+
+      {/* Free practice case: anyone can play, no account. */}
+      <section className="rounded-md border border-manila-dark/40 bg-board-2 p-4">
+        <p className="font-type text-xs font-bold tracking-[0.2em] text-manila">TRY IT · FREE</p>
+        <h2 className="font-type mt-1 text-xl font-bold">Practice case</h2>
+        <p className="mt-1 text-sm text-muted">
+          {practiceDone
+            ? `${practice.status === "closed" ? "✅ Closed" : "❄️ Gone cold"} · ${practice.score.toLocaleString("en-US")} pts. Now try the daily case below.`
+            : "New here? Learn how it works on a real case. No account needed."}
+        </p>
+        <button onClick={props.onPractice} className="card-paper font-type mt-3 w-full rounded-md py-3 text-lg font-bold">
+          {practice.status === "new" ? "Play the practice case" : practiceDone ? "See how you did" : "Resume practice case"}
+        </button>
+      </section>
+
+      {/* The daily case: new every 24 hours, needs an account when accounts are on. */}
+      <section className="rounded-md border-2 border-string/70 bg-board-2 p-4">
+        <p className="font-type text-xs font-bold tracking-[0.2em] text-string">
+          {today.caseNumber === null ? "THE DAILY CASE" : `DAILY CASE #${today.caseNumber} · A TRUE STORY`}
+        </p>
+        <h2 className="font-type mt-1 text-xl font-bold">Test your skills with the daily case</h2>
+        <p className="mt-1 text-sm text-muted">
+          A new real crime every 24 hours. Same case for everyone, so you can see how you compare.
+        </p>
         {today.caseNumber === null ? (
-          <p className="font-type text-muted">No case filed for today. Check back soon.</p>
+          <p className="font-type mt-3 text-muted">No case filed for today. Check back soon.</p>
+        ) : today.dailyNeedsAccount ? (
+          <>
+            <ul className="mt-3 space-y-1 text-sm">
+              <li>🔐 Needs a free account</li>
+              <li>💡 Keep your lifelines on any device</li>
+              <li>📊 Track past cases and compare with everyone else</li>
+            </ul>
+            <div className="mt-3 flex gap-2">
+              <button onClick={() => props.onDailyAccount("create")} className="flex-1 rounded-md bg-string py-3 font-semibold">
+                Create account
+              </button>
+              <button
+                onClick={() => props.onDailyAccount("signin")}
+                className="flex-1 rounded-md border border-manila-dark/40 bg-board py-3"
+              >
+                Log in
+              </button>
+            </div>
+            <Countdown ms={today.msUntilNext} prefix="New case in " className="mt-3 text-center text-sm text-muted" />
+          </>
         ) : finished && result ? (
-          <div className="card-paper w-full rounded-md p-5">
-            <p className="font-type text-sm">CASE #{today.caseNumber}</p>
-            <p className="font-type mt-1 text-2xl font-bold">{result.closed ? "CASE CLOSED" : "CASE GONE COLD"}</p>
+          <div className="card-paper mt-3 rounded-md p-4 text-center">
+            <p className="font-type text-2xl font-bold">{result.closed ? "CASE CLOSED" : "CASE GONE COLD"}</p>
             <p className="mt-1">
               {result.title} · {result.score.toLocaleString("en-US")} pts
             </p>
-            <button onClick={props.onResults} className="mt-4 w-full rounded bg-ink py-3 font-semibold text-manila">
+            <button onClick={props.onResults} className="mt-3 w-full rounded bg-ink py-3 font-semibold text-manila">
               See results
             </button>
             <Countdown ms={result.msUntilNext} className="mt-3 text-sm" />
           </div>
         ) : (
           <>
-            <p className="font-type text-lg">CASE #{today.caseNumber} · A TRUE STORY</p>
-            <button
-              onClick={props.onOpen}
-              className="card-paper font-type w-full rounded-md py-5 text-xl font-bold tracking-wider"
-            >
+            <button onClick={props.onOpen} className="mt-3 w-full rounded-md bg-string py-4 font-type text-xl font-bold tracking-wider">
               {view ? "Resume today's case" : "Open today's case"}
             </button>
-            <Countdown ms={today.msUntilNext} prefix="Next case in " className="text-sm text-muted" />
+            <Countdown ms={today.msUntilNext} prefix="New case in " className="mt-3 text-center text-sm text-muted" />
           </>
         )}
-      </div>
+      </section>
+
       <button
         onClick={props.onFiles}
-        className="mt-6 flex w-full items-center justify-between rounded-md border border-manila-dark/40 bg-board-2 px-4 py-3 text-left"
+        className="flex w-full items-center justify-between rounded-md border border-manila-dark/40 bg-board-2 px-4 py-3 text-left"
       >
         <span>
           <span className="font-type block font-bold">🗄️ Case Files</span>
@@ -301,30 +351,11 @@ function Home(props: {
         </span>
         <span aria-hidden>→</span>
       </button>
-      {account.enabled &&
-        (account.anonymous ? (
-          <div className="mt-3">
-            <p className="mb-2 text-center text-sm text-muted">Save your streak and play on any device</p>
-            <div className="flex gap-2">
-              <button
-                onClick={() => props.onAccountStart("create")}
-                className="flex-1 rounded-md bg-string py-3 font-semibold"
-              >
-                Create account
-              </button>
-              <button
-                onClick={() => props.onAccountStart("signin")}
-                className="flex-1 rounded-md border border-manila-dark/40 bg-board-2 py-3"
-              >
-                Log in
-              </button>
-            </div>
-          </div>
-        ) : (
-          <button onClick={() => props.onAccount()} className="mt-3 w-full py-2 text-center text-sm text-muted">
-            ✅ Signed in{account.email ? ` as ${account.email}` : ""} · <span className="underline">Account</span>
-          </button>
-        ))}
+      {account.enabled && !account.anonymous && (
+        <button onClick={() => props.onAccount()} className="w-full py-1 text-center text-sm text-muted">
+          ✅ Signed in{account.email ? ` as ${account.email}` : ""} · <span className="underline">Account</span>
+        </button>
+      )}
     </div>
   );
 }
@@ -514,7 +545,9 @@ function CaseScreen(props: {
     <div className="flex flex-col gap-3">
       {/* Top bar */}
       <div className="flex items-center justify-between text-sm">
-        <span className="font-type">{view.caseId ? `File #${view.caseNumber}` : `#${view.caseNumber}`}</span>
+        <span className="font-type">
+          {view.caseId === PRACTICE_CASE_ID ? "Practice" : view.caseId ? `File #${view.caseNumber}` : `#${view.caseNumber}`}
+        </span>
         <span aria-label={`${view.hearts} of ${view.totalHearts} hearts left`}>
           {Array.from({ length: view.totalHearts }, (_, i) => (i < view.hearts ? "❤️" : "🖤")).join("")}
         </span>
@@ -718,20 +751,21 @@ function CaseFileScreen({ result, onNext }: { result: ResultResponse; onNext: ()
 function Results({
   result,
   account,
-  isFile,
+  mode,
   onCaseFile,
   onHome,
   onAccount,
 }: {
   result: ResultResponse;
   account: Account;
-  /** A Case Files case: no daily stats, streak or countdown. */
-  isFile: boolean;
+  /** Practice and Case Files cases have no daily stats, streak or countdown. */
+  mode: "daily" | "file" | "practice";
   onCaseFile: () => void;
   onHome: () => void;
   onAccount: () => void;
 }) {
   const [copied, setCopied] = useState(false);
+  const isFile = mode !== "daily";
 
   async function share() {
     const text = result.share;
@@ -796,13 +830,21 @@ function Results({
           </span>
         </button>
       )}
+      {mode === "practice" && (
+        <button onClick={onHome} className="rounded-md border-2 border-string/70 bg-board-2 p-4 text-left">
+          <span className="font-type font-bold">Ready for the real thing? →</span>
+          <span className="mt-1 block text-sm text-muted">
+            Test your skills with the daily case: a new true crime every 24 hours, and see how you compare with everyone else.
+          </span>
+        </button>
+      )}
       {!isFile && <Countdown ms={result.msUntilNext} className="text-center text-sm text-muted" />}
       <div className="flex gap-2">
         <button onClick={onCaseFile} className="flex-1 rounded-md bg-board-2 py-3">
           Case file
         </button>
         <button onClick={onHome} className="flex-1 rounded-md bg-board-2 py-3">
-          {isFile ? "Case Files" : "Home"}
+          {mode === "file" ? "Case Files" : "Home"}
         </button>
       </div>
     </div>
@@ -896,6 +938,32 @@ function StatsModal({ onClose }: { onClose: () => void }) {
         </dl>
       ) : (
         <p className="mt-4 text-muted">Loading…</p>
+      )}
+      {s && (
+        <div className="mt-5">
+          <p className="font-type font-bold">Past daily cases</p>
+          {s.history.length === 0 ? (
+            <p className="mt-1 text-sm text-muted">Finish a daily case to see how you did against everyone else.</p>
+          ) : (
+            <ul className="mt-2 max-h-64 space-y-2 overflow-y-auto text-sm">
+              {s.history.map((h) => (
+                <li key={h.caseNumber} className="rounded bg-board-2 p-3">
+                  <div className="flex justify-between gap-2">
+                    <span className="font-type">#{h.caseNumber} · {h.title}</span>
+                    <span>{h.closed ? "✅" : "❄️"}</span>
+                  </div>
+                  <div className="mt-1 flex justify-between text-muted">
+                    <span>
+                      You <span className="font-type text-chalk">{h.score.toLocaleString("en-US")}</span>
+                      {h.worldAverage !== null && <> · Average {h.worldAverage.toLocaleString("en-US")}</>}
+                    </span>
+                    <span>{h.beats !== null ? `Beat ${h.beats}%` : `${h.players} played`}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
       <button onClick={onClose} className="mt-4 w-full rounded py-2 text-muted">
         Close

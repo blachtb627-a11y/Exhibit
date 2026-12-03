@@ -14,6 +14,9 @@ export interface TodayResponse {
   account: Account;
   caseNumber: number | null;
   play: PlayView | null;
+  /** The daily case needs a free account (accounts are on and this player is anonymous). */
+  dailyNeedsAccount: boolean;
+  practice: { id: string; status: "new" | "in_progress" | "closed" | "cold"; score: number };
 }
 
 export interface AnswerResponse {
@@ -45,6 +48,18 @@ export interface MyStats {
   bestStreak: number;
   averageScore: number;
   lifelineBalance: number;
+  /** Past daily cases, newest first, with how everyone else did. */
+  history: {
+    caseNumber: number;
+    date: string;
+    title: string;
+    closed: boolean;
+    score: number;
+    /** Null until enough players have finished. */
+    worldAverage: number | null;
+    beats: number | null;
+    players: number;
+  }[];
 }
 
 export interface PackCase {

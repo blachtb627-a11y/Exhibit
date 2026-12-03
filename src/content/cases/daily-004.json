@@ -1,0 +1,262 @@
+{
+  "id": "daily-004",
+  "number": 4,
+  "publish_date": "2026-12-06",
+  "title": "The Man Who Sold a Landmark",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Lustig",
+    "Victor",
+    "Count Victor",
+    "Eiffel",
+    "Tower",
+    "Paris",
+    "France",
+    "French",
+    "1925",
+    "1935",
+    "1947",
+    "Poisson",
+    "André",
+    "Crillon",
+    "Alcatraz",
+    "Capone",
+    "Billy May",
+    "Romanian",
+    "Pittsburgh",
+    "Springfield",
+    "Secret Service"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "A bank was robbed by men in uniform",
+        "A ship's cargo vanished at sea",
+        "A museum sold forged paintings",
+        "A lottery was rigged",
+        "A hotel was stripped of its silver",
+        "Businessmen were tricked into a fake government sale"
+      ],
+      "correct_index": 5,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The victim met the seller in a smart hotel and was sworn to secrecy."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "The seller carried official-looking letters and said he worked for the government."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The thing for sale was huge, made of metal, and known around the world."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Newspapers had reported that it was costly to keep up and in poor repair."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "A smooth-talking con man posing as an official",
+        "A real government minister",
+        "A corrupt city engineer",
+        "A gang of scrap dealers",
+        "A foreign spy",
+        "A disgraced army officer"
+      ],
+      "correct_index": 0,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He spoke several languages and dressed like a gentleman."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He used fake titles and many different names."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He had made a living cheating wealthy passengers on ocean liners."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He also sold rich people a box that he claimed could print money."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did he pull it off?",
+      "options": [
+        "Forged a deed and sold it through a bank",
+        "Held a secret auction for its scrap metal",
+        "Rented it out for a fake festival",
+        "Sold shares in a made-up company",
+        "Bribed a judge to sign it over",
+        "Swapped real papers in a city archive"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Several dealers were invited to a private meeting."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "They were told the deal had to stay secret to avoid public anger."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The buyer he picked was a dealer in old metal."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The buyer even paid him a bribe to make sure he won the deal."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did he get away with it?",
+      "options": [
+        "The police were bribed",
+        "He left no fingerprints",
+        "The victim was too embarrassed to report it",
+        "The buyer died soon after",
+        "The papers were legally valid",
+        "He had friends in government"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The con man left the country with a suitcase full of cash."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He watched the newspapers for weeks, but nothing appeared."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The buyer had paid a bribe, so speaking up would make him look foolish and dishonest."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He felt so safe that he came back later to try the same trick again."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How was he finally caught?",
+      "options": [
+        "The buyer recognised him in the street",
+        "A partner sold his story to a paper",
+        "A hotel clerk reported him",
+        "Years later, for making fake money",
+        "He was stopped at a border with the cash",
+        "He turned himself in"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He was never charged over his most famous trick."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He moved to another country and kept running scams."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He got involved in a huge forgery operation."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Someone close to him tipped off federal agents."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "He was executed",
+        "He was pardoned and freed",
+        "He escaped and was never seen again",
+        "He was sent back to his homeland",
+        "He died while serving a long prison sentence",
+        "He retired rich and was never punished"
+      ],
+      "correct_index": 4,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "He escaped from a jail that was supposed to be escape-proof."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "He was recaptured within weeks."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "He was sent to a notorious island prison."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "He died of illness in a prison hospital."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "Victor Lustig, the man who 'sold' the Eiffel Tower, 1925",
+    "story": "In 1925 the Eiffel Tower was costly to maintain and in need of repair, and the Paris papers said so. Victor Lustig, a con man who called himself 'Count', saw his chance. Posing as a government official, with forged letters, he invited a handful of scrap-metal dealers to a meeting at a smart Paris hotel and told them, in strict secrecy to avoid a public outcry, that the tower was to be torn down and sold for scrap. He chose André Poisson, a dealer keen to make his name, who paid for the tower and a bribe on top. Lustig left for Austria with the money and waited, but Poisson was too embarrassed to go to the police. By most accounts, Lustig later came back and tried the trick again.",
+    "what_next": "Lustig was never punished for the tower. He moved to the United States, ran many other scams and joined a huge counterfeiting operation. Arrested in 1935, he escaped from a New York jail, was recaptured in Pittsburgh weeks later and was sentenced to 20 years. He served time on Alcatraz and died in a prison hospital in 1947.",
+    "sources": [
+      {
+        "title": "Smithsonian: The smoothest con man that ever lived",
+        "url": "https://www.smithsonianmag.com/history/the-smoothest-con-man-that-ever-lived-29861908/"
+      },
+      {
+        "title": "Eiffel Tower official site: Who sold the Eiffel Tower?",
+        "url": "https://www.toureiffel.paris/en/news/history-and-culture/who-sold-eiffel-tower"
+      },
+      {
+        "title": "Wikipedia: Victor Lustig",
+        "url": "https://en.wikipedia.org/wiki/Victor_Lustig"
+      }
+    ]
+  }
+}

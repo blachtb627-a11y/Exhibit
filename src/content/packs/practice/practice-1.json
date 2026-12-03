@@ -1,0 +1,258 @@
+{
+  "id": "practice-1",
+  "number": 1,
+  "publish_date": "",
+  "title": "The Retiree Heist",
+  "difficulty": 2,
+  "status": "live",
+  "search_terms": [
+    "Hatton Garden",
+    "London",
+    "2015",
+    "Easter",
+    "Brian Reader",
+    "Terry Perkins",
+    "John Collins",
+    "Danny Jones",
+    "Carl Wood",
+    "Hugh Doyle",
+    "Basil",
+    "Michael Seed",
+    "Flying Squad",
+    "Hilti",
+    "Diamond Wheezes",
+    "Bad Grandpas",
+    "Mercedes"
+  ],
+  "questions": [
+    {
+      "key": "what",
+      "prompt": "What happened?",
+      "options": [
+        "Bank robbery",
+        "Safe deposit burglary",
+        "Art theft",
+        "Insurance fraud",
+        "Armored truck robbery",
+        "Kidnapping for ransom"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Nobody realised anything was wrong until staff came back after a long holiday weekend."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Small metal boxes lay pried open and empty across the floor of a basement room."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "The people who rented the boxes were mostly jewellers and gem dealers from the same street."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Nothing upstairs was touched. The thieves went straight for what customers had locked away underground."
+        }
+      ]
+    },
+    {
+      "key": "who",
+      "prompt": "Who did it?",
+      "options": [
+        "An insider employee",
+        "A gang of older career criminals",
+        "A lone teenager",
+        "A corrupt security guard",
+        "A rival dealer",
+        "A disgruntled former tenant"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Whoever did it was patient. They worked through the night and came back a second time."
+        },
+        {
+          "label": "B",
+          "type": "witness",
+          "text": "Grainy camera footage showed several men moving slowly, one of them struggling with the stairs."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "More than one of the suspects was already old enough to collect a state pension."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Between them, the crew had decades of earlier convictions for safe-breaking and robbery."
+        }
+      ]
+    },
+    {
+      "key": "how",
+      "prompt": "How did they pull it off?",
+      "options": [
+        "Picked the vault lock",
+        "Posed as police officers",
+        "Drilled through the vault wall",
+        "Tunnelled in from next door",
+        "Bribed a guard for the code",
+        "Hid inside before closing"
+      ],
+      "correct_index": 2,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The vault door itself showed no sign of being forced."
+        },
+        {
+          "label": "B",
+          "type": "observation",
+          "text": "Dust and chunks of concrete covered the floor inside the vault."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Investigators found neat round holes, each about the size of a dinner plate, through half a metre of reinforced concrete."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The gang had used a heavy diamond-tipped core drill, the kind builders hire for big jobs."
+        }
+      ]
+    },
+    {
+      "key": "why",
+      "prompt": "Why did they do it?",
+      "options": [
+        "Gambling debts",
+        "Revenge on the owners",
+        "To fund a business",
+        "One last big score before retiring",
+        "To prove the vault could be beaten",
+        "Paid to do it by a crime boss"
+      ],
+      "correct_index": 3,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "None of the men were known to be desperate for money at the time."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Most of them had been out of serious crime for years."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Secret recordings later caught them talking about what they would do with the money in their old age."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The ringleader had reportedly dreamed of a job like this for years, as a final act of a long criminal career."
+        }
+      ]
+    },
+    {
+      "key": "caught",
+      "prompt": "How were they caught?",
+      "options": [
+        "Pawning a stolen ring",
+        "The getaway car",
+        "A paid informant",
+        "Fingerprints on a tool",
+        "One of them confessed",
+        "Caught in the act by a patrol"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "The gang was careful inside the building and left almost no forensic trace."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "Detectives spent weeks going through street and traffic camera footage."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "One vehicle kept turning up near the scene that weekend."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "Police traced a distinctive white car back to one of the men, then hid listening devices in it."
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "prompt": "How did it end?",
+      "options": [
+        "Life sentences",
+        "Prison terms of a few years",
+        "Acquitted at trial",
+        "Escaped abroad",
+        "Died before trial",
+        "Charges were dropped"
+      ],
+      "correct_index": 1,
+      "exhibits": [
+        {
+          "label": "A",
+          "type": "report",
+          "text": "Most of the gang ended up pleading guilty."
+        },
+        {
+          "label": "B",
+          "type": "detail",
+          "text": "At sentencing, their lawyers made a lot of how old the men were."
+        },
+        {
+          "label": "C",
+          "type": "detail",
+          "text": "Much of what was taken was never recovered."
+        },
+        {
+          "label": "D",
+          "type": "detail",
+          "text": "The judge called it the largest burglary in the country's legal history, yet none of the sentences came close to life."
+        }
+      ]
+    }
+  ],
+  "case_file": {
+    "headline": "The Hatton Garden Job, London, 2015",
+    "story": "Over the Easter weekend of 2015, a gang of mostly older men broke into a safe deposit company beneath London's jewellery quarter, Hatton Garden. They climbed down a lift shaft, then spent hours drilling through the vault's concrete wall. Their first night ended in failure when a cabinet behind the wall would not move, so they came back and finished the job, emptying dozens of boxes of gems, gold and cash. The haul was later estimated at around £14 million. Police from the Flying Squad pieced the gang together from camera footage, tracing a white Mercedes to one of them, then bugged their cars and a pub to record them talking about the job. Most of the men were in their sixties and seventies. One gang member, known only as \"Basil\", stayed free for years.",
+    "what_next": "Most of the gang were jailed in 2016 for up to seven years. \"Basil\" was caught in 2018 and convicted in 2019. Much of the haul was never found.",
+    "sources": [
+      {
+        "title": "Wikipedia: Hatton Garden safe deposit burglary",
+        "url": "https://en.wikipedia.org/wiki/Hatton_Garden_safe_deposit_burglary"
+      },
+      {
+        "title": "ITV News: The story behind the Hatton Garden gang's alarm man, Basil",
+        "url": "https://www.itv.com/news/2019-03-15/alarm-man-basils-journey-to-join-hatton-garden-gang"
+      },
+      {
+        "title": "HuffPost UK: 'Basil' jailed for 10 years over Hatton Garden heist",
+        "url": "https://www.huffingtonpost.co.uk/entry/michael-seed-sentenced_uk_5c8bbc5de4b03e83bdc03b07"
+      }
+    ]
+  }
+}

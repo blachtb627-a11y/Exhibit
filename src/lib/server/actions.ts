@@ -3,7 +3,7 @@ import "server-only";
 import type { GameError, Result } from "@/lib/game";
 import { findPackCase } from "@/content/packs";
 import type { CaseData, Play, Player } from "@/lib/types";
-import { getSession, getTodaysCase, NoSessionError, packAccess, recordFinish, type Account, type Session } from "./session";
+import { dailyNeedsAccount, getSession, getTodaysCase, NoSessionError, packAccess, recordFinish, type Account, type Session } from "./session";
 import { store, type PlayEvent } from "./store";
 import { playView, type PlayView } from "./view";
 
@@ -67,6 +67,7 @@ export interface Ctx {
  */
 export async function resolveCase(session: Session, caseId: unknown): Promise<CaseData | Response> {
   if (caseId === undefined || caseId === null || caseId === "") {
+    if (dailyNeedsAccount(session)) return apiError("account_required");
     return getTodaysCase() ?? apiError("no_case");
   }
   const found = typeof caseId === "string" ? findPackCase(caseId) : null;
