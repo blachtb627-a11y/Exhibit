@@ -1,0 +1,639 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { api, ApiError, type AnswerResponse, type MyStats, type PlayView, type ResultResponse, type TodayResponse } from "./api";
+
+type Screen = "loading" | "home" | "howto" | "case" | "casefile" | "results";
+
+const SEEN_HOWTO = "exhibit_seen_howto";
+
+export default function Game() {
+  const [screen, setScreen] = useState<Screen>("loading");
+  const [today, setToday] = useState<TodayResponse | null>(null);
+  const [view, setView] = useState<PlayView | null>(null);
+  const [result, setResult] = useState<ResultResponse | null>(null);
+  const [storeOpen, setStoreOpen] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadResult = useCallback(async () => {
+    const r = await api<ResultResponse>("/api/play/result");
+    setResult(r);
+    setView(r.view);
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const t = await api<TodayResponse>("/api/case/today");
+        setToday(t);
+        setView(t.play);
+        if (t.play && t.play.status !== "in_progress") await loadResult();
+        setScreen("home");
+      } catch {
+        setError("Could not load today's case. Check your connection and try again.");
+      }
+    })();
+  }, [loadResult]);
+
+  async function openCase() {
+    const v = await api<PlayView>("/api/play/start", {});
+    setView(v);
+    if (!localStorage.getItem(SEEN_HOWTO)) setScreen("howto");
+    else setScreen("case");
+  }
+
+  async function onFinished() {
+    await loadResult();
+    setScreen("casefile");
+  }
+
+  if (error) return <p className="mt-20 text-center text-muted">{error}</p>;
+  if (screen === "loading" || !today) return <p className="font-type mt-20 text-center text-muted">Pulling the file…</p>;
+
+  return (
+    <>
+      {screen === "home" && (
+        <Home
+          today={today}
+          view={view}
+          result={result}
+          onOpen={openCase}
+          onHowTo={() => setScreen("howto")}
+          onResults={() => setScreen("results")}
+          onStats={() => setStatsOpen(true)}
+          onStore={() => setStoreOpen(true)}
+        />
+      )}
+      {screen === "howto" && (
+        <HowTo
+          onDone={() => {
+            localStorage.setItem(SEEN_HOWTO, "1");
+            setScreen(view ? "case" : "home");
+          }}
+        />
+      )}
+      {screen === "case" && view && (
+        <CaseScreen
+          view={view}
+          setView={setView}
+          onFinished={onFinished}
+          onStore={() => setStoreOpen(true)}
+          onHowTo={() => setScreen("howto")}
+        />
+      )}
+      {screen === "casefile" && result && <CaseFileScreen result={result} onNext={() => setScreen("results")} />}
+      {screen === "results" && result && (
+        <Results result={result} onCaseFile={() => setScreen("casefile")} onHome={() => setScreen("home")} />
+      )}
+      {storeOpen && <StoreModal balance={view?.lifelineBalance ?? today.lifelineBalance} onClose={() => setStoreOpen(false)} />}
+      {statsOpen && <StatsModal onClose={() => setStatsOpen(false)} />}
+    </>
+  );
+}
+
+/* ---------------------------------- Home ---------------------------------- */
+
+function Home(props: {
+  today: TodayResponse;
+  view: PlayView | null;
+  result: ResultResponse | null;
+  onOpen: () => void;
+  onHowTo: () => void;
+  onResults: () => void;
+  onStats: () => void;
+  onStore: () => void;
+}) {
+  const { today, view, result } = props;
+  const finished = view && view.status !== "in_progress";
+  return (
+    <div className="flex min-h-[80vh] flex-col">
+      <TopIcons
+        balance={view?.lifelineBalance ?? today.lifelineBalance}
+        streak={today.streak}
+        onHowTo={props.onHowTo}
+        onStats={props.onStats}
+        onStore={props.onStore}
+      />
+      <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+        <h1 className="font-type text-5xl font-bold tracking-widest">EXHIBIT</h1>
+        <p className="text-muted">One real case a day. Work it out from the evidence.</p>
+        {today.caseNumber === null ? (
+          <p className="font-type text-muted">No case filed for today. Check back soon.</p>
+        ) : finished && result ? (
+          <div className="card-paper w-full rounded-md p-5">
+            <p className="font-type text-sm">CASE #{today.caseNumber}</p>
+            <p className="font-type mt-1 text-2xl font-bold">{result.closed ? "CASE CLOSED" : "CASE GONE COLD"}</p>
+            <p className="mt-1">
+              {result.title} · {result.score.toLocaleString("en-US")} pts
+            </p>
+            <button onClick={props.onResults} className="mt-4 w-full rounded bg-ink py-3 font-semibold text-manila">
+              See results
+            </button>
+            <Countdown ms={result.msUntilNext} className="mt-3 text-sm" />
+          </div>
+        ) : (
+          <>
+            <p className="font-type text-lg">CASE #{today.caseNumber}</p>
+            <button
+              onClick={props.onOpen}
+              className="card-paper font-type w-full rounded-md py-5 text-xl font-bold tracking-wider"
+            >
+              {view ? "Resume today's case" : "Open today's case"}
+            </button>
+            <Countdown ms={today.msUntilNext} prefix="Next case in " className="text-sm text-muted" />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TopIcons(props: { balance: number; streak: number; onHowTo: () => void; onStats: () => void; onStore: () => void }) {
+  return (
+    <div className="flex items-center justify-between text-sm">
+      <span title="Current streak" aria-label={`Streak ${props.streak} days`}>
+        🔥 {props.streak}
+      </span>
+      <div className="flex gap-2">
+        <IconButton label="How to play" onClick={props.onHowTo}>?</IconButton>
+        <IconButton label="Your stats" onClick={props.onStats}>📊</IconButton>
+        <IconButton label={`Store, ${props.balance} lifelines`} onClick={props.onStore}>
+          💡 {props.balance}
+        </IconButton>
+      </div>
+    </div>
+  );
+}
+
+function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button aria-label={label} title={label} onClick={onClick} className="min-h-11 min-w-11 rounded-md bg-board-2 px-3">
+      {children}
+    </button>
+  );
+}
+
+function Countdown({ ms, prefix = "Next case in ", className }: { ms: number; prefix?: string; className?: string }) {
+  const [left, setLeft] = useState(ms);
+  useEffect(() => {
+    const start = Date.now();
+    const t = setInterval(() => setLeft(Math.max(0, ms - (Date.now() - start))), 1000);
+    return () => clearInterval(t);
+  }, [ms]);
+  const s = Math.floor(left / 1000);
+  const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return (
+    <p className={`font-type ${className ?? ""}`}>
+      {prefix}
+      {hh}:{mm}:{ss}
+    </p>
+  );
+}
+
+/* --------------------------------- How to --------------------------------- */
+
+function HowTo({ onDone }: { onDone: () => void }) {
+  const cards = [
+    ["6 questions", "What happened, who did it, how, why, how they were caught, and how it ended."],
+    ["Exhibits", "A is free. B is free but drops the question from 1000 to 600 points. C and D cost a lifeline and keep 1000."],
+    ["4 hearts", "Each wrong answer costs a heart and 100 points. Run out and the case goes cold."],
+  ];
+  return (
+    <div className="flex min-h-[80vh] flex-col justify-center gap-4">
+      <h2 className="font-type text-center text-2xl font-bold">HOW TO PLAY</h2>
+      {cards.map(([h, t], i) => (
+        <div key={h} className="card-paper rounded-md p-4">
+          <p className="font-type font-bold">
+            {i + 1}. {h}
+          </p>
+          <p className="mt-1">{t}</p>
+        </div>
+      ))}
+      <button onClick={onDone} className="mt-2 rounded-md bg-string py-4 font-semibold">
+        Got it
+      </button>
+    </div>
+  );
+}
+
+/* ---------------------------------- Case ---------------------------------- */
+
+const EXHIBIT_COST: Record<"B" | "C" | "D", string> = {
+  B: "Free · max drops to 600",
+  C: "1 lifeline · keeps 1000",
+  D: "1 lifeline · keeps 1000",
+};
+
+function CaseScreen(props: {
+  view: PlayView;
+  setView: (v: PlayView) => void;
+  onFinished: () => void;
+  onStore: () => void;
+  onHowTo: () => void;
+}) {
+  const { view, setView } = props;
+  const [busy, setBusy] = useState(false);
+  const [flash, setFlash] = useState<{ points: number; gotThisFar: number | null } | null>(null);
+  const [shakeKey, setShakeKey] = useState(0);
+
+  const q = view.questions[view.current];
+  const qIndex = view.current;
+
+  async function run<T>(fn: () => Promise<T>): Promise<T | undefined> {
+    if (busy) return;
+    setBusy(true);
+    try {
+      return await fn();
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "no_lifelines") props.onStore();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function openExhibit(label: "B" | "C" | "D") {
+    if (label !== "B" && view.lifelineBalance < 1) return props.onStore();
+    const v = await run(() => api<PlayView>("/api/play/exhibit", { label }));
+    if (v) setView(v);
+  }
+
+  async function pick(option: number) {
+    const r = await run(() => api<AnswerResponse>("/api/play/answer", { option }));
+    if (!r) return;
+    if (r.correct) {
+      setFlash({ points: r.points, gotThisFar: r.gotThisFar });
+      setTimeout(() => {
+        setFlash(null);
+        setView(r.view);
+        if (r.view.status !== "in_progress") props.onFinished();
+      }, 1400);
+    } else {
+      setShakeKey((k) => k + 1);
+      setView(r.view);
+    }
+  }
+
+  async function lifeline(type: "hunch" | "heart") {
+    if (view.lifelineBalance < 1) return props.onStore();
+    const v = await run(() => api<PlayView>("/api/play/lifeline", { type }));
+    if (v) setView(v);
+  }
+
+  async function giveUp() {
+    const v = await run(() => api<PlayView>("/api/play/giveup", {}));
+    if (v) {
+      setView(v);
+      props.onFinished();
+    }
+  }
+
+  // Earlier exhibits stay visible so the picture builds.
+  const earlier = view.questions.slice(0, qIndex).flatMap((qq, i) => qq.opened.map((e) => ({ ...e, q: i + 1 })));
+  const openedLabels = q.opened.map((e) => e.label);
+  const max = openedLabels.includes("B") ? 600 : 1000;
+
+  return (
+    <div className="flex flex-col gap-3">
+      {/* Top bar */}
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-type">#{view.caseNumber}</span>
+        <span aria-label={`${view.hearts} of ${view.totalHearts} hearts left`}>
+          {Array.from({ length: view.totalHearts }, (_, i) => (i < view.hearts ? "❤️" : "🖤")).join("")}
+        </span>
+        <span className="font-type">{view.score.toLocaleString("en-US")}</span>
+        <button aria-label="How to play" onClick={props.onHowTo} className="min-h-9 min-w-9 rounded bg-board-2">
+          ?
+        </button>
+      </div>
+      <div className="flex justify-center gap-2" aria-label={`Question ${qIndex + 1} of 6`}>
+        {Array.from({ length: 6 }, (_, i) => (
+          <span
+            key={i}
+            className={`h-2.5 w-2.5 rounded-full ${
+              i < qIndex ? "bg-manila" : i === qIndex ? "bg-string" : "bg-muted/30"
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* Exhibit board */}
+      <div className="grid grid-cols-2 gap-2">
+        {(["A", "B", "C", "D"] as const).map((label) => {
+          const ex = q.opened.find((e) => e.label === label);
+          if (ex) {
+            return (
+              <div key={label} className="card-paper rounded-sm p-2.5 text-sm leading-snug">
+                <p className="font-type text-xs font-bold opacity-70">EXHIBIT {label}</p>
+                <p className="mt-1">{ex.text}</p>
+              </div>
+            );
+          }
+          const locked = label === "D" && !openedLabels.includes("C");
+          return (
+            <button
+              key={label}
+              disabled={busy || locked}
+              onClick={() => openExhibit(label as "B" | "C" | "D")}
+              className="card-back flex min-h-24 flex-col items-center justify-center rounded-sm p-2 text-center text-xs disabled:opacity-50"
+            >
+              <span className="font-type text-sm font-bold">
+                {label === "B" ? "" : "🔒 "}EXHIBIT {label}
+              </span>
+              <span className="mt-1 text-muted">{locked ? "Open C first" : EXHIBIT_COST[label as "B" | "C" | "D"]}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {earlier.length > 0 && (
+        <details className="rounded-md bg-board-2 p-2 text-sm">
+          <summary className="cursor-pointer text-muted">Earlier evidence ({earlier.length})</summary>
+          <ul className="mt-2 space-y-1.5">
+            {earlier.map((e) => (
+              <li key={`${e.q}${e.label}`}>
+                <span className="font-type text-xs text-muted">
+                  Q{e.q}·{e.label}
+                </span>{" "}
+                {e.text}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      {/* Question */}
+      <div key={shakeKey} className={shakeKey ? "animate-shake" : ""}>
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-type text-xl font-bold">{q.prompt}</h2>
+          <span className="font-type text-xs text-muted">max {max - 100 * q.wrong.length > 0 ? max - 100 * q.wrong.length : 0}</span>
+        </div>
+        <div className="mt-2 flex flex-col gap-2">
+          {q.options.map((opt, i) => {
+            const out = q.wrong.includes(i) || q.hunchRemoved.includes(i);
+            return (
+              <button
+                key={i}
+                disabled={busy || out || view.needsRevive || !!flash}
+                onClick={() => pick(i)}
+                className={`min-h-12 rounded-md border px-4 py-2.5 text-left ${
+                  out ? "border-transparent bg-board-2 text-muted line-through" : "border-manila-dark/40 bg-board-2 hover:border-manila"
+                }`}
+              >
+                {q.wrong.includes(i) && <span aria-label="wrong">✗ </span>}
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Lifeline bar */}
+      <div className="flex items-center justify-between rounded-md bg-board-2 p-2 text-sm">
+        <button onClick={props.onStore} className="min-h-10 px-2" aria-label="Lifelines, open store">
+          💡 {view.lifelineBalance}
+        </button>
+        <button
+          disabled={busy || q.hunchRemoved.length > 0}
+          onClick={() => lifeline("hunch")}
+          className="min-h-10 rounded bg-board px-3 disabled:opacity-40"
+        >
+          Hunch: remove 2
+        </button>
+      </div>
+
+      {flash && (
+        <div className="fixed inset-0 z-20 flex flex-col items-center justify-center bg-black/60 text-center">
+          <div className="stamp animate-stamp px-5 py-2 text-3xl text-green-400">SOLVED</div>
+          <p className="font-type mt-4 text-2xl">+{flash.points}</p>
+          {flash.gotThisFar !== null && <p className="mt-2 text-muted">{flash.gotThisFar}% of detectives got this far</p>}
+        </div>
+      )}
+
+      {view.needsRevive && (
+        <Modal onClose={() => {}}>
+          <p className="font-type text-xl font-bold">Out of hearts</p>
+          <p className="mt-2">Keep investigating?</p>
+          <div className="mt-4 flex flex-col gap-2">
+            {view.extraHeartsUsed < 2 && (
+              <button onClick={() => lifeline("heart")} className="rounded bg-string py-3 font-semibold">
+                +1 heart for 1 lifeline (you have {view.lifelineBalance})
+              </button>
+            )}
+            <button onClick={giveUp} className="rounded bg-board-2 py-3">
+              Close the file
+            </button>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+/* -------------------------------- Case file ------------------------------- */
+
+function CaseFileScreen({ result, onNext }: { result: ResultResponse; onNext: () => void }) {
+  const f = result.caseFile;
+  return (
+    <div className="flex flex-col gap-4 pb-8">
+      <div className="flex justify-center py-4">
+        <div className={`stamp animate-stamp px-5 py-2 text-2xl ${result.closed ? "text-green-400" : "text-string"}`}>
+          {result.closed ? "CASE CLOSED" : "CASE GONE COLD"}
+        </div>
+      </div>
+      <article className="card-paper rounded-md p-5">
+        <h2 className="font-type text-xl font-bold">{f.headline}</h2>
+        {f.image_url && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={f.image_url} alt="" className="mt-3 w-full rounded-sm" />
+        )}
+        {f.image_credit && <p className="mt-1 text-xs opacity-70">{f.image_credit}</p>}
+        <p className="mt-3 leading-relaxed">{f.story}</p>
+        <p className="mt-3 font-semibold">What happened next: {f.what_next}</p>
+        {f.sources.length > 0 && (
+          <ul className="mt-3 list-disc pl-5 text-sm">
+            {f.sources.map((s) => (
+              <li key={s.url}>
+                <a className="underline" href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </article>
+      <div className="rounded-md bg-board-2 p-4 text-sm">
+        <p className="font-type mb-2 font-bold">The answers</p>
+        <ol className="space-y-1">
+          {result.view.questions.map((q, i) => (
+            <li key={i}>
+              <span className="text-muted">{q.prompt}</span> {q.correctIndex !== null ? q.options[q.correctIndex] : ""}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <button onClick={onNext} className="rounded-md bg-string py-4 font-semibold">
+        See results
+      </button>
+    </div>
+  );
+}
+
+/* --------------------------------- Results -------------------------------- */
+
+function Results({ result, onCaseFile, onHome }: { result: ResultResponse; onCaseFile: () => void; onHome: () => void }) {
+  const [copied, setCopied] = useState(false);
+
+  async function share() {
+    const text = result.share;
+    const mobile = typeof navigator !== "undefined" && "share" in navigator && /Mobi|Android|iPhone/i.test(navigator.userAgent);
+    try {
+      if (mobile) await navigator.share({ text });
+      else {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {
+      /* user cancelled */
+    }
+  }
+
+  const headline = result.closed
+    ? `You closed the case.${result.gotThisFar !== null ? ` Only ${result.gotThisFar}% of detectives did.` : ""}`
+    : `You reached Question ${result.reachedQuestion} of 6.${
+        result.gotThisFar !== null ? ` Only ${result.gotThisFar}% of detectives got this far.` : ""
+      }`;
+
+  return (
+    <div className="flex flex-col gap-4 pb-8">
+      <p className="font-type mt-4 text-xl font-bold leading-snug">{headline}</p>
+      {result.gotThisFar === null && <p className="text-muted">You&apos;re one of the first detectives on this case. Check back later for how everyone else did.</p>}
+      <div className="card-paper rounded-md p-4">
+        <p className="font-type text-3xl font-bold">{result.score.toLocaleString("en-US")}</p>
+        <p className="mt-1 font-semibold">{result.title}</p>
+        {result.percentile !== null && <p className="text-sm">Beats {result.percentile}% of detectives today</p>}
+      </div>
+
+      {result.funnel && (
+        <div className="rounded-md bg-board-2 p-4">
+          <p className="font-type mb-2 font-bold">How far everyone got</p>
+          <ul className="space-y-1.5 text-sm">
+            {result.funnel.map((row, i) => (
+              <li key={row.label} className="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-2">
+                <span className={i === result.youStage ? "font-bold text-manila" : "text-muted"}>
+                  {row.label}
+                  {i === result.youStage && " ← you"}
+                </span>
+                <span className="h-2.5 rounded bg-board">
+                  <span className="block h-2.5 rounded bg-manila" style={{ width: `${row.pct}%` }} />
+                </span>
+                <span className="font-type text-right">{row.pct}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <pre className="font-type whitespace-pre-wrap rounded-md bg-board-2 p-3 text-sm">{result.share}</pre>
+      <button onClick={share} className="rounded-md bg-string py-4 font-semibold">
+        {copied ? "Copied" : "Share"}
+      </button>
+      <Countdown ms={result.msUntilNext} className="text-center text-sm text-muted" />
+      <div className="flex gap-2">
+        <button onClick={onCaseFile} className="flex-1 rounded-md bg-board-2 py-3">
+          Case file
+        </button>
+        <button onClick={onHome} className="flex-1 rounded-md bg-board-2 py-3">
+          Home
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* --------------------------------- Modals --------------------------------- */
+
+function Modal({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/60 p-4 sm:items-center" onClick={onClose}>
+      <div role="dialog" aria-modal="true" className="w-full max-w-md rounded-lg bg-board p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function StoreModal({ balance, onClose }: { balance: number; onClose: () => void }) {
+  const [msg, setMsg] = useState<string | null>(null);
+  async function buy(product: string) {
+    try {
+      await api("/api/store/checkout", { product });
+    } catch {
+      setMsg("Payments aren't set up yet.");
+    }
+  }
+  const packs = [
+    ["small", "5 lifelines", "$0.99"],
+    ["medium", "15 lifelines", "$1.99"],
+    ["large", "40 lifelines", "$3.99"],
+  ];
+  return (
+    <Modal onClose={onClose}>
+      <p className="font-type text-xl font-bold">Lifelines: {balance}</p>
+      <p className="mt-1 text-sm text-muted">You get 2 free each day (up to 4). Paid help shows as 💡 in your share result.</p>
+      <div className="mt-4 flex flex-col gap-2">
+        {packs.map(([id, name, price]) => (
+          <button key={id} onClick={() => buy(id)} className="flex justify-between rounded bg-board-2 px-4 py-3">
+            <span>{name}</span>
+            <span className="font-semibold">{price}</span>
+          </button>
+        ))}
+        <button onClick={() => buy("archive")} className="flex justify-between rounded bg-board-2 px-4 py-3">
+          <span>Archive pass</span>
+          <span className="font-semibold">$2.99/mo</span>
+        </button>
+      </div>
+      {msg && <p className="mt-3 text-sm text-string">{msg}</p>}
+      <button onClick={onClose} className="mt-4 w-full rounded py-2 text-muted">
+        Close
+      </button>
+    </Modal>
+  );
+}
+
+function StatsModal({ onClose }: { onClose: () => void }) {
+  const [s, setS] = useState<MyStats | null>(null);
+  useEffect(() => {
+    api<MyStats>("/api/stats/me").then(setS).catch(() => {});
+  }, []);
+  return (
+    <Modal onClose={onClose}>
+      <p className="font-type text-xl font-bold">Your stats</p>
+      {s ? (
+        <dl className="mt-4 grid grid-cols-2 gap-3 text-center">
+          {[
+            ["Played", s.played],
+            ["Closed", `${s.closedPct}%`],
+            ["Streak", s.currentStreak],
+            ["Best streak", s.bestStreak],
+            ["Avg score", s.averageScore.toLocaleString("en-US")],
+            ["Lifelines", s.lifelineBalance],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded bg-board-2 p-3">
+              <dd className="font-type text-2xl font-bold">{v}</dd>
+              <dt className="text-xs text-muted">{k}</dt>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="mt-4 text-muted">Loading…</p>
+      )}
+      <button onClick={onClose} className="mt-4 w-full rounded py-2 text-muted">
+        Close
+      </button>
+    </Modal>
+  );
+}

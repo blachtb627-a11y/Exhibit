@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-board: #1b1714;
+  --color-board-2: #26201b;
+  --color-manila: #e8d5a8;
+  --color-manila-dark: #c9b17c;
+  --color-ink: #231d16;
+  --color-string: #c0392b;
+  --color-chalk: #efe7da;
+  --color-muted: #a89c8a;
+  --font-type: "Courier Prime", "Courier New", Courier, monospace;
+}
+
+html {
+  color-scheme: dark;
+  /* No double-tap zoom: quick taps on answers must stay taps. */
+  touch-action: manipulation;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 0%, #2c241e 0, transparent 55%),
+    var(--color-board);
+  color: var(--color-chalk);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-type {
+  font-family: var(--font-type);
+  letter-spacing: 0.02em;
+}
+
+.card-paper {
+  background: linear-gradient(180deg, #efdfb6, var(--color-manila));
+  color: var(--color-ink);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.card-back {
+  background: repeating-linear-gradient(45deg, #3a3027, #3a3027 6px, #332a22 6px, #332a22 12px);
+  border: 1px dashed #6b5a48;
+}
+
+.stamp {
+  border: 4px solid currentColor;
+  border-radius: 6px;
+  transform: rotate(-8deg);
+  font-family: var(--font-type);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@keyframes stamp-in {
+  0% { transform: rotate(-8deg) scale(2.2); opacity: 0; }
+  60% { transform: rotate(-8deg) scale(0.95); opacity: 1; }
+  100% { transform: rotate(-8deg) scale(1); }
+}
+.animate-stamp { animation: stamp-in 380ms ease-out both; }
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+.animate-shake { animation: shake 420ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stamp, .animate-shake { animation: none; }
+}
+.reduce-motion .animate-stamp, .reduce-motion .animate-shake { animation: none; }
