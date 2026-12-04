@@ -33,7 +33,7 @@ export const GET = route(async (req: Request) => {
     title,
     funnel: daily ? funnel(stats) : null,
     youStage: closed ? QUESTION_COUNT : solved,
-    share: shareText({ label: daily ? `Case #${c.number}` : c.pack === "practice" ? "Practice case" : `Case File #${c.number}`, play, title, gotThisFar, siteUrl }),
+    share: shareText({ label: daily ? `Case #${c.number}` : `Case File #${c.number}`, play, title, gotThisFar, siteUrl }),
     caseFile: c.case_file,
     msUntilNext: msUntilNextCase(),
   });

@@ -10,6 +10,7 @@ import sys
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here))
 from daily_1 import CASES as DAILY_1  # noqa: E402
+from daily_2 import CASES as DAILY_2  # noqa: E402
 
 root = here.parent.parent
 out = root / "src/content/cases"
@@ -20,7 +21,7 @@ ROUNDS = ["what", "who", "how", "caught"]
 # Answers shown per round (src/lib/game.ts OPTION_COUNT): the correct one plus
 # the first wrong ones listed in the source.
 OPTIONS = 4
-ALL = DAILY_1
+ALL = DAILY_1 + DAILY_2
 
 dates = [c["publish_date"] for c in ALL]
 assert dates == sorted(dates) and len(set(dates)) == len(dates), "publish dates must be unique and in order"

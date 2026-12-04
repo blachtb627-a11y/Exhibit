@@ -110,7 +110,6 @@ export function getTodaysCase(): CaseData | null {
  * no accounts, so only the purchase is checked.
  */
 export async function packAccess(s: Session, pack: Pack): Promise<"ok" | "account_required" | "not_owned"> {
-  if (!pack.product) return "ok";
   if (s.account.enabled && s.account.anonymous) return "account_required";
   const owned = await store.ownedProducts(s.player.id);
   return owned.includes(pack.product) ? "ok" : "not_owned";

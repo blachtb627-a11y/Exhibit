@@ -78,12 +78,9 @@ Anonymous users who never come back pile up. Supabase has no automatic cleanup; 
 delete from auth.users where is_anonymous and created_at < now() - interval '60 days';
 ```
 
-## Practice case and the daily case
+## The daily case
 
-The home screen has two parts:
-
-- **Practice case** (free, no account): a fixed case anyone can play to learn the game. It lives in `src/content/packs/practice/` and is served as a free pack (`PRACTICE_PACK`, no product), so plays are stored with `is_archive = true` and never touch daily stats. Its id is in `src/lib/practice.ts`.
-- **Daily case** (new every 24 hours): needs a free account whenever accounts are on (Supabase configured). Anonymous players get `account_required` from the play routes and see Create account / Log in on the home screen. With no Supabase (local testing) anyone can play it.
+The home screen has one case: the daily case, a new real crime every 24 hours. It needs a free account whenever accounts are on (Supabase configured). Anonymous players get `account_required` from the play routes and see Create account / Log in on the home screen. With no Supabase (local testing) anyone can play it.
 
 Daily cases are generated: edit `scripts/cases/daily_*.py` (one `publish_date` per case), then run `python3 -I scripts/cases/build_daily.py`, which writes `src/content/cases/daily-NNN.json` and the `index.ts` registry. The stats screen lists a player's past daily cases next to the average score and percentile of everyone who played.
 

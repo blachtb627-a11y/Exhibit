@@ -12,7 +12,7 @@ import { makeMergeToken, readMergeToken } from "../src/lib/server/mergeToken";
 import { verifyWebhook } from "../src/lib/server/payments";
 import type { CaseData } from "../src/lib/types";
 
-const c: CaseData = JSON.parse(readFileSync(new URL("../src/content/packs/practice/practice-1.json", import.meta.url), "utf8"));
+const c: CaseData = JSON.parse(readFileSync(new URL("../src/content/cases/daily-001.json", import.meta.url), "utf8"));
 const caseId = `test-${crypto.randomUUID()}`; // isolates stats from other runs
 
 const haveSupabase = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SECRET_KEY);

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EXHIBIT_BONUS_MS, HUNCH_COST, OPTION_COUNT, QUESTION_COUNT, ROUND_MS, START_HEARTS, TIME_GRACE_MS } from "@/lib/game";
-import { PRACTICE_CASE_ID } from "@/lib/practice";
 import { formatPrice, PRODUCTS } from "@/lib/products";
 import AccountModal from "./AccountModal";
 import CaseFiles from "./CaseFiles";
@@ -172,7 +171,6 @@ export default function Game() {
           view={view}
           result={result}
           onOpen={openCase}
-          onPractice={() => openFile(today.practice.id)}
           onDailyAccount={(start) => setAccountModal({ reason: dailyAccountReason, start, then: "daily" })}
           onHowTo={() => { setHowtoReturn("home"); setScreen("howto"); }}
           onResults={() => setScreen("results")}
@@ -220,8 +218,8 @@ export default function Game() {
         <Results
           result={result}
           account={today.account}
-          mode={activeCase === null ? "daily" : activeCase === PRACTICE_CASE_ID ? "practice" : "file"}
-          onHome={activeCase && activeCase !== PRACTICE_CASE_ID ? () => setScreen("files") : goHome}
+          mode={activeCase === null ? "daily" : "file"}
+          onHome={activeCase ? () => setScreen("files") : goHome}
           onAccount={() => setAccountModal({})}
         />
       )}
@@ -269,7 +267,6 @@ function Home(props: {
   view: PlayView | null;
   result: ResultResponse | null;
   onOpen: () => void;
-  onPractice: () => void;
   onDailyAccount: (start?: "create" | "signin") => void;
   onHowTo: () => void;
   onResults: () => void;
@@ -280,8 +277,7 @@ function Home(props: {
 }) {
   const { today, view, result } = props;
   const finished = view && view.status !== "in_progress";
-  const { account, practice } = today;
-  const practiceDone = practice.status === "closed" || practice.status === "cold";
+  const { account } = today;
   return (
     <div className="flex flex-col gap-5 pb-6">
       <TopIcons
@@ -300,20 +296,6 @@ function Home(props: {
           Every case really happened. Real crimes, real evidence. Work out what happened before you read the true story.
         </p>
       </div>
-
-      {/* Free practice case: anyone can play, no account. */}
-      <section className="rounded-md border border-manila-dark/40 bg-board-2 p-4">
-        <p className="font-type text-xs font-bold tracking-[0.2em] text-manila">TRY IT · FREE</p>
-        <h2 className="font-type mt-1 text-xl font-bold">Practice case</h2>
-        <p className="mt-1 text-sm text-muted">
-          {practiceDone
-            ? `${practice.status === "closed" ? "✅ Closed" : "❄️ Gone cold"} · ${practice.score.toLocaleString("en-US")} pts. Now try the daily case below.`
-            : "New here? Learn how it works on a real case. No account needed."}
-        </p>
-        <button onClick={props.onPractice} className="card-paper font-type mt-3 w-full rounded-md py-3 text-lg font-bold">
-          {practice.status === "new" ? "Play the practice case" : practiceDone ? "See how you did" : "Resume practice case"}
-        </button>
-      </section>
 
       {/* The daily case: new every 24 hours, needs an account when accounts are on. */}
       <section className="rounded-md border-2 border-string/70 bg-board-2 p-4">
@@ -642,7 +624,7 @@ function CaseScreen(props: {
       {/* Top bar */}
       <div className="flex items-center justify-between text-sm">
         <span className="font-type">
-          {view.caseId === PRACTICE_CASE_ID ? "Practice" : view.caseId ? `File #${view.caseNumber}` : `#${view.caseNumber}`}
+          {view.caseId ? `File #${view.caseNumber}` : `#${view.caseNumber}`}
         </span>
         <span aria-label={`${view.hearts} of ${view.totalHearts} hearts left`}>
           {Array.from({ length: view.totalHearts }, (_, i) => (i < view.hearts ? "❤️" : "🖤")).join("")}
@@ -831,8 +813,8 @@ function Results({
 }: {
   result: ResultResponse;
   account: Account;
-  /** Practice and Case Files cases have no daily stats, streak or countdown. */
-  mode: "daily" | "file" | "practice";
+  /** Case Files cases have no daily stats, streak or countdown. */
+  mode: "daily" | "file";
   onHome: () => void;
   onAccount: () => void;
 }) {
@@ -917,14 +899,6 @@ function Results({
           <span className="font-type font-bold">Save your streak</span>
           <span className="mt-1 block text-sm text-muted">
             Create a free account to keep your streak and stats, and play on any device.
-          </span>
-        </button>
-      )}
-      {mode === "practice" && (
-        <button onClick={onHome} className="rounded-md border-2 border-string/70 bg-board-2 p-4 text-left">
-          <span className="font-type font-bold">Ready for the real thing? →</span>
-          <span className="mt-1 block text-sm text-muted">
-            Test your skills with the daily case: a new true crime every 24 hours, and see how you compare with everyone else.
           </span>
         </button>
       )}

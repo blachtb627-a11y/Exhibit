@@ -5,7 +5,7 @@ import { checkCaseSearchSafety, checkCaseShape } from "../src/lib/searchSafety";
 import type { CaseData } from "../src/lib/types";
 
 const sample = (): CaseData =>
-  JSON.parse(readFileSync(new URL("../src/content/packs/practice/practice-1.json", import.meta.url), "utf8"));
+  JSON.parse(readFileSync(new URL("../src/content/cases/daily-008.json", import.meta.url), "utf8"));
 
 function withExhibit(label: "A" | "B" | "C" | "D", text: string): CaseData {
   const c = sample();

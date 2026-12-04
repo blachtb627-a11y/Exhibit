@@ -6,7 +6,7 @@ import { computeCaseStats, gotThisFarPct, percentile, titleFor } from "../src/li
 import { shareText } from "../src/lib/share";
 import type { CaseData, Play } from "../src/lib/types";
 
-const c: CaseData = JSON.parse(readFileSync(new URL("../src/content/packs/practice/practice-1.json", import.meta.url), "utf8"));
+const c: CaseData = JSON.parse(readFileSync(new URL("../src/content/cases/daily-001.json", import.meta.url), "utf8"));
 
 function must<T>(r: Result<T>): T {
   if (!r.ok) throw new Error(r.error);

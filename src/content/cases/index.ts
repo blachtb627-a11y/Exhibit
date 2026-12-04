@@ -10,5 +10,6 @@ import d004 from "./daily-004.json";
 import d005 from "./daily-005.json";
 import d006 from "./daily-006.json";
 import d007 from "./daily-007.json";
+import d008 from "./daily-008.json";
 
-export const ALL_CASES = [d001, d002, d003, d004, d005, d006, d007] as CaseData[];
+export const ALL_CASES = [d001, d002, d003, d004, d005, d006, d007, d008] as CaseData[];

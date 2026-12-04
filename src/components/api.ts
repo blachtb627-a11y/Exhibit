@@ -16,7 +16,6 @@ export interface TodayResponse {
   play: PlayView | null;
   /** The daily case needs a free account (accounts are on and this player is anonymous). */
   dailyNeedsAccount: boolean;
-  practice: { id: string; status: "new" | "in_progress" | "closed" | "cold"; score: number };
 }
 
 export interface AnswerResponse {
