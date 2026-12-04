@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowIcon, BulbIcon, ChartIcon, FlameIcon, FolderIcon, HelpIcon, UserIcon } from "./Icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EXHIBIT_BONUS_MS, HUNCH_COST, OPTION_COUNT, QUESTION_COUNT, ROUND_MS, START_HEARTS, TIME_GRACE_MS } from "@/lib/game";
 import { formatPrice, PRODUCTS } from "@/lib/products";
@@ -279,7 +280,7 @@ function Home(props: {
   const finished = view && view.status !== "in_progress";
   const { account } = today;
   return (
-    <div className="flex flex-col gap-5 pb-6">
+    <div className="flex flex-col gap-8 pb-8">
       <TopIcons
         balance={view?.lifelineBalance ?? today.lifelineBalance}
         streak={today.streak}
@@ -289,83 +290,113 @@ function Home(props: {
         account={account}
         onAccount={() => props.onAccount()}
       />
-      <div className="flex flex-col items-center gap-3 pt-4 text-center">
-        <h1 className="font-type text-5xl font-bold tracking-widest">EXHIBIT</h1>
-        <TrueStoryBadge />
-        <p className="text-muted">
-          Every case really happened. Real crimes, real evidence. Work out what happened before you read the true story.
-        </p>
-      </div>
 
-      {/* The daily case: new every 24 hours, needs an account when accounts are on. */}
-      <section className="rounded-md border-2 border-string/70 bg-board-2 p-4">
-        <p className="font-type text-xs font-bold tracking-[0.2em] text-string">
-          {today.caseNumber === null ? "THE DAILY CASE" : `DAILY CASE #${today.caseNumber} · A TRUE STORY`}
+      {/* Masthead */}
+      <header className="pt-2 text-center">
+        <h1 className="font-type text-5xl font-bold tracking-[0.18em]">EXHIBIT</h1>
+        <div className="mx-auto mt-3 flex max-w-[16rem] items-center gap-3 text-muted">
+          <span className="h-px flex-1 bg-muted/30" />
+          <span className="font-type text-[11px] tracking-[0.3em]">TRUE CRIME DAILY</span>
+          <span className="h-px flex-1 bg-muted/30" />
+        </div>
+        <p className="mx-auto mt-4 max-w-xs text-[15px] leading-relaxed text-muted">
+          Real crimes, real evidence. Work out what happened, then read the true story.
         </p>
-        <h2 className="font-type mt-1 text-xl font-bold">Test your skills with the daily case</h2>
-        <p className="mt-1 text-sm text-muted">
-          A new real crime every 24 hours. Same case for everyone, so you can see how you compare.
-        </p>
-        {today.caseNumber === null ? (
-          <p className="font-type mt-3 text-muted">No case filed for today. Check back soon.</p>
-        ) : today.dailyNeedsAccount ? (
-          <>
-            <ul className="mt-3 space-y-1 text-sm">
-              <li>🔐 Needs a free account</li>
-              <li>💡 Keep your lifelines on any device</li>
-              <li>📊 Track past cases and compare with everyone else</li>
-            </ul>
-            <div className="mt-3 flex gap-2">
-              <button onClick={() => props.onDailyAccount("create")} className="flex-1 rounded-md bg-string py-3 font-semibold">
-                Create account
-              </button>
-              <button
-                onClick={() => props.onDailyAccount("signin")}
-                className="flex-1 rounded-md border border-manila-dark/40 bg-board py-3"
-              >
-                Log in
-              </button>
-            </div>
-            <Countdown ms={today.msUntilNext} prefix="New case in " className="mt-3 text-center text-sm text-muted" />
-          </>
-        ) : finished && result ? (
-          <div className="card-paper mt-3 rounded-md p-4 text-center">
-            <p className="font-type text-2xl font-bold">{result.closed ? "CASE CLOSED" : "CASE GONE COLD"}</p>
-            <p className="mt-1">
-              {result.title} · {result.score.toLocaleString("en-US")} pts
-            </p>
-            <button onClick={props.onResults} className="mt-3 w-full rounded bg-ink py-3 font-semibold text-manila">
-              See results
-            </button>
-            <Countdown ms={result.msUntilNext} className="mt-3 text-sm" />
+      </header>
+
+      {/* Today's case, drawn as a manila case folder. */}
+      <section>
+        <div className="font-type ml-4 inline-block rounded-t-md bg-[#efdfb6] px-4 pb-1 pt-1.5 text-xs font-bold tracking-[0.2em] text-ink">
+          {today.caseNumber === null ? "NO CASE" : `CASE NO. ${String(today.caseNumber).padStart(3, "0")}`}
+        </div>
+        <div className="card-paper rounded-md rounded-tl-none p-5">
+          <div className="font-type flex items-baseline justify-between text-xs tracking-[0.15em] opacity-60">
+            <span>TODAY&apos;S CASE</span>
+            <span>{caseDate(today.date)}</span>
           </div>
-        ) : (
-          <>
-            <button onClick={props.onOpen} className="mt-3 w-full rounded-md bg-string py-4 font-type text-xl font-bold tracking-wider">
-              {view ? "Resume today's case" : "Open today's case"}
-            </button>
-            <Countdown ms={today.msUntilNext} prefix="New case in " className="mt-3 text-center text-sm text-muted" />
-          </>
-        )}
+          <h2 className="font-type mt-3 text-2xl font-bold leading-tight">
+            {finished && result ? (result.closed ? "Case closed." : "Case gone cold.") : "A new true crime, every day."}
+          </h2>
+
+          {today.caseNumber === null ? (
+            <p className="mt-2 text-[15px] opacity-75">No case filed for today. Check back soon.</p>
+          ) : today.dailyNeedsAccount ? (
+            <>
+              <p className="mt-2 text-[15px] leading-relaxed opacity-75">
+                Everyone gets the same case, so you can see how you stack up. A free account keeps your lifelines and
+                past cases on any device.
+              </p>
+              <div className="mt-5 flex gap-2">
+                <button
+                  onClick={() => props.onDailyAccount("create")}
+                  className="flex-1 rounded-md bg-string py-3 font-semibold text-chalk"
+                >
+                  Create free account
+                </button>
+                <button
+                  onClick={() => props.onDailyAccount("signin")}
+                  className="rounded-md border border-ink/30 px-5 py-3 font-semibold"
+                >
+                  Log in
+                </button>
+              </div>
+            </>
+          ) : finished && result ? (
+            <>
+              <p className="mt-2 text-[15px] opacity-75">
+                {result.closed ? result.title : "The trail went cold."} · {result.score.toLocaleString("en-US")} pts
+              </p>
+              <button onClick={props.onResults} className="mt-5 w-full rounded-md bg-ink py-3 font-semibold text-manila">
+                See results
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="mt-2 text-[15px] leading-relaxed opacity-75">
+                Same case for everyone. Four rounds against the clock, then see how you compare.
+              </p>
+              <button
+                onClick={props.onOpen}
+                className="font-type mt-5 w-full rounded-md bg-string py-4 text-lg font-bold tracking-wider text-chalk"
+              >
+                {view ? "Resume case" : "Open case file"}
+              </button>
+            </>
+          )}
+
+          {today.caseNumber !== null && (
+            <div className="mt-5 border-t border-dashed border-ink/25 pt-3">
+              <Countdown ms={today.msUntilNext} prefix="Next case in " className="text-center text-sm opacity-60" />
+            </div>
+          )}
+        </div>
       </section>
 
       <button
         onClick={props.onFiles}
-        className="flex w-full items-center justify-between rounded-md border border-manila-dark/40 bg-board-2 px-4 py-3 text-left"
+        className="group flex w-full items-center gap-4 rounded-md border border-chalk/10 px-4 py-4 text-left transition-colors hover:border-chalk/25"
       >
-        <span>
-          <span className="font-type block font-bold">🗄️ Case Files</span>
-          <span className="block text-sm text-muted">15 more true crimes to solve, any time</span>
+        <FolderIcon className="h-6 w-6 shrink-0 text-manila" />
+        <span className="flex-1">
+          <span className="font-type block font-bold">Case Files</span>
+          <span className="block text-sm text-muted">15 more true crimes, play any time</span>
         </span>
-        <span aria-hidden>→</span>
+        <ArrowIcon className="h-5 w-5 text-muted transition-transform group-hover:translate-x-0.5" />
       </button>
+
       {account.enabled && !account.anonymous && (
-        <button onClick={() => props.onAccount()} className="w-full py-1 text-center text-sm text-muted">
-          ✅ Signed in{account.email ? ` as ${account.email}` : ""} · <span className="underline">Account</span>
+        <button onClick={() => props.onAccount()} className="-mt-4 w-full text-center text-sm text-muted">
+          Signed in{account.email ? ` as ${account.email}` : ""} · <span className="underline">Account</span>
         </button>
       )}
     </div>
   );
+}
+
+/** "2026-12-04" → "4 DEC 2026". */
+function caseDate(date: string): string {
+  const d = new Date(`${date}T12:00:00Z`);
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).toUpperCase();
 }
 
 function TopIcons(props: {
@@ -378,29 +409,49 @@ function TopIcons(props: {
   onAccount: () => void;
 }) {
   return (
-    <div className="flex items-center justify-between text-sm">
-      <span title="Current streak" aria-label={`Streak ${props.streak} days`}>
-        🔥 {props.streak}
+    <nav className="-mx-2 flex items-center justify-between text-muted">
+      <span
+        className="flex items-center gap-1.5 px-2 text-sm tabular-nums"
+        title="Current streak"
+        aria-label={`Streak ${props.streak} days`}
+      >
+        <FlameIcon className={`h-5 w-5 ${props.streak > 0 ? "text-string" : ""}`} />
+        <span className={props.streak > 0 ? "text-chalk" : ""}>{props.streak}</span>
       </span>
-      <div className="flex gap-2">
-        <IconButton label="How to play" onClick={props.onHowTo}>?</IconButton>
-        <IconButton label="Your stats" onClick={props.onStats}>📊</IconButton>
+      <div className="flex items-center">
+        <IconButton label="How to play" onClick={props.onHowTo}>
+          <HelpIcon />
+        </IconButton>
+        <IconButton label="Your stats" onClick={props.onStats}>
+          <ChartIcon />
+        </IconButton>
         <IconButton label={`Store, ${props.balance} lifelines`} onClick={props.onStore}>
-          💡 {props.balance}
+          <BulbIcon />
+          <span className="text-sm tabular-nums text-chalk">{props.balance}</span>
         </IconButton>
         {props.account.enabled && (
           <IconButton label={props.account.anonymous ? "Create account or sign in" : "Your account"} onClick={props.onAccount}>
-            {props.account.anonymous ? "👤" : "✅"}
+            <span className="relative">
+              <UserIcon />
+              {!props.account.anonymous && (
+                <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#6fbf73] ring-2 ring-board" />
+              )}
+            </span>
           </IconButton>
         )}
       </div>
-    </div>
+    </nav>
   );
 }
 
 function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button aria-label={label} title={label} onClick={onClick} className="min-h-11 min-w-11 rounded-md bg-board-2 px-3">
+    <button
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-2 transition-colors hover:bg-chalk/5 hover:text-chalk"
+    >
       {children}
     </button>
   );
