@@ -133,52 +133,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "What were they after?",
-      "options": [
-        "Gold bars",
-        "Cash they'd been told was in the vault",
-        "Diamonds",
-        "Secret documents",
-        "Weapons",
-        "Drugs"
-      ],
-      "correct_index": 1,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The inside man had heard that a large delivery would be stored there."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "When they opened the vault, the robbers were surprised by what they found."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "They had come for something lighter and easier to spend."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Instead of a fortune in notes, they found tonnes of something much harder to sell."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How were they caught?",
       "options": [
-        "The inside man's story fell apart",
         "The haul was traced to a jeweller",
+        "The inside man's story fell apart",
         "Fingerprints on the van",
         "A getaway crash",
         "Phone records",
         "An anonymous tip"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -199,41 +164,6 @@
           "label": "D",
           "type": "detail",
           "text": "Under questioning, he confessed and named names."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "All were acquitted",
-        "They fled abroad and were never caught",
-        "Short sentences",
-        "Life for everyone",
-        "All of it was returned",
-        "Long sentences, but most of the haul was never found"
-      ],
-      "correct_index": 5,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Two of the robbers got twenty-five years each."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The inside man got six years."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Melting down and selling the haul drew in many more people than the original gang."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Over the years, several people linked to the haul were murdered."
         }
       ]
     }

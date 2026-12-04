@@ -135,52 +135,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did he get away with it?",
-      "options": [
-        "The police were bribed",
-        "He left no fingerprints",
-        "The victim was too embarrassed to report it",
-        "The buyer died soon after",
-        "The papers were legally valid",
-        "He had friends in government"
-      ],
-      "correct_index": 2,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The con man left the country with a suitcase full of cash."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "He watched the newspapers for weeks, but nothing appeared."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The buyer had paid a bribe, so speaking up would make him look foolish and dishonest."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "He felt so safe that he came back later to try the same trick again."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How was he finally caught?",
       "options": [
         "The buyer recognised him in the street",
         "A partner sold his story to a paper",
-        "A hotel clerk reported him",
         "Years later, for making fake money",
+        "A hotel clerk reported him",
         "He was stopped at a border with the cash",
         "He turned himself in"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
@@ -201,41 +166,6 @@
           "label": "D",
           "type": "detail",
           "text": "Someone close to him tipped off federal agents."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "He was executed",
-        "He was pardoned and freed",
-        "He escaped and was never seen again",
-        "He was sent back to his homeland",
-        "He died while serving a long prison sentence",
-        "He retired rich and was never punished"
-      ],
-      "correct_index": 4,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "He escaped from a jail that was supposed to be escape-proof."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "He was recaptured within weeks."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "He was sent to a notorious island prison."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "He died of illness in a prison hospital."
         }
       ]
     }

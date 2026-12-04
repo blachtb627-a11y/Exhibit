@@ -129,52 +129,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "What made the haul so hard to trace?",
-      "options": [
-        "It was melted down at once",
-        "It was shipped abroad by post",
-        "Much of it was uncut and unregistered",
-        "It was buried in a forest",
-        "It was sold at auction the next day",
-        "It was hidden in the building"
-      ],
-      "correct_index": 2,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Box holders were often vague about what they had kept inside."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Many stones had never been cut, so they had no recorded shape or markings."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Some of what was stored there was never officially declared."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Almost none of the haul has ever been found."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How were they caught?",
       "options": [
         "A fingerprint in the vault",
-        "Rubbish they dumped by a road",
         "An informer",
+        "Rubbish they dumped by a road",
         "A tracking device in a gem",
         "A border search",
         "Camera footage of their faces"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
@@ -195,41 +160,6 @@
           "label": "D",
           "type": "detail",
           "text": "A receipt and DNA led detectives to a tenant of the building."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "The leader got ten years in prison",
-        "Life in prison",
-        "All were acquitted",
-        "They escaped abroad",
-        "Community service",
-        "A fine only"
-      ],
-      "correct_index": 0,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Several of the gang were convicted in the country where it happened."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The leader got the heaviest sentence; others got around five years each."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The leader insisted to the end that the true story was more complicated than police said."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Most of the stones were never recovered."
         }
       ]
     }

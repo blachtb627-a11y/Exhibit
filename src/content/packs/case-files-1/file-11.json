@@ -136,52 +136,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did he do it?",
-      "options": [
-        "To sell them",
-        "For ransom money",
-        "He wanted to keep them for himself",
-        "For a collector",
-        "As a protest",
-        "Revenge on museums"
-      ],
-      "correct_index": 2,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Not a single piece was ever sold."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "He kept them all in a couple of rooms at his mother's house."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "He called himself an art lover, not a thief."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "He said he liked to sit surrounded by beautiful things."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How was he caught?",
       "options": [
         "His mother turned him in",
-        "A guard recognised him",
         "A fingerprint",
+        "A guard recognised him",
         "A tip from a buyer",
         "Camera footage",
         "An online listing"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
@@ -202,41 +167,6 @@
           "label": "D",
           "type": "detail",
           "text": "When the guard saw him again, the police were called."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "A few years in prison, but much of the art was destroyed",
-        "Life in prison",
-        "He was acquitted",
-        "Everything was returned",
-        "He escaped",
-        "A fine"
-      ],
-      "correct_index": 0,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Police searched the home where he had kept everything."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Many of the paintings were never found."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "A relative had cut up canvases and thrown other pieces into a canal."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "That relative was jailed too."
         }
       ]
     }

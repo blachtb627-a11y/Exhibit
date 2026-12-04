@@ -64,6 +64,10 @@ export interface QuestionProgress {
   hunchRemoved: number[];
   solved: boolean;
   points: number;
+  /** When this round's clock runs out (ms since epoch). Opening an exhibit pushes it back. */
+  deadline?: number | null;
+  /** Times the clock ran out on this round (each cost a heart, like a wrong answer). */
+  timeouts?: number;
 }
 
 export interface Play {
@@ -76,7 +80,7 @@ export interface Play {
   status: PlayStatus;
   hearts: number;
   extraHearts: number;
-  current: number; // index of the question being worked on (0-5)
+  current: number; // index of the round being worked on (0-3)
   questions: QuestionProgress[];
   lifelinesUsed: number;
   score: number;

@@ -4,7 +4,7 @@ import "./globals.css";
 // Deliberately generic: the page title must never hint at today's case.
 export const metadata: Metadata = {
   title: "Exhibit: a daily true crime case",
-  description: "One real case a day. Six questions. Work it out from the evidence.",
+  description: "One real case a day. Four rounds against the clock. Work it out from the evidence.",
 };
 
 export const viewport: Viewport = {

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { answer, extraHeart, giveUp, hunch, newPlay, openExhibit, questionMarkers, type Result } from "../src/lib/game";
+import { answer, EXHIBIT_BONUS_MS, extraHeart, giveUp, hunch, msLeft, newPlay, openExhibit, questionMarkers, ROUND_MS, tick, TIME_GRACE_MS, type Result } from "../src/lib/game";
 import { computeCaseStats, gotThisFarPct, percentile, titleFor } from "../src/lib/stats";
 import { shareText } from "../src/lib/share";
 import type { CaseData, Play } from "../src/lib/types";
@@ -61,7 +61,7 @@ test("out of hearts: extra heart (max 2) or give up -> cold", () => {
   assert.equal(p.lifelinesUsed, 1);
   const cold = must(giveUp({ ...p, hearts: 0 }));
   assert.equal(cold.status, "cold");
-  assert.deepEqual(questionMarkers(cold), ["failed", "unreached", "unreached", "unreached", "unreached", "unreached"]);
+  assert.deepEqual(questionMarkers(cold), ["failed", "unreached", "unreached", "unreached"]);
 });
 
 test("hunch removes 2 wrong answers, never the right one, for 2 lifelines", () => {
@@ -73,13 +73,14 @@ test("hunch removes 2 wrong answers, never the right one, for 2 lifelines", () =
   }
 });
 
-test("full clean solve closes the case with 6000", () => {
+test("full clean solve closes the case with 4000", () => {
   let p = start();
-  for (let i = 0; i < 6; i++) p = must(answer(p, c, right(p))).play;
+  assert.equal(c.questions.length, 4);
+  for (let i = 0; i < 4; i++) p = must(answer(p, c, right(p))).play;
   assert.equal(p.status, "closed");
-  assert.equal(p.score, 6000);
+  assert.equal(p.score, 4000);
   const text = shareText({ label: "Case #1", play: p, title: "Lead Detective", gotThisFar: null, siteUrl: "https://exhibit.game" });
-  assert.match(text, /🟢🟢🟢🟢🟢🟢  Case closed  6,000/);
+  assert.match(text, /🟢🟢🟢🟢  Case closed  4,000/);
   assert.doesNotMatch(text, /💡/);
   // The share text must never contain the crime or any answer.
   for (const q of c.questions) for (const o of q.options) assert.ok(!text.includes(o), o);
@@ -94,17 +95,62 @@ test("stats stay hidden until the minimum sample, then are real counts", () => {
   const plays: Play[] = [];
   for (let i = 0; i < 50; i++) {
     let p = newPlay(String(i), String(i), c.id, false, 0);
-    const solve = i % 7; // 0..6 questions solved
+    const solve = i % 5; // 0..4 rounds solved
     for (let k = 0; k < solve; k++) p = must(answer(p, c, right(p))).play;
     if (p.status === "in_progress") p = { ...p, status: "cold" };
     plays.push(p);
   }
   const s = computeCaseStats(plays);
   assert.equal(s.started, 50);
-  assert.equal(gotThisFarPct(s, 6), Math.round((100 * s.closed) / 50));
-  assert.ok(percentile(s, 6000)! > 80);
+  assert.equal(gotThisFarPct(s, 4), Math.round((100 * s.closed) / 50));
+  assert.ok(percentile(s, 4000)! > 75);
   assert.equal(titleFor(false, 99), "Case Gone Cold");
   assert.equal(titleFor(true, 99), "Chief Inspector");
   assert.equal(titleFor(true, 92), "Lead Detective");
   assert.equal(titleFor(true, 10), "Rookie");
+});
+
+test("round clock: 30 seconds, +15 per exhibit, running out costs a heart and restarts it", () => {
+  let p = start(); // started at t = 0
+  assert.equal(msLeft(p, 0), ROUND_MS);
+  p = must(openExhibit(p, "B")).play;
+  assert.equal(msLeft(p, 0), ROUND_MS + EXHIBIT_BONUS_MS, "opening an exhibit adds 15s");
+
+  // Within the grace period nothing happens.
+  const deadline = ROUND_MS + EXHIBIT_BONUS_MS;
+  assert.equal(tick(p, deadline + TIME_GRACE_MS).changed, false);
+
+  // Just past it: one heart gone, the clock restarts, and points drop like a wrong answer.
+  const t = tick(p, deadline + TIME_GRACE_MS + 1);
+  assert.equal(t.timeouts, 1);
+  assert.equal(t.play.hearts, 2);
+  assert.equal(t.play.questions[0].timeouts, 1);
+  assert.equal(msLeft(t.play, deadline), ROUND_MS);
+  assert.equal(must(answer(t.play, c, right(t.play), deadline + 5000)).points, 500, "600 (B opened) - 100");
+});
+
+test("round clock: time away still counts, and it stops at 0 hearts", () => {
+  const p = start();
+  const t = tick(p, 10 * 60_000); // ten minutes later
+  assert.equal(t.timeouts, 3, "one heart per 30s, until none are left");
+  assert.equal(t.play.hearts, 0);
+  assert.equal(msLeft(t.play, 10 * 60_000), null, "no clock while choosing an extra heart");
+  assert.equal(tick(t.play, 20 * 60_000).changed, false);
+  const revived = must(extraHeart(t.play, 20 * 60_000));
+  assert.equal(msLeft(revived, 20 * 60_000), ROUND_MS, "an extra heart comes with a fresh clock");
+});
+
+test("round clock: the next round starts after the SOLVED pause", () => {
+  const p = must(answer(start(), c, right(start()), 10_000)).play;
+  assert.equal(p.current, 1);
+  assert.ok(msLeft(p, 10_000)! > ROUND_MS, "the pause before the next round isn't taken from it");
+});
+
+test("round clock: plays saved before the clock existed get a fresh one", () => {
+  const p = start();
+  delete p.questions[0].deadline;
+  const t = tick(p, 5_000);
+  assert.equal(t.changed, true);
+  assert.equal(t.timeouts, 0);
+  assert.equal(msLeft(t.play, 5_000), ROUND_MS);
 });

@@ -1,6 +1,6 @@
 // Spoiler-free share text: never names the crime or any answer.
 
-import { questionMarkers, solvedCount, START_HEARTS, type Marker } from "./game";
+import { QUESTION_COUNT, questionMarkers, solvedCount, START_HEARTS, type Marker } from "./game";
 import type { Play } from "./types";
 
 const MARKER_EMOJI: Record<Marker, string> = {
@@ -21,7 +21,7 @@ export function shareText(opts: {
 }): string {
   const { label, play, title, gotThisFar, siteUrl } = opts;
   const markers = questionMarkers(play).map((m) => MARKER_EMOJI[m]).join("");
-  const reached = play.status === "closed" ? "Case closed" : `Reached Q${Math.min(6, solvedCount(play) + 1)}`;
+  const reached = play.status === "closed" ? "Case closed" : `Reached round ${Math.min(QUESTION_COUNT, solvedCount(play) + 1)}`;
   const total = START_HEARTS + play.extraHearts;
   const hearts = "❤️".repeat(Math.max(0, play.hearts)) + "🖤".repeat(Math.max(0, total - play.hearts));
   const lines = [

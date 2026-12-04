@@ -143,52 +143,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did he do it?",
-      "options": [
-        "To pay for a lavish lifestyle",
-        "To pay off a kidnapper",
-        "Revenge on a winery",
-        "To fund a political party",
-        "To prove the experts wrong",
-        "To pay medical bills"
-      ],
-      "correct_index": 0,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "He bought designer clothes, art and supercars."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "He spent far more than he was earning, and debts were building."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "He borrowed heavily against his own collection."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "He sold more wine as his money troubles grew."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How was he caught?",
       "options": [
-        "A lab found modern grapes in a bottle",
         "A winemaker said the vintages never existed",
+        "A lab found modern grapes in a bottle",
         "Scientists dated a cork",
         "His assistant reported him",
         "An auction house caught him on camera",
         "A customs officer opened a crate"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -209,41 +174,6 @@
           "label": "D",
           "type": "detail",
           "text": "Police later found thousands of fake labels at his home."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "He was found not guilty",
-        "A fine and a ban from auctions",
-        "Ten years in prison, then deported",
-        "Life in prison",
-        "House arrest",
-        "Two years on probation"
-      ],
-      "correct_index": 2,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Prosecutors called his home a counterfeiting laboratory."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "A jury found him guilty of fraud."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "He was ordered to repay his victims."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "After prison, he was sent back to the country he was born in."
         }
       ]
     }

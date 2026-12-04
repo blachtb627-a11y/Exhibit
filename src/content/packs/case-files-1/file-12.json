@@ -135,52 +135,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did they leave most of the money behind?",
-      "options": [
-        "An alarm went off",
-        "Police arrived",
-        "The notes were marked",
-        "Their lorry was full",
-        "Staff fought back",
-        "They couldn't open the last vault"
-      ],
-      "correct_index": 3,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The robbers spent a little over an hour inside."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Nothing and nobody stopped them."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Cages of notes were still standing in the building after they left."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "They had brought just one vehicle for the cash."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How were they caught?",
       "options": [
         "An undercover officer in the gang",
         "Marked notes",
-        "Abandoned vehicles and stashed cash led police to them",
         "A dog found the cash",
+        "Abandoned vehicles and stashed cash led police to them",
         "One robber confessed on television",
         "Satellite tracking"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -201,41 +166,6 @@
           "label": "D",
           "type": "detail",
           "text": "The suspected ringleader had already fled the country, but was arrested abroad months later."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "All were acquitted",
-        "Long sentences, and much of the money is still missing",
-        "Short sentences",
-        "The money was all recovered",
-        "Nobody was charged",
-        "They were pardoned"
-      ],
-      "correct_index": 1,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Several men got long prison sentences."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The suspected ringleader couldn't be sent back, because there was no extradition deal."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "He was jailed where he was caught instead, and his sentence was later increased."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Much of the money has never been recovered."
         }
       ]
     }

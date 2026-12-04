@@ -108,7 +108,7 @@ export default function CaseFiles(props: {
             <p className="mt-2">{pack.subtitle}</p>
             <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
               <li>Real cases, separate from the daily one</li>
-              <li>Same rules: six questions, exhibits, three hearts</li>
+              <li>Same rules: four rounds against the clock, exhibits, three hearts</li>
               <li>Your progress is saved to your account</li>
             </ul>
             <button

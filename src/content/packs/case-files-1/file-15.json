@@ -132,52 +132,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did they do it?",
-      "options": [
-        "To cover trading losses and keep spending",
-        "To pay a ransom",
-        "To fund a terror group",
-        "To sabotage a rival",
-        "To dodge sanctions",
-        "To pay a blackmailer"
-      ],
-      "correct_index": 0,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The trading firm had lost heavily when markets fell."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Money went on property, investments and political donations."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The founder said his plan was to earn as much as possible so he could give it away."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Insiders testified that he knew customer money was being used."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How did it unravel?",
       "options": [
+        "A leaked balance sheet sparked a run on the exchange",
         "An undercover agent",
         "An audit",
         "A hacker leaked emails",
         "A whistleblower went to police",
-        "A tax inspection",
-        "A leaked balance sheet sparked a run on the exchange"
+        "A tax inspection"
       ],
-      "correct_index": 5,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -198,41 +163,6 @@
           "label": "D",
           "type": "detail",
           "text": "Customers panicked and pulled their money out, and there wasn't enough."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "He was acquitted",
-        "A fine",
-        "House arrest",
-        "He fled abroad",
-        "Twenty-five years in prison",
-        "Five years in prison"
-      ],
-      "correct_index": 4,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "He was arrested abroad and sent back to stand trial."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Former close colleagues testified against him."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "A jury convicted him on every count."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "He was sentenced to a quarter of a century."
         }
       ]
     }

@@ -1,6 +1,6 @@
 # Exhibit
 
-A daily true crime game. Everyone gets the same real case and answers six questions from evidence revealed one exhibit at a time. When the case ends, they read what really happened.
+A daily true crime game. Everyone gets the same real case and plays four rounds against the clock (what happened, who did it, how, and how they were caught), with evidence revealed one exhibit at a time. Each round has 30 seconds; every exhibit opened adds 15. Running out of time costs a heart and restarts the clock. The server keeps the clock (`tick` in `src/lib/game.ts`), so time away from the page still counts. When the case ends, they read what really happened.
 
 ## Run it
 
@@ -92,7 +92,7 @@ Daily cases are generated: edit `scripts/cases/daily_*.py` (one `publish_date` p
 A one-time purchase ($4.99, set in `src/lib/products.ts`) unlocks a pack of 15 cases that can be played any time, in any order, separately from the daily case.
 
 - **An account is required** to buy and to play them, so the purchase and progress follow the player to any device. Anonymous players see the offer and are asked to create a free account first.
-- Same rules as the daily case (6 questions, 6 answers each, 3 hearts, lifelines). Plays are stored with `is_archive = true`, one per player per case, and never touch daily stats, streaks or percentiles.
+- Same rules as the daily case (4 timed rounds, 6 answers each, 3 hearts, lifelines). Plays are stored with `is_archive = true`, one per player per case, and never touch daily stats, streaks or percentiles.
 - The server checks ownership on every request (`resolveCase` in `src/lib/server/actions.ts`); a case's questions and answers never reach a browser that hasn't unlocked it.
 - Pack 1 (`src/content/packs/case-files-1/`) covers 15 heists, cons and frauds, each with 2-3 sources in its case file. The JSON is generated: edit the text in `scripts/cases/case_files_1_part*.py`, then run `python3 scripts/cases/build_case_files_1.py` (it also spreads the correct answers evenly across positions). `npm run check:cases` checks pack cases too.
 

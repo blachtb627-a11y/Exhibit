@@ -1,5 +1,5 @@
 // Final result, stats and the case file. Only once the play is finished.
-import { solvedCount } from "@/lib/game";
+import { QUESTION_COUNT, solvedCount } from "@/lib/game";
 import { apiError, json, loadCtx, route } from "@/lib/server/actions";
 import { store } from "@/lib/server/store";
 import { playView } from "@/lib/server/view";
@@ -18,7 +18,7 @@ export const GET = route(async (req: Request) => {
   const stats = daily ? await store.caseStats(c.id) : computeCaseStats([]);
   const closed = play.status === "closed";
   const solved = solvedCount(play);
-  const gotThisFar = gotThisFarPct(stats, closed ? 6 : solved);
+  const gotThisFar = gotThisFarPct(stats, closed ? QUESTION_COUNT : solved);
   const beats = percentile(stats, play.score);
   const title = titleFor(closed, beats);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(req.url).origin;
@@ -26,13 +26,13 @@ export const GET = route(async (req: Request) => {
   return json({
     view: playView(c, play, player),
     closed,
-    reachedQuestion: closed ? 6 : Math.min(6, solved + 1),
+    reachedQuestion: closed ? QUESTION_COUNT : Math.min(QUESTION_COUNT, solved + 1),
     score: play.score,
     gotThisFar,
     percentile: beats,
     title,
     funnel: daily ? funnel(stats) : null,
-    youStage: closed ? 6 : solved,
+    youStage: closed ? QUESTION_COUNT : solved,
     share: shareText({ label: daily ? `Case #${c.number}` : c.pack === "practice" ? "Practice case" : `Case File #${c.number}`, play, title, gotThisFar, siteUrl }),
     caseFile: c.case_file,
     msUntilNext: msUntilNextCase(),

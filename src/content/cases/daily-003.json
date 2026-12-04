@@ -137,52 +137,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did they do it?",
-      "options": [
-        "Revenge on the family",
-        "To win a bet",
-        "Fans wanting to be close to him",
-        "To pay for a business of their own",
-        "A collector paid them",
-        "To protest against the film industry"
-      ],
-      "correct_index": 3,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Both men were broke."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "They expected a rich family to pay quickly."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "One of them hoped to open his own garage."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "They had no grudge against the man in the grave."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How were they caught?",
       "options": [
         "A fingerprint on a shovel",
         "A tip from a neighbour",
         "They confessed to a priest",
-        "A farmer saw them digging",
         "Police traced calls to public phone boxes",
+        "A farmer saw them digging",
         "Sniffer dogs found the coffin"
       ],
-      "correct_index": 4,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -203,41 +168,6 @@
           "label": "D",
           "type": "detail",
           "text": "Officers grabbed the caller while he was still making a call."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "Life in prison for both",
-        "Both found not guilty",
-        "Both deported without trial",
-        "Hard labour for both",
-        "A fine and nothing more",
-        "Prison for one, a suspended sentence for the other"
-      ],
-      "correct_index": 5,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The coffin was found buried in a farm field not far away."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The planner got the heavier punishment."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The judge decided the second man had mostly followed orders."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "The family reburied the body under a thick layer of concrete."
         }
       ]
     }

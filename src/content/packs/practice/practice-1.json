@@ -131,41 +131,6 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did they do it?",
-      "options": [
-        "Gambling debts",
-        "Revenge on the owners",
-        "To fund a business",
-        "One last big score before retiring",
-        "To prove the vault could be beaten",
-        "Paid to do it by a crime boss"
-      ],
-      "correct_index": 3,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "None of the men were known to be desperate for money at the time."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Most of them had been out of serious crime for years."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Secret recordings later caught them talking about what they would do with the money in their old age."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "The ringleader had reportedly dreamed of a job like this for years, as a final act of a long criminal career."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How were they caught?",
       "options": [
@@ -197,41 +162,6 @@
           "label": "D",
           "type": "detail",
           "text": "Police traced a distinctive white car back to one of the men, then hid listening devices in it."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "Life sentences",
-        "Prison terms of a few years",
-        "Acquitted at trial",
-        "Escaped abroad",
-        "Died before trial",
-        "Charges were dropped"
-      ],
-      "correct_index": 1,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Most of the gang ended up pleading guilty."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "At sentencing, their lawyers made a lot of how old the men were."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Much of what was taken was never recovered."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "The judge called it the largest burglary in the country's legal history, yet none of the sentences came close to life."
         }
       ]
     }

@@ -14,6 +14,9 @@ from daily_1 import CASES as DAILY_1  # noqa: E402
 root = here.parent.parent
 out = root / "src/content/cases"
 LABELS = "ABCD"
+# The rounds played, in order (src/lib/game.ts ROUND_KEYS). The source text
+# keeps every question written, so rounds can be swapped back in later.
+ROUNDS = ["what", "who", "how", "caught"]
 ALL = DAILY_1
 
 dates = [c["publish_date"] for c in ALL]
@@ -22,7 +25,9 @@ assert dates == sorted(dates) and len(set(dates)) == len(dates), "publish dates 
 names = []
 for n, case in enumerate(ALL, start=1):
     questions = []
-    for qi, (key, prompt, options, exhibits) in enumerate(case["questions"]):
+    played = [q for q in case["questions"] if q[0] in ROUNDS]
+    assert [q[0] for q in played] == ROUNDS, (n, [q[0] for q in played])
+    for qi, (key, prompt, options, exhibits) in enumerate(played):
         assert len(options) == 6, (n, key)
         assert len(exhibits) == 4, (n, key)
         pos = (n * 5 + qi * 7 + 3) % 6

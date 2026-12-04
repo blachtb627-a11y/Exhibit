@@ -130,52 +130,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "What did they plan to do with the money?",
-      "options": [
-        "Send it abroad at once",
-        "Give it to charity",
-        "Pay a ransom",
-        "Fund a political group",
-        "Hide it until the hunt cooled off",
-        "Burn it to destroy evidence"
-      ],
-      "correct_index": 4,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The gang had watched the building for a long time, waiting for a night with plenty of cash inside."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Most of what they took was cash, though they also grabbed cheques they could never use."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "At the time, it was the biggest robbery in the country's history."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "They agreed not to spend anything until it was safe."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How were they caught?",
       "options": [
         "Marked banknotes",
         "Fingerprints on a mask",
         "A getaway truck was traced",
-        "A gang member turned informer",
         "A phone tap",
+        "A gang member turned informer",
         "An anonymous letter"
       ],
-      "correct_index": 3,
+      "correct_index": 4,
       "exhibits": [
         {
           "label": "A",
@@ -196,41 +161,6 @@
           "label": "D",
           "type": "detail",
           "text": "From a hospital bed, he decided to tell investigators everything."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "Short prison terms",
-        "All charges were dropped",
-        "Life sentences for most of the gang",
-        "They fled abroad",
-        "Fines only",
-        "A hung jury set them free"
-      ],
-      "correct_index": 2,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Arrests came just days before the time limit on some charges ran out."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Two of the accused died before they could be tried."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The informer got a much lighter sentence than the others."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Most of the money was never found."
         }
       ]
     }

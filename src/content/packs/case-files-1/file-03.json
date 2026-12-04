@@ -135,52 +135,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "What were they after?",
-      "options": [
-        "A huge haul of used banknotes",
-        "Gold bars",
-        "Secret government papers",
-        "A prisoner being transferred",
-        "Diamonds from a mine",
-        "Weapons for a rebellion"
-      ],
-      "correct_index": 0,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The gang had been tipped off about what the train would be carrying."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "After a long holiday weekend, there was more on board than usual."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The haul was so big it took the gang ages to count."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Each man's share was meant to set him up for life."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How were they caught?",
       "options": [
+        "Fingerprints at their hideout",
         "An informer inside the gang",
         "Marked banknotes",
         "A getaway car crash",
         "A phone tap",
-        "One of them confessed on television",
-        "Fingerprints at their hideout"
+        "One of them confessed on television"
       ],
-      "correct_index": 5,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -201,41 +166,6 @@
           "label": "D",
           "type": "detail",
           "text": "Prints on the game and on a sauce bottle tied several of them to the farm."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "Short sentences and fines",
-        "All were acquitted",
-        "They were deported",
-        "Community service",
-        "Very long prison sentences",
-        "The case never came to trial"
-      ],
-      "correct_index": 4,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Many of them were in custody within months."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The train driver had been hit over the head, and the judge wanted to send a message."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Most got thirty years."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Two of the men later escaped from prison, and most of the money was never found."
         }
       ]
     }

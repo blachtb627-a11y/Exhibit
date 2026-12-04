@@ -132,52 +132,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did he do it?",
-      "options": [
-        "To fund a terror group",
-        "To hide losses and keep up the image of a genius",
-        "To pay off gambling debts",
-        "To fund a political campaign",
-        "He was being blackmailed",
-        "To test the regulators"
-      ],
-      "correct_index": 1,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "He lived very well, with several homes and a yacht."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Investors begged to get into his funds, and he often turned people away."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "He later claimed it began as a way to cover losses and meet clients' expectations."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "He said he kept going because he couldn't find a way out."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How was he caught?",
       "options": [
-        "He confessed to his sons, who reported him",
         "A whistleblower's report",
+        "He confessed to his sons, who reported him",
         "A routine audit",
         "An undercover agent",
         "A newspaper investigation",
         "A client sued him"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -198,41 +163,6 @@
           "label": "D",
           "type": "detail",
           "text": "They went to the authorities, and he was arrested at home the next day."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "A fine and probation",
-        "House arrest",
-        "He fled abroad",
-        "Ten years in prison",
-        "He was acquitted",
-        "The maximum sentence: he died in prison"
-      ],
-      "correct_index": 5,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "He pleaded guilty to every charge."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The judge gave him one hundred and fifty years."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Efforts to get money back for victims went on for well over a decade."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "He never left prison."
         }
       ]
     }

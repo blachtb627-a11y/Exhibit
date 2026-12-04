@@ -140,52 +140,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did he do it?",
-      "options": [
-        "Revenge on the reporter",
-        "For money: the magazine paid a fortune",
-        "To rewrite history",
-        "To win a bet",
-        "To research a novel",
-        "He was being blackmailed"
-      ],
-      "correct_index": 1,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The magazine paid huge sums in cash."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The more the buyer paid, the more volumes appeared."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The middleman spent some of the cash on luxuries."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "The forger later said he never expected anyone to publish them."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How were they exposed?",
       "options": [
         "The forger confessed on television",
-        "A wrong date on the cover",
         "Lab tests found modern materials",
+        "A wrong date on the cover",
         "A rival magazine found the source",
         "The reporter was followed",
         "Handwriting experts spotted them"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -206,41 +171,6 @@
           "label": "D",
           "type": "detail",
           "text": "Threads in the bindings were made from a material produced only after the writer's death."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "Both were found not guilty",
-        "Only the editors were punished",
-        "They were fined and released",
-        "Both men were jailed for fraud",
-        "Life sentences for both",
-        "The case was never solved"
-      ],
-      "correct_index": 3,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Top editors at the magazine resigned."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The forger and the middleman stood trial together."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Each got several years in prison."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "The forger later became a minor celebrity, selling paintings openly sold as his own copies."
         }
       ]
     }

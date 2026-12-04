@@ -2,7 +2,7 @@
 // exhibits, future questions, the case title and the case file never leave
 // the server before they are earned.
 import "server-only";
-import { START_HEARTS } from "@/lib/game";
+import { msLeft, START_HEARTS } from "@/lib/game";
 import type { CaseData, ExhibitLabel, ExhibitType, Play, Player } from "@/lib/types";
 
 export interface QuestionView {
@@ -13,6 +13,8 @@ export interface QuestionView {
   hunchRemoved: number[];
   solved: boolean;
   points: number;
+  /** Times the clock ran out on this round. */
+  timeouts: number;
   correctIndex: number | null; // only once solved or the case is over
 }
 
@@ -29,6 +31,8 @@ export interface PlayView {
   lifelinesUsed: number;
   lifelineBalance: number;
   needsRevive: boolean;
+  /** Milliseconds left on this round's clock, or null when it isn't running. */
+  msLeft: number | null;
   questions: QuestionView[];
 }
 
@@ -50,6 +54,7 @@ export function playView(c: CaseData, play: Play, player: Player): PlayView {
       hunchRemoved: qp?.hunchRemoved ?? [],
       solved: qp?.solved ?? false,
       points: qp?.points ?? 0,
+      timeouts: qp?.timeouts ?? 0,
       correctIndex: over || qp?.solved ? qd.correct_index : null,
     });
   }
@@ -65,6 +70,7 @@ export function playView(c: CaseData, play: Play, player: Player): PlayView {
     lifelinesUsed: play.lifelinesUsed,
     lifelineBalance: player.lifelineBalance,
     needsRevive: play.status === "in_progress" && play.hearts <= 0,
+    msLeft: msLeft(play, Date.now()),
     questions,
   };
 }

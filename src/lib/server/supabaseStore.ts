@@ -2,7 +2,7 @@
 // it must only ever run on the server.
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { solvedCount } from "@/lib/game";
+import { QUESTION_COUNT, solvedCount } from "@/lib/game";
 import type { CaseStats } from "@/lib/stats";
 import type { Play, Player, PlayStatus, QuestionProgress } from "@/lib/types";
 import type { PlayEvent, Purchase, Store } from "./store";
@@ -168,7 +168,9 @@ export class SupabaseStore implements Store {
   }
 
   async caseStats(caseId: string): Promise<CaseStats> {
-    return check(await this.db.rpc("case_stats", { p_case_id: caseId }), "case stats") as CaseStats;
+    const s = check(await this.db.rpc("case_stats", { p_case_id: caseId }), "case stats") as CaseStats;
+    // The database counts up to five solved rounds; cases now have QUESTION_COUNT.
+    return { ...s, solved: s.solved.slice(0, QUESTION_COUNT - 1) };
   }
 
   async playsForPlayer(playerId: string) {

@@ -11,7 +11,7 @@ import { supabaseConfigured, SupabaseStore } from "./supabaseStore";
 
 export interface PlayEvent {
   playId: string;
-  type: "open_exhibit" | "answer" | "lifeline" | "give_up";
+  type: "open_exhibit" | "answer" | "lifeline" | "give_up" | "timeout";
   question: number;
   value: string;
   correct?: boolean;

@@ -15,10 +15,15 @@ from case_files_1_part2 import CASES as PART2  # noqa: E402
 out = here.parent.parent / "src/content/packs/case-files-1"
 out.mkdir(parents=True, exist_ok=True)
 LABELS = "ABCD"
+# The rounds played, in order (src/lib/game.ts ROUND_KEYS). The source text
+# keeps every question written, so rounds can be swapped back in later.
+ROUNDS = ["what", "who", "how", "caught"]
 
 for n, case in enumerate(PART1 + PART2, start=1):
     questions = []
-    for qi, (key, prompt, options, exhibits) in enumerate(case["questions"]):
+    played = [q for q in case["questions"] if q[0] in ROUNDS]
+    assert [q[0] for q in played] == ROUNDS, (n, [q[0] for q in played])
+    for qi, (key, prompt, options, exhibits) in enumerate(played):
         assert len(options) == 6, (n, key)
         assert len(exhibits) == 4, (n, key)
         pos = (n * 7 + qi * 5) % 6

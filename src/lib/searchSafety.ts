@@ -11,7 +11,7 @@
 //  - The case file (shown after the case ends) is not checked.
 
 import type { CaseData } from "./types";
-import { OPTION_COUNT } from "./game";
+import { OPTION_COUNT, QUESTION_COUNT, ROUND_KEYS } from "./game";
 
 export type Severity = "error" | "warning";
 
@@ -116,8 +116,9 @@ export function checkCaseSearchSafety(c: CaseData): Finding[] {
 /** Structural checks that are not about searchability. */
 export function checkCaseShape(c: CaseData): string[] {
   const problems: string[] = [];
-  const keys = ["what", "who", "how", "why", "caught", "ending"];
-  if (c.questions.length !== 6) problems.push(`expected 6 questions, found ${c.questions.length}`);
+  const keys: readonly string[] = ROUND_KEYS;
+  if (c.questions.length !== QUESTION_COUNT)
+    problems.push(`expected ${QUESTION_COUNT} questions, found ${c.questions.length}`);
   c.questions.forEach((q, i) => {
     const qn = `Q${i + 1}`;
     if (q.key !== keys[i]) problems.push(`${qn}: key should be "${keys[i]}", found "${q.key}"`);

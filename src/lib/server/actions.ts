@@ -1,6 +1,6 @@
 // Shared plumbing for the API route handlers.
 import "server-only";
-import type { GameError, Result } from "@/lib/game";
+import { tick, type GameError, type Result } from "@/lib/game";
 import { findPackCase } from "@/content/packs";
 import type { CaseData, Play, Player } from "@/lib/types";
 import { dailyNeedsAccount, getSession, getTodaysCase, NoSessionError, packAccess, recordFinish, type Account, type Session } from "./session";
@@ -83,7 +83,32 @@ export async function loadCtx(caseId?: unknown): Promise<Ctx | Response> {
   if (c instanceof Response) return c;
   const play = await store.getPlay(session.player.id, c.id, Boolean(c.pack));
   if (!play) return apiError("no_play");
-  return { player: session.player, account: session.account, c, play };
+  return { player: session.player, account: session.account, c, play: await syncClock(play) };
+}
+
+/**
+ * Applies the round clock before anything else happens, so a late answer
+ * still costs the heart the clock already took. The server's clock is the
+ * only one that counts.
+ */
+export async function syncClock(play: Play): Promise<Play> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const now = Date.now();
+    const t = tick(play, now);
+    if (!t.changed) return play;
+    if (await store.updatePlay(t.play)) {
+      t.play.version += 1;
+      if (t.timeouts > 0) {
+        await store.logEvent({ playId: play.id, type: "timeout", value: String(t.timeouts), question: play.current, at: now });
+      }
+      return t.play;
+    }
+    // Another request saved first: reload and try again.
+    const fresh = await store.getPlay(play.playerId, play.caseId, play.isArchive);
+    if (!fresh) return play;
+    play = fresh;
+  }
+  return play;
 }
 
 /**

@@ -8,7 +8,7 @@ export const POST = route(async (req: Request) => {
   const ctx = await loadCtx(caseId);
   if (ctx instanceof Response) return ctx;
 
-  const next = type === "hunch" ? unwrap(hunch(ctx.play, ctx.c)) : unwrap(extraHeart(ctx.play));
+  const next = type === "hunch" ? unwrap(hunch(ctx.play, ctx.c)) : unwrap(extraHeart(ctx.play, Date.now()));
   if (next instanceof Response) return next;
   const play = "play" in next ? next.play : next;
   const view = await commit(ctx, play, { type: "lifeline", value: type }, type === "hunch" ? HUNCH_COST : 1);

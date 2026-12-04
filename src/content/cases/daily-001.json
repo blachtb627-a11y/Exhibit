@@ -138,52 +138,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did he do it?",
-      "options": [
-        "To pay for his sick wife's care",
-        "He was blackmailed by a gang",
-        "To win a bet with a friend",
-        "To fund a resistance group",
-        "To test a new kind of paint",
-        "To get even with the critics"
-      ],
-      "correct_index": 5,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "He said he wanted to show the experts up."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The people praising his fakes were the same kind of people who had mocked his own paintings."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "He kept painting fakes long after he was rich."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "After his arrest, he clearly enjoyed telling how he had fooled everyone."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How was he caught?",
       "options": [
-        "A fake was traced from a top enemy leader's collection",
         "A chemist tested the paint",
         "His wife reported him",
         "A buyer spotted a modern signature",
         "A museum guard saw him at work",
-        "He confessed on his deathbed"
+        "He confessed on his deathbed",
+        "A fake was traced from a top enemy leader's collection"
       ],
-      "correct_index": 0,
+      "correct_index": 5,
       "exhibits": [
         {
           "label": "A",
@@ -204,41 +169,6 @@
           "label": "D",
           "type": "detail",
           "text": "He was arrested for selling a national treasure to the enemy, a crime that could mean death."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "Executed for treason",
-        "A short sentence for forgery, not treason",
-        "Life in prison",
-        "Found not guilty and freed",
-        "Exiled from his country",
-        "Fined and banned from painting"
-      ],
-      "correct_index": 1,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "To save himself, he had to convince everyone that he had fooled them."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "In front of witnesses, he painted a brand-new fake in the same style."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The charge of helping the enemy was dropped."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "He died of a heart attack weeks later, before serving his sentence."
         }
       ]
     }

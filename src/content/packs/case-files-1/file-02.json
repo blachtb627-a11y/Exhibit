@@ -136,41 +136,6 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why was it taken?",
-      "options": [
-        "To melt it down for the metal",
-        "To embarrass the host nation",
-        "To win a bet",
-        "To sell it to a collector",
-        "As a political protest",
-        "To demand a ransom"
-      ],
-      "correct_index": 5,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The parcel came with a note demanding cash in used notes."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The note warned that the item would be melted down if police were told."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The demand came only days after the theft hit the front pages."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Whoever had it never seemed interested in selling it to a collector."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How was it found?",
       "options": [
@@ -178,10 +143,10 @@
         "The thief handed it in",
         "A guard found it hidden in the building",
         "Builders dug it up",
-        "A dog sniffed it out under a hedge",
-        "It was swapped at the handover"
+        "It was swapped at the handover",
+        "A dog sniffed it out under a hedge"
       ],
-      "correct_index": 4,
+      "correct_index": 5,
       "exhibits": [
         {
           "label": "A",
@@ -202,41 +167,6 @@
           "label": "D",
           "type": "detail",
           "text": "A man was out on a walk when his companion started sniffing at something under a hedge."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "Life in prison",
-        "Nobody was ever charged",
-        "Everyone got off with a fine",
-        "The go-between got two years in prison",
-        "The thief was deported",
-        "A six-month suspended sentence"
-      ],
-      "correct_index": 3,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The real thief was never officially identified."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "The man arrested at the handover was convicted of demanding money with menaces."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The hero of the story was invited to the celebration banquet after the tournament."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "The host nation went on to win the tournament that summer."
         }
       ]
     }

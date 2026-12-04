@@ -135,52 +135,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did they do it?",
-      "options": [
-        "To keep the money and the company going",
-        "On orders from a foreign government",
-        "To sabotage a rival",
-        "To harvest patients' data",
-        "To sell blood samples",
-        "To dodge taxes"
-      ],
-      "correct_index": 0,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "At its peak, the company was one of the most valuable start-ups in the country."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "On paper, the founder's stake made her one of the richest women anywhere."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Every new round of investment depended on the technology seeming to work."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Admitting the problems would very likely have ended the company."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How did it unravel?",
       "options": [
+        "A whistleblower and a newspaper investigation",
         "A police raid",
         "An audit by investors",
         "A patient sued",
         "A rival leaked their files",
-        "The founder confessed",
-        "A whistleblower and a newspaper investigation"
+        "The founder confessed"
       ],
-      "correct_index": 5,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -201,41 +166,6 @@
           "label": "D",
           "type": "detail",
           "text": "His articles led to inspections, lawsuits and the collapse of the company."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "She was acquitted",
-        "A fine",
-        "House arrest",
-        "She fled abroad",
-        "Over eleven years in prison",
-        "Community service"
-      ],
-      "correct_index": 4,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "A jury found her guilty of defrauding investors, but not patients."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "She was sentenced to more than a decade in prison."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "Her former partner was convicted separately and got an even longer sentence."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "The company was shut down."
         }
       ]
     }

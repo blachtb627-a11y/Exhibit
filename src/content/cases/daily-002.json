@@ -139,41 +139,6 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did they do it?",
-      "options": [
-        "For a ransom",
-        "To sell it to a collector",
-        "As a prank for a bet",
-        "To protest a new tax",
-        "To bring a national symbol back home",
-        "To use as a building stone"
-      ],
-      "correct_index": 4,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The thieves said it never should have left their country."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "They saw themselves as patriots, not criminals."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "It had been carried off as war loot by a king centuries earlier."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Many people in their home country cheered the news."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How did it turn up again?",
       "options": [
@@ -181,10 +146,10 @@
         "Dug up by police",
         "Bought back with a ransom",
         "Spotted at a border check",
-        "Found in a student's flat",
-        "Left at a ruined abbey, wrapped in a flag"
+        "Left at a ruined abbey, wrapped in a flag",
+        "Found in a student's flat"
       ],
-      "correct_index": 5,
+      "correct_index": 4,
       "exhibits": [
         {
           "label": "A",
@@ -205,41 +170,6 @@
           "label": "D",
           "type": "detail",
           "text": "The place it was left was linked to a famous declaration of independence."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end for the thieves?",
-      "options": [
-        "Nobody was ever charged",
-        "Two years in prison",
-        "Expelled and fined",
-        "Deported",
-        "Community service",
-        "Banned from the capital for life"
-      ],
-      "correct_index": 0,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Police knew who the thieves were."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Officials decided a trial would not be in the public interest."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The stone went back to its old spot, though some claimed the returned one was a fake."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Decades later, the stone was officially sent back to its homeland."
         }
       ]
     }

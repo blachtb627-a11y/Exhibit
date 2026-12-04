@@ -137,52 +137,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did she do it?",
-      "options": [
-        "To pay a ransom",
-        "To fund a cult",
-        "To support her family",
-        "To live in luxury and fund her dream club",
-        "To pay gambling debts",
-        "Revenge on the banks"
-      ],
-      "correct_index": 3,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "She lived in hotels for months at a time."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "She wore designer clothes and threw expensive dinners."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "She tried to lease a whole historic building for a private club and gallery."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "She later said she had wanted to build something of her own."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How was she caught?",
       "options": [
         "A bank's fraud team",
         "An informer",
-        "Unpaid bills, and a friend who helped police set a trap",
         "A DNA test",
+        "Unpaid bills, and a friend who helped police set a trap",
         "Camera footage",
         "She turned herself in"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -203,41 +168,6 @@
           "label": "D",
           "type": "detail",
           "text": "Police caught up with her across the country with that friend's help."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "She was acquitted",
-        "A prison sentence of several years",
-        "A small fine",
-        "Life in prison",
-        "She fled abroad",
-        "Probation only"
-      ],
-      "correct_index": 1,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "A jury found her guilty of several theft charges."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "She was sentenced to between four and twelve years."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "She was released early, then held by immigration authorities."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Her story became a hit television series."
         }
       ]
     }

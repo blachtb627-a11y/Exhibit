@@ -137,41 +137,6 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "What did they want?",
-      "options": [
-        "To sell it to a private collector",
-        "To make a political statement",
-        "To prove the security was weak",
-        "Revenge on the artist's family",
-        "To claim the insurance",
-        "Money for its return"
-      ],
-      "correct_index": 5,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The thieves didn't try to sell it on the open market."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "Contact was made through middlemen weeks later."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "A large sum was demanded for its safe return."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "The gallery publicly refused to pay."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How did it come back?",
       "options": [
@@ -179,10 +144,10 @@
         "A tip from a jealous girlfriend",
         "Customs found it at an airport",
         "One thief bragged on television",
-        "An undercover detective posed as a buyer",
-        "A cleaner found it in a cupboard"
+        "A cleaner found it in a cupboard",
+        "An undercover detective posed as a buyer"
       ],
-      "correct_index": 4,
+      "correct_index": 5,
       "exhibits": [
         {
           "label": "A",
@@ -203,41 +168,6 @@
           "label": "D",
           "type": "detail",
           "text": "The item was handed over at a seaside hotel, undamaged."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "Life sentences",
-        "The painting was destroyed",
-        "The thieves were never found",
-        "Convictions were overturned on appeal",
-        "The gallery paid the ransom",
-        "They were deported"
-      ],
-      "correct_index": 3,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "Several men were convicted, and the main suspect got one of the longest theft sentences the country had seen."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "On appeal, the way the evidence was gathered became the issue."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The undercover officers had entered the country under false names."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Key evidence was ruled out, and the convictions fell apart."
         }
       ]
     }

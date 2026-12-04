@@ -77,7 +77,7 @@ for (const [kind, make] of stores) {
 
   test(`${kind}: case stats count real plays`, async () => {
     const s = make();
-    for (const solve of [0, 2, 6]) {
+    for (const solve of [0, 2, 4]) {
       const id = await newUserId(k);
       await s.getOrCreatePlayer(id);
       let p = await s.createPlay(newPlay(crypto.randomUUID(), id, caseId, false, Date.now()));
@@ -95,11 +95,11 @@ for (const [kind, make] of stores) {
     // The supabase case is shared with the concurrency test above (1 extra started play).
     const extra = kind === "supabase" ? 1 : 0;
     assert.equal(stats.started, 3 + extra);
-    assert.deepEqual(stats.solved, [2, 2, 1, 1, 1]);
+    assert.deepEqual(stats.solved, [2, 2, 1]);
     assert.equal(stats.closed, 1);
     assert.equal(stats.clean, 1);
     assert.equal(stats.finished, 2);
-    assert.deepEqual(stats.histogram, { "2000": 1, "6000": 1 });
+    assert.deepEqual(stats.histogram, { "2000": 1, "4000": 1 });
   });
 
   test(`${kind}: merging moves anonymous plays, keeping the account's own`, async () => {

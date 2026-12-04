@@ -139,52 +139,17 @@
       ]
     },
     {
-      "key": "why",
-      "prompt": "Why did he do it?",
-      "options": [
-        "Revenge on the family",
-        "To marry the heir's sister",
-        "To win a bet",
-        "To get famous on the stage",
-        "Out of pity for the grieving mother",
-        "To inherit an estate and title"
-      ],
-      "correct_index": 5,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "The family owned large lands and a noble title."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "He was in debt in the small town where he lived."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "The prize was so big that he kept going even after the mother died."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "Supporters lent him money against his future fortune."
-        }
-      ]
-    },
-    {
       "key": "caught",
       "prompt": "How was he exposed?",
       "options": [
-        "He didn't know things the real heir would",
         "His fingerprints were checked",
         "A photograph exposed him",
         "His wife confessed",
         "A sea captain recognised him",
-        "The ship's records listed him dead"
+        "The ship's records listed him dead",
+        "He didn't know things the real heir would"
       ],
-      "correct_index": 0,
+      "correct_index": 5,
       "exhibits": [
         {
           "label": "A",
@@ -205,41 +170,6 @@
           "label": "D",
           "type": "detail",
           "text": "Investigators matched him to a young man who had gone missing from that very area."
-        }
-      ]
-    },
-    {
-      "key": "ending",
-      "prompt": "How did it end?",
-      "options": [
-        "He won the fortune",
-        "Years of hard labour for lying in court",
-        "He was hanged for fraud",
-        "He was shipped back across the world",
-        "He was fined and freed",
-        "The case was dropped"
-      ],
-      "correct_index": 1,
-      "exhibits": [
-        {
-          "label": "A",
-          "type": "report",
-          "text": "He lost a long court battle over the estate."
-        },
-        {
-          "label": "B",
-          "type": "detail",
-          "text": "He was then put on trial for lying under oath."
-        },
-        {
-          "label": "C",
-          "type": "detail",
-          "text": "It was one of the longest trials of its time."
-        },
-        {
-          "label": "D",
-          "type": "detail",
-          "text": "After his release, he lived in poverty, still telling his story to anyone who would listen."
         }
       ]
     }

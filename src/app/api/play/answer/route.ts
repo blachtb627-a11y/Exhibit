@@ -10,7 +10,7 @@ export const POST = route(async (req: Request) => {
   const ctx = await loadCtx(caseId);
   if (ctx instanceof Response) return ctx;
 
-  const r = unwrap(answer(ctx.play, ctx.c, option));
+  const r = unwrap(answer(ctx.play, ctx.c, option, Date.now()));
   if (r instanceof Response) return r;
   const view = await commit(ctx, r.play, { type: "answer", value: String(option), correct: r.correct });
   if (view instanceof Response) return view;

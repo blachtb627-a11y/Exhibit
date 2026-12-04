@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { HUNCH_COST, START_HEARTS } from "@/lib/game";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { EXHIBIT_BONUS_MS, HUNCH_COST, QUESTION_COUNT, ROUND_MS, START_HEARTS, TIME_GRACE_MS } from "@/lib/game";
 import { PRACTICE_CASE_ID } from "@/lib/practice";
 import { formatPrice, PRODUCTS } from "@/lib/products";
 import AccountModal from "./AccountModal";
@@ -30,6 +30,10 @@ export default function Game() {
   // null = today's case; otherwise the Case Files case being played.
   const [activeCase, setActiveCase] = useState<string | null>(null);
   const [filesNotice, setFilesNotice] = useState<string | null>(null);
+  // A case waiting to start once a first-time player has read How to play, so
+  // the round clock doesn't run while they read. undefined = none waiting.
+  const [pendingCase, setPendingCase] = useState<string | null | undefined>(undefined);
+  const [howtoReturn, setHowtoReturn] = useState<"home" | "case">("home");
 
   const loadResult = useCallback(async (caseId: string | null = null) => {
     const r = await api<ResultResponse>(caseId ? `/api/play/result?case=${encodeURIComponent(caseId)}` : "/api/play/result");
@@ -93,6 +97,15 @@ export default function Game() {
     "The daily case needs a free account. Your lifelines, streak and past results are saved, and you can see how you compare with everyone else.";
 
   async function openCase() {
+    if (!localStorage.getItem(SEEN_HOWTO)) {
+      setPendingCase(null);
+      setScreen("howto");
+      return;
+    }
+    await startDaily();
+  }
+
+  async function startDaily() {
     let v: PlayView;
     try {
       v = await api<PlayView>("/api/play/start", {});
@@ -105,11 +118,22 @@ export default function Game() {
     }
     setActiveCase(null);
     setView(v);
-    if (!localStorage.getItem(SEEN_HOWTO)) setScreen("howto");
-    else setScreen("case");
+    if (v.status !== "in_progress") {
+      await loadResult();
+      setScreen("results");
+    } else setScreen("case");
   }
 
   async function openFile(caseId: string) {
+    if (!localStorage.getItem(SEEN_HOWTO)) {
+      setPendingCase(caseId);
+      setScreen("howto");
+      return;
+    }
+    await startFile(caseId);
+  }
+
+  async function startFile(caseId: string) {
     try {
       const v = await api<PlayView>("/api/play/start", { caseId });
       setActiveCase(caseId);
@@ -117,7 +141,7 @@ export default function Game() {
       if (v.status !== "in_progress") {
         await loadResult(caseId);
         setScreen("results");
-      } else setScreen(localStorage.getItem(SEEN_HOWTO) ? "case" : "howto");
+      } else setScreen("case");
     } catch {
       setFilesNotice("Couldn't open that file. Try again.");
     }
@@ -150,7 +174,7 @@ export default function Game() {
           onOpen={openCase}
           onPractice={() => openFile(today.practice.id)}
           onDailyAccount={(start) => setAccountModal({ reason: dailyAccountReason, start, then: "daily" })}
-          onHowTo={() => setScreen("howto")}
+          onHowTo={() => { setHowtoReturn("home"); setScreen("howto"); }}
           onResults={() => setScreen("results")}
           onStats={() => setStatsOpen(true)}
           onStore={() => setStoreOpen(true)}
@@ -175,7 +199,11 @@ export default function Game() {
         <HowTo
           onDone={() => {
             localStorage.setItem(SEEN_HOWTO, "1");
-            setScreen(view ? "case" : "home");
+            if (pendingCase !== undefined) {
+              const id = pendingCase;
+              setPendingCase(undefined);
+              (id === null ? startDaily() : startFile(id)).catch(() => setScreen("home"));
+            } else setScreen(howtoReturn === "case" && view?.status === "in_progress" ? "case" : "home");
           }}
         />
       )}
@@ -185,7 +213,7 @@ export default function Game() {
           setView={setView}
           onFinished={onFinished}
           onStore={() => setStoreOpen(true)}
-          onHowTo={() => setScreen("howto")}
+          onHowTo={() => { setHowtoReturn("case"); setScreen("howto"); }}
         />
       )}
       {screen === "casefile" && result && <CaseFileScreen result={result} onNext={() => setScreen("results")} />}
@@ -422,9 +450,13 @@ function Countdown({ ms, prefix = "Next case in ", className }: { ms: number; pr
 function HowTo({ onDone }: { onDone: () => void }) {
   const cards = [
     ["Real crimes", "Every case is a crime that really happened. When you finish, you read the true story, with sources."],
-    ["6 questions", "What happened, who did it, how, why, how they were caught, and how it ended. Each has 6 possible answers."],
-    ["Exhibits", "Each question starts with one clue. Tap the glowing exhibit for another: B is free but drops the question from 1000 to 600 points. C and D cost a lifeline each and keep 1000."],
-    [`${START_HEARTS} hearts`, "Each wrong answer costs a heart and 100 points. Run out and the case goes cold."],
+    [`${QUESTION_COUNT} rounds`, "What happened, who did it, how they did it, and how they were caught. Each round has 6 possible answers."],
+    [
+      `${ROUND_MS / 1000}-second clock`,
+      `Each round has ${ROUND_MS / 1000} seconds. Opening an exhibit adds ${EXHIBIT_BONUS_MS / 1000} more. If time runs out you lose a heart and the clock starts again.`,
+    ],
+    ["Exhibits", "Each round starts with one clue. Tap the glowing exhibit for another: B is free but drops the round from 1000 to 600 points. C and D cost a lifeline each and keep 1000."],
+    [`${START_HEARTS} hearts`, "A wrong answer, or running out of time, costs a heart and 100 points. Run out of hearts and the case goes cold."],
     ["Hunch", `Stuck? A hunch crosses out 2 wrong answers for ${HUNCH_COST} lifelines.`],
   ];
   return (
@@ -447,12 +479,57 @@ function HowTo({ onDone }: { onDone: () => void }) {
 
 /* ---------------------------------- Case ---------------------------------- */
 
-/** What opening an exhibit costs, using this question's current max points. */
-function exhibitCost(label: "B" | "C" | "D", q: { wrong: number[]; opened: { label: string }[] }): string {
-  const penalty = 100 * q.wrong.length;
+const BONUS_S = EXHIBIT_BONUS_MS / 1000;
+
+/** What opening an exhibit costs, using this round's current max points. */
+function exhibitCost(label: "B" | "C" | "D", q: { wrong: number[]; timeouts: number; opened: { label: string }[] }): string {
+  const penalty = 100 * (q.wrong.length + q.timeouts);
   const now = Math.max(0, (q.opened.some((e) => e.label === "B") ? 600 : 1000) - penalty);
-  if (label === "B") return `Free, but max points drop ${now} → ${Math.max(0, 600 - penalty)}`;
-  return `Costs 1 💡 · keeps ${now} points`;
+  if (label === "B") return `+${BONUS_S}s · free, but max points drop ${now} → ${Math.max(0, 600 - penalty)}`;
+  return `+${BONUS_S}s · costs 1 💡 · keeps ${now} points`;
+}
+
+/**
+ * The round clock. Counts down from what the server said was left; once it is
+ * past zero (plus the server's grace period) it calls `onExpire` so the server
+ * can apply it. Remount it (via `key`) whenever a new view arrives.
+ */
+function RoundClock({ msLeft, paused, onExpire }: { msLeft: number; paused: boolean; onExpire: () => void }) {
+  const [end] = useState(() => Date.now() + msLeft);
+  const [now, setNow] = useState(() => Date.now());
+  const fired = useRef(false);
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => {
+      const n = Date.now();
+      setNow(n);
+      if (!fired.current && n > end + TIME_GRACE_MS + 300) {
+        fired.current = true;
+        onExpire();
+      }
+    }, 200);
+    return () => clearInterval(t);
+  }, [end, paused, onExpire]);
+  const left = Math.max(0, end - now);
+  const secs = Math.ceil(left / 1000);
+  const urgent = secs <= 10;
+  return (
+    <div className="flex flex-col items-end">
+      <span
+        role="timer"
+        aria-label={`${secs} seconds left`}
+        className={`font-type text-3xl font-bold tabular-nums ${urgent ? "animate-pulse text-string" : ""}`}
+      >
+        0:{String(secs).padStart(2, "0")}
+      </span>
+      <span className="mt-1 h-1.5 w-24 rounded bg-board-2">
+        <span
+          className={`block h-1.5 rounded ${urgent ? "bg-string" : "bg-manila"}`}
+          style={{ width: `${Math.min(100, (100 * left) / ROUND_MS)}%` }}
+        />
+      </span>
+    </div>
+  );
 }
 
 /** The next exhibit the player can open on this question, if any. */
@@ -483,8 +560,25 @@ function CaseScreen(props: {
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState<{ points: number; gotThisFar: number | null } | null>(null);
   const [shakeKey, setShakeKey] = useState(0);
+  const [toast, setToast] = useState<string | null>(null);
+
+  function showToast(text: string) {
+    setToast(text);
+    setTimeout(() => setToast(null), 1800);
+  }
 
   const q = view.questions[view.current];
+
+  // The clock reached zero: the server applies it and says what happened.
+  const onExpire = useCallback(async () => {
+    try {
+      const v = await api<PlayView>("/api/play/timeout", { caseId: view.caseId });
+      if (v.hearts < view.hearts || v.status !== view.status) showToast("⏰ Time's up! −1 ❤️");
+      setView(v);
+    } catch {
+      /* the next action resyncs */
+    }
+  }, [view.caseId, view.hearts, view.status, setView]);
   const qIndex = view.current;
 
   async function run<T>(fn: () => Promise<T>): Promise<T | undefined> {
@@ -502,7 +596,10 @@ function CaseScreen(props: {
   async function openExhibit(label: "B" | "C" | "D") {
     if (label !== "B" && view.lifelineBalance < 1) return props.onStore();
     const v = await run(() => api<PlayView>("/api/play/exhibit", { label, caseId: view.caseId }));
-    if (v) setView(v);
+    if (v) {
+      setView(v);
+      showToast(`⏱️ +${BONUS_S} seconds`);
+    }
   }
 
   async function pick(option: number) {
@@ -539,6 +636,7 @@ function CaseScreen(props: {
   const earlier = view.questions.slice(0, qIndex).flatMap((qq, i) => qq.opened.map((e) => ({ ...e, q: i + 1 })));
   const openedLabels = q.opened.map((e) => e.label);
   const max = openedLabels.includes("B") ? 600 : 1000;
+  const maxNow = Math.max(0, max - 100 * (q.wrong.length + q.timeouts));
   const next = nextExhibit(openedLabels);
 
   return (
@@ -556,20 +654,38 @@ function CaseScreen(props: {
           ?
         </button>
       </div>
-      <p className="text-center text-xs text-muted">
-        <TrueStoryBadge className="mr-2 align-middle" />
-        This really happened. Work out what.
-      </p>
-      <div className="flex justify-center gap-2" aria-label={`Question ${qIndex + 1} of 6`}>
-        {Array.from({ length: 6 }, (_, i) => (
-          <span
-            key={i}
-            className={`h-2.5 w-2.5 rounded-full ${
-              i < qIndex ? "bg-manila" : i === qIndex ? "bg-string" : "bg-muted/30"
-            }`}
-          />
-        ))}
-      </div>
+
+      {/* Round header: the question is the round's title. */}
+      <header className="rounded-md border-b-2 border-string/60 pb-3">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-type text-xs font-bold tracking-[0.2em] text-string">
+              ROUND {qIndex + 1} OF {QUESTION_COUNT}
+            </p>
+            <div className="mt-1.5 flex gap-1.5" aria-hidden>
+              {Array.from({ length: QUESTION_COUNT }, (_, i) => (
+                <span
+                  key={i}
+                  className={`h-2 w-6 rounded-full ${i < qIndex ? "bg-manila" : i === qIndex ? "bg-string" : "bg-muted/30"}`}
+                />
+              ))}
+            </div>
+          </div>
+          {view.msLeft !== null && (
+            <RoundClock
+              key={`${view.current}-${view.hearts}-${view.msLeft}`}
+              msLeft={view.msLeft}
+              paused={!!flash || view.needsRevive}
+              onExpire={onExpire}
+            />
+          )}
+        </div>
+        <h1 className="font-type mt-3 text-3xl font-bold leading-tight">{q.prompt}</h1>
+        <p className="mt-2 text-xs text-muted">
+          <TrueStoryBadge className="mr-2 align-middle" />
+          This really happened. Work out what.
+        </p>
+      </header>
 
       {/* Exhibit board */}
       <div className="grid grid-cols-2 gap-2">
@@ -631,8 +747,8 @@ function CaseScreen(props: {
       {/* Question */}
       <div key={shakeKey} className={shakeKey ? "animate-shake" : ""}>
         <div className="flex items-baseline justify-between">
-          <h2 className="font-type text-xl font-bold">{q.prompt}</h2>
-          <span className="font-type text-xs text-muted">max {max - 100 * q.wrong.length > 0 ? max - 100 * q.wrong.length : 0}</span>
+          <p className="text-sm text-muted">Pick one</p>
+          <span className="font-type text-xs text-muted">max {maxNow}</span>
         </div>
         <div className="mt-2 flex flex-col gap-2">
           {q.options.map((opt, i) => {
@@ -667,6 +783,12 @@ function CaseScreen(props: {
           Hunch: cross out 2 for 💡{HUNCH_COST}
         </button>
       </div>
+
+      {toast && (
+        <div role="status" className="pointer-events-none fixed inset-x-0 bottom-24 z-20 flex justify-center">
+          <span className="font-type rounded-full bg-ink px-4 py-2 text-lg font-bold text-manila shadow-lg">{toast}</span>
+        </div>
+      )}
 
       {flash && (
         <div className="fixed inset-0 z-20 flex flex-col items-center justify-center bg-black/60 text-center">
@@ -784,7 +906,7 @@ function Results({
 
   const headline = result.closed
     ? `You closed the case.${result.gotThisFar !== null ? ` Only ${result.gotThisFar}% of detectives did.` : ""}`
-    : `You reached Question ${result.reachedQuestion} of 6.${
+    : `You reached round ${result.reachedQuestion} of ${QUESTION_COUNT}.${
         result.gotThisFar !== null ? ` Only ${result.gotThisFar}% of detectives got this far.` : ""
       }`;
 
