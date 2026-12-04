@@ -15,9 +15,9 @@ export const OPTION_COUNT = 4;
 export const ROUND_KEYS = ["what", "who", "how", "caught"] as const;
 export const QUESTION_COUNT = ROUND_KEYS.length;
 /** Each round's clock. Running out costs a heart (and points, like a wrong answer) and restarts it. */
-export const ROUND_MS = 30_000;
+export const ROUND_MS = 50_000;
 /** Opening an exhibit adds this much time. */
-export const EXHIBIT_BONUS_MS = 15_000;
+export const EXHIBIT_BONUS_MS = 40_000;
 /** The pause between a correct answer and the next round appearing (the SOLVED flash). */
 export const NEXT_ROUND_DELAY_MS = 1_500;
 /** Allowance for network lag before the server counts a round as out of time. */

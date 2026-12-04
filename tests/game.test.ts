@@ -110,11 +110,11 @@ test("stats stay hidden until the minimum sample, then are real counts", () => {
   assert.equal(titleFor(true, 10), "Rookie");
 });
 
-test("round clock: 30 seconds, +15 per exhibit, running out costs a heart and restarts it", () => {
+test("round clock: 50 seconds, +40 per exhibit, running out costs a heart and restarts it", () => {
   let p = start(); // started at t = 0
   assert.equal(msLeft(p, 0), ROUND_MS);
   p = must(openExhibit(p, "B")).play;
-  assert.equal(msLeft(p, 0), ROUND_MS + EXHIBIT_BONUS_MS, "opening an exhibit adds 15s");
+  assert.equal(msLeft(p, 0), ROUND_MS + EXHIBIT_BONUS_MS, "opening an exhibit adds 40s");
 
   // Within the grace period nothing happens.
   const deadline = ROUND_MS + EXHIBIT_BONUS_MS;
@@ -132,7 +132,7 @@ test("round clock: 30 seconds, +15 per exhibit, running out costs a heart and re
 test("round clock: time away still counts, and it stops at 0 hearts", () => {
   const p = start();
   const t = tick(p, 10 * 60_000); // ten minutes later
-  assert.equal(t.timeouts, 3, "one heart per 30s, until none are left");
+  assert.equal(t.timeouts, 3, "one heart per round of time, until none are left");
   assert.equal(t.play.hearts, 0);
   assert.equal(msLeft(t.play, 10 * 60_000), null, "no clock while choosing an extra heart");
   assert.equal(tick(t.play, 20 * 60_000).changed, false);

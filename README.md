@@ -1,6 +1,6 @@
 # Exhibit
 
-A daily true crime game. Everyone gets the same real case and plays four rounds against the clock (what happened, who did it, how, and how they were caught), with evidence revealed one exhibit at a time. Each round has 30 seconds; every exhibit opened adds 15. Running out of time costs a heart and restarts the clock. The server keeps the clock (`tick` in `src/lib/game.ts`), so time away from the page still counts. When the case ends, they read what really happened.
+A daily true crime game. Everyone gets the same real case and plays four rounds against the clock (what happened, who did it, how, and how they were caught), with evidence revealed one exhibit at a time. Each round has 50 seconds; every exhibit opened adds 40. Running out of time costs a heart and restarts the clock. The server keeps the clock (`tick` in `src/lib/game.ts`), so time away from the page still counts. When the case ends, they read what really happened.
 
 ## Run it
 

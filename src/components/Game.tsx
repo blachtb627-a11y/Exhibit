@@ -518,7 +518,7 @@ function RoundClock({ msLeft, paused, onExpire }: { msLeft: number; paused: bool
         aria-label={`${secs} seconds left`}
         className={`font-type text-3xl font-bold tabular-nums ${urgent ? "animate-pulse text-string" : ""}`}
       >
-        0:{String(secs).padStart(2, "0")}
+        {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")}
       </span>
       <span className="mt-1 h-1.5 w-24 rounded bg-board-2">
         <span
