@@ -42,13 +42,11 @@
       "prompt": "What happened?",
       "options": [
         "A wine cellar was burgled",
-        "A vineyard was poisoned",
-        "A shipping container went missing",
         "Fake rare bottles were sold to collectors",
-        "An auction house cooked its books",
-        "A restaurant watered down its drinks"
+        "A vineyard was poisoned",
+        "A shipping container went missing"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -76,14 +74,12 @@
       "key": "who",
       "prompt": "Who did it?",
       "options": [
+        "A young, charming collector",
         "A winemaker's son",
         "A sommelier at a famous restaurant",
-        "An auction house boss",
-        "A gang of smugglers",
-        "A young, charming collector",
-        "A warehouse clerk"
+        "An auction house boss"
       ],
-      "correct_index": 4,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -114,11 +110,9 @@
         "Swapped bottles in auction warehouses",
         "Refilled old bottles with coloured water",
         "Bribed the official tasters",
-        "Stole bottles from private cellars",
-        "Shipped empty crates and claimed losses",
         "Blended cheaper wines and relabelled them"
       ],
-      "correct_index": 5,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -146,14 +140,12 @@
       "key": "caught",
       "prompt": "How was he caught?",
       "options": [
-        "A winemaker said the vintages never existed",
         "A lab found modern grapes in a bottle",
         "Scientists dated a cork",
-        "His assistant reported him",
-        "An auction house caught him on camera",
-        "A customs officer opened a crate"
+        "A winemaker said the vintages never existed",
+        "His assistant reported him"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",

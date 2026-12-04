@@ -36,9 +36,7 @@
         "A drug company faked a vaccine",
         "A hospital overbilled patients",
         "A pharmacy sold fake pills",
-        "A health-tech company lied about its technology",
-        "A lab was burgled",
-        "A doctor sold prescriptions"
+        "A health-tech company lied about its technology"
       ],
       "correct_index": 3,
       "exhibits": [
@@ -68,14 +66,12 @@
       "key": "who",
       "prompt": "Who was behind it?",
       "options": [
+        "A young founder who dropped out of university",
         "A rogue lab technician",
         "A big drug company",
-        "A young founder who dropped out of university",
-        "A gang of hackers",
-        "A hospital board",
-        "A foreign government"
+        "A gang of hackers"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -106,9 +102,7 @@
         "Bribed the regulators",
         "Staged demos, secrecy and misleading reports",
         "Forged medical licences",
-        "Hacked hospital systems",
-        "Stole a rival's patent",
-        "Sold counterfeit drugs"
+        "Hacked hospital systems"
       ],
       "correct_index": 1,
       "exhibits": [
@@ -138,14 +132,12 @@
       "key": "caught",
       "prompt": "How did it unravel?",
       "options": [
-        "A whistleblower and a newspaper investigation",
         "A police raid",
         "An audit by investors",
-        "A patient sued",
-        "A rival leaked their files",
-        "The founder confessed"
+        "A whistleblower and a newspaper investigation",
+        "A patient sued"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",

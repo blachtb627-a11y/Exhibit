@@ -32,9 +32,7 @@
         "Bank robbery",
         "Safe deposit burglary",
         "Art theft",
-        "Insurance fraud",
-        "Armored truck robbery",
-        "Kidnapping for ransom"
+        "Insurance fraud"
       ],
       "correct_index": 1,
       "exhibits": [
@@ -64,14 +62,12 @@
       "key": "who",
       "prompt": "Who did it?",
       "options": [
-        "An insider employee",
         "A gang of older career criminals",
+        "An insider employee",
         "A lone teenager",
-        "A corrupt security guard",
-        "A rival dealer",
-        "A disgruntled former tenant"
+        "A corrupt security guard"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -101,12 +97,10 @@
       "options": [
         "Picked the vault lock",
         "Posed as police officers",
-        "Drilled through the vault wall",
         "Tunnelled in from next door",
-        "Bribed a guard for the code",
-        "Hid inside before closing"
+        "Drilled through the vault wall"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -135,13 +129,11 @@
       "prompt": "How were they caught?",
       "options": [
         "Pawning a stolen ring",
-        "The getaway car",
         "A paid informant",
-        "Fingerprints on a tool",
-        "One of them confessed",
-        "Caught in the act by a patrol"
+        "The getaway car",
+        "Fingerprints on a tool"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",

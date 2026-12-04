@@ -36,11 +36,9 @@
         "A bank was robbed by men in uniform",
         "A ship's cargo vanished at sea",
         "A museum sold forged paintings",
-        "A lottery was rigged",
-        "A hotel was stripped of its silver",
         "Businessmen were tricked into a fake government sale"
       ],
-      "correct_index": 5,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -68,14 +66,12 @@
       "key": "who",
       "prompt": "Who did it?",
       "options": [
-        "A smooth-talking con man posing as an official",
         "A real government minister",
         "A corrupt city engineer",
-        "A gang of scrap dealers",
-        "A foreign spy",
-        "A disgraced army officer"
+        "A smooth-talking con man posing as an official",
+        "A gang of scrap dealers"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
@@ -106,9 +102,7 @@
         "Forged a deed and sold it through a bank",
         "Held a secret auction for its scrap metal",
         "Rented it out for a fake festival",
-        "Sold shares in a made-up company",
-        "Bribed a judge to sign it over",
-        "Swapped real papers in a city archive"
+        "Sold shares in a made-up company"
       ],
       "correct_index": 1,
       "exhibits": [
@@ -138,14 +132,12 @@
       "key": "caught",
       "prompt": "How was he finally caught?",
       "options": [
+        "Years later, for making fake money",
         "The buyer recognised him in the street",
         "A partner sold his story to a paper",
-        "Years later, for making fake money",
-        "A hotel clerk reported him",
-        "He was stopped at a border with the cash",
-        "He turned himself in"
+        "A hotel clerk reported him"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",

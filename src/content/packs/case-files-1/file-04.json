@@ -30,14 +30,12 @@
       "key": "what",
       "prompt": "What happened?",
       "options": [
+        "A huge investment fraud",
         "A bank robbery",
         "An insurance scam",
-        "Insider trading",
-        "A rigged lottery",
-        "A huge investment fraud",
-        "A counterfeit cash ring"
+        "Insider trading"
       ],
-      "correct_index": 4,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -66,13 +64,11 @@
       "prompt": "Who did it?",
       "options": [
         "A mafia boss",
-        "A young computer programmer",
-        "A bank teller",
         "A respected financier",
-        "A gang of hackers",
-        "A celebrity accountant"
+        "A young computer programmer",
+        "A bank teller"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -103,9 +99,7 @@
         "Hackers stole from bank accounts",
         "Share certificates were forged",
         "Old investors were paid with new investors' money",
-        "Lottery machines were rigged",
-        "Pension funds were skimmed directly",
-        "Fake gold was sold"
+        "Lottery machines were rigged"
       ],
       "correct_index": 2,
       "exhibits": [
@@ -136,13 +130,11 @@
       "prompt": "How was he caught?",
       "options": [
         "A whistleblower's report",
-        "He confessed to his sons, who reported him",
         "A routine audit",
         "An undercover agent",
-        "A newspaper investigation",
-        "A client sued him"
+        "He confessed to his sons, who reported him"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",

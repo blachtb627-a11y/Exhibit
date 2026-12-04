@@ -34,13 +34,11 @@
       "prompt": "What happened?",
       "options": [
         "A bank vault was emptied",
-        "A painting was stolen from a museum",
         "A ship's cargo was hijacked",
         "A collector was swindled by forgers",
-        "A jewellery shop was robbed",
-        "A museum guard was kidnapped"
+        "A painting was stolen from a museum"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -71,9 +69,7 @@
         "A former worker at the building",
         "A rival art dealer",
         "A famous poet and his friend",
-        "A gang of professional burglars",
-        "A wealthy foreign collector",
-        "The night watchman"
+        "A gang of professional burglars"
       ],
       "correct_index": 0,
       "exhibits": [
@@ -104,13 +100,11 @@
       "prompt": "How did he pull it off?",
       "options": [
         "Climbed in through a skylight",
+        "Walked out with it hidden under his work clothes",
         "Swapped it for a forgery",
-        "Bribed the guards",
-        "Broke in with explosives",
-        "Lowered it out of a window on a rope",
-        "Walked out with it hidden under his work clothes"
+        "Bribed the guards"
       ],
-      "correct_index": 5,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -140,12 +134,10 @@
       "options": [
         "A fingerprint match",
         "A tip from his landlady",
-        "A guard recognised him",
-        "His accomplice confessed",
         "He tried to sell it to a gallery owner",
-        "He was searched at a border"
+        "A guard recognised him"
       ],
-      "correct_index": 4,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",

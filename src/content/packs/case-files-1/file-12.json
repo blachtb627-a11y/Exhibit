@@ -36,9 +36,7 @@
         "A cash depot was robbed",
         "A bank was hacked",
         "An armoured van was hijacked",
-        "A jewellery store was raided",
-        "A casino was cheated",
-        "A train was robbed"
+        "A jewellery store was raided"
       ],
       "correct_index": 0,
       "exhibits": [
@@ -69,13 +67,11 @@
       "prompt": "Who was behind it?",
       "options": [
         "Bank staff",
+        "A gang led by a cage fighter",
         "Terrorists",
-        "Corrupt police officers",
-        "Hackers",
-        "A family of farmers",
-        "A gang led by a cage fighter"
+        "Corrupt police officers"
       ],
-      "correct_index": 5,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -105,12 +101,10 @@
       "options": [
         "They tunnelled in",
         "They hid in a delivery",
-        "They hacked the doors",
-        "A guard let them in",
         "They kidnapped the manager and his family",
-        "They rammed the gates"
+        "They hacked the doors"
       ],
-      "correct_index": 4,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
@@ -141,9 +135,7 @@
         "An undercover officer in the gang",
         "Marked notes",
         "A dog found the cash",
-        "Abandoned vehicles and stashed cash led police to them",
-        "One robber confessed on television",
-        "Satellite tracking"
+        "Abandoned vehicles and stashed cash led police to them"
       ],
       "correct_index": 3,
       "exhibits": [

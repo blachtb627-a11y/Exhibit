@@ -31,13 +31,11 @@
       "prompt": "What happened?",
       "options": [
         "A bank was hacked",
-        "A lottery was rigged",
-        "A hedge fund dodged taxes",
         "A crypto exchange collapsed after misusing customer money",
-        "A stock exchange crashed",
-        "A payment app was hacked"
+        "A lottery was rigged",
+        "A hedge fund dodged taxes"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -68,9 +66,7 @@
         "Hackers",
         "A rogue employee",
         "A young founder seen as a genius",
-        "A rival company",
-        "A foreign government",
-        "The company's auditors"
+        "A rival company"
       ],
       "correct_index": 2,
       "exhibits": [
@@ -101,13 +97,11 @@
       "prompt": "How did it work?",
       "options": [
         "Hackers drained the accounts",
-        "Customer money was secretly moved to a sister trading firm",
         "Fake coins were sold",
         "Insider trading on news",
-        "Ransomware",
-        "Rivals faked a bank run"
+        "Customer money was secretly moved to a sister trading firm"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -138,9 +132,7 @@
         "A leaked balance sheet sparked a run on the exchange",
         "An undercover agent",
         "An audit",
-        "A hacker leaked emails",
-        "A whistleblower went to police",
-        "A tax inspection"
+        "A hacker leaked emails"
       ],
       "correct_index": 0,
       "exhibits": [

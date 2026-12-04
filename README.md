@@ -92,7 +92,7 @@ Daily cases are generated: edit `scripts/cases/daily_*.py` (one `publish_date` p
 A one-time purchase ($4.99, set in `src/lib/products.ts`) unlocks a pack of 15 cases that can be played any time, in any order, separately from the daily case.
 
 - **An account is required** to buy and to play them, so the purchase and progress follow the player to any device. Anonymous players see the offer and are asked to create a free account first.
-- Same rules as the daily case (4 timed rounds, 6 answers each, 3 hearts, lifelines). Plays are stored with `is_archive = true`, one per player per case, and never touch daily stats, streaks or percentiles.
+- Same rules as the daily case (4 timed rounds, 4 answers each, 3 hearts, lifelines). Plays are stored with `is_archive = true`, one per player per case, and never touch daily stats, streaks or percentiles.
 - The server checks ownership on every request (`resolveCase` in `src/lib/server/actions.ts`); a case's questions and answers never reach a browser that hasn't unlocked it.
 - Pack 1 (`src/content/packs/case-files-1/`) covers 15 heists, cons and frauds, each with 2-3 sources in its case file. The JSON is generated: edit the text in `scripts/cases/case_files_1_part*.py`, then run `python3 scripts/cases/build_case_files_1.py` (it also spreads the correct answers evenly across positions). `npm run check:cases` checks pack cases too.
 

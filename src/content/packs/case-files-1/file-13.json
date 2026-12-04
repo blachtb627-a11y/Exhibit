@@ -31,13 +31,11 @@
       "prompt": "What happened?",
       "options": [
         "A bank robbery",
-        "An attempted diamond raid",
         "An art theft",
         "A cash depot robbery",
-        "A kidnapping",
-        "A bomb threat"
+        "An attempted diamond raid"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -68,9 +66,7 @@
         "A gang of career robbers",
         "Museum staff",
         "Teenagers",
-        "Activists",
-        "Foreign mercenaries",
-        "Corrupt police officers"
+        "Activists"
       ],
       "correct_index": 0,
       "exhibits": [
@@ -101,13 +97,11 @@
       "prompt": "How did they plan to do it?",
       "options": [
         "Tunnel in from a sewer",
+        "Ram the building with a digger and flee by boat",
         "Pose as cleaners",
-        "Hide inside overnight",
-        "Hack the alarms",
-        "Bribe a guard",
-        "Ram the building with a digger and flee by boat"
+        "Hide inside overnight"
       ],
-      "correct_index": 5,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -137,12 +131,10 @@
       "options": [
         "A guard pressed an alarm",
         "The boat broke down",
-        "An informer inside the gang",
-        "Fingerprints",
         "Police were waiting for them in disguise",
-        "The digger got stuck"
+        "An informer inside the gang"
       ],
-      "correct_index": 4,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",

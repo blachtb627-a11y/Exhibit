@@ -40,9 +40,7 @@
         "A lawyer forged a will",
         "A country house was burgled",
         "A stranger claimed a rich family's fortune",
-        "A rich heir was kidnapped",
-        "A bank was tricked with fake bonds",
-        "A family's jewels were swapped for fakes"
+        "A rich heir was kidnapped"
       ],
       "correct_index": 2,
       "exhibits": [
@@ -73,13 +71,11 @@
       "prompt": "Who was he really?",
       "options": [
         "The lost man's cousin",
-        "A ship's captain",
-        "The family lawyer",
         "A butcher from a poor background",
-        "A travelling actor",
-        "A servant of the family"
+        "A ship's captain",
+        "The family lawyer"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -107,14 +103,12 @@
       "key": "how",
       "prompt": "How did he make people believe him?",
       "options": [
+        "He convinced the mother he was her son",
         "He forged birth papers",
         "He bribed a judge",
-        "He married the heir's widow",
-        "He hired a lookalike",
-        "He convinced the mother he was her son",
-        "He stole the family records"
+        "He married the heir's widow"
       ],
-      "correct_index": 4,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -145,11 +139,9 @@
         "His fingerprints were checked",
         "A photograph exposed him",
         "His wife confessed",
-        "A sea captain recognised him",
-        "The ship's records listed him dead",
         "He didn't know things the real heir would"
       ],
-      "correct_index": 5,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",

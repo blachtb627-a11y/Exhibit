@@ -35,13 +35,11 @@
       "prompt": "What happened?",
       "options": [
         "A forger sold fakes to collectors",
+        "Hundreds of artworks vanished from small museums",
         "A museum was bombed",
-        "A collector's mansion was robbed",
-        "An auction house was conned",
-        "A gallery owner faked a burglary",
-        "Hundreds of artworks vanished from small museums"
+        "A collector's mansion was robbed"
       ],
-      "correct_index": 5,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -71,12 +69,10 @@
       "options": [
         "A professional gang",
         "A museum director",
-        "A priest",
-        "An art dealer",
         "A young waiter who loved art",
-        "A group of students"
+        "A priest"
       ],
-      "correct_index": 4,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
@@ -107,9 +103,7 @@
         "Broke in at night",
         "Swapped them for fakes",
         "Bribed the guards",
-        "Walked out with things under his coat",
-        "Hid in museums overnight",
-        "Posed as a restorer"
+        "Walked out with things under his coat"
       ],
       "correct_index": 3,
       "exhibits": [
@@ -139,14 +133,12 @@
       "key": "caught",
       "prompt": "How was he caught?",
       "options": [
+        "A guard recognised him",
         "His mother turned him in",
         "A fingerprint",
-        "A guard recognised him",
-        "A tip from a buyer",
-        "Camera footage",
-        "An online listing"
+        "A tip from a buyer"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",

@@ -17,6 +17,9 @@ LABELS = "ABCD"
 # The rounds played, in order (src/lib/game.ts ROUND_KEYS). The source text
 # keeps every question written, so rounds can be swapped back in later.
 ROUNDS = ["what", "who", "how", "caught"]
+# Answers shown per round (src/lib/game.ts OPTION_COUNT): the correct one plus
+# the first wrong ones listed in the source.
+OPTIONS = 4
 ALL = DAILY_1
 
 dates = [c["publish_date"] for c in ALL]
@@ -28,10 +31,10 @@ for n, case in enumerate(ALL, start=1):
     played = [q for q in case["questions"] if q[0] in ROUNDS]
     assert [q[0] for q in played] == ROUNDS, (n, [q[0] for q in played])
     for qi, (key, prompt, options, exhibits) in enumerate(played):
-        assert len(options) == 6, (n, key)
+        assert len(options) >= OPTIONS, (n, key)
         assert len(exhibits) == 4, (n, key)
-        pos = (n * 5 + qi * 7 + 3) % 6
-        correct, wrong = options[0], options[1:]
+        pos = (n * 5 + qi * 7 + 3) % OPTIONS
+        correct, wrong = options[0], options[1:OPTIONS]
         opts = wrong[:pos] + [correct] + wrong[pos:]
         questions.append({
             "key": key,

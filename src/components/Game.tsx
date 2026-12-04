@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EXHIBIT_BONUS_MS, HUNCH_COST, QUESTION_COUNT, ROUND_MS, START_HEARTS, TIME_GRACE_MS } from "@/lib/game";
+import { EXHIBIT_BONUS_MS, HUNCH_COST, OPTION_COUNT, QUESTION_COUNT, ROUND_MS, START_HEARTS, TIME_GRACE_MS } from "@/lib/game";
 import { PRACTICE_CASE_ID } from "@/lib/practice";
 import { formatPrice, PRODUCTS } from "@/lib/products";
 import AccountModal from "./AccountModal";
 import CaseFiles from "./CaseFiles";
 import { api, ApiError, checkout, type Account, type AnswerResponse, type MyStats, type PlayView, type ResultResponse, type TodayResponse } from "./api";
 
-type Screen = "loading" | "home" | "howto" | "case" | "casefile" | "results" | "files";
+type Screen = "loading" | "home" | "howto" | "case" | "results" | "files";
 
 const SEEN_HOWTO = "exhibit_seen_howto";
 
@@ -158,7 +158,7 @@ export default function Game() {
 
   async function onFinished() {
     await loadResult(activeCase);
-    setScreen("casefile");
+    setScreen("results");
   }
 
   if (error) return <p className="mt-20 text-center text-muted">{error}</p>;
@@ -216,13 +216,11 @@ export default function Game() {
           onHowTo={() => { setHowtoReturn("case"); setScreen("howto"); }}
         />
       )}
-      {screen === "casefile" && result && <CaseFileScreen result={result} onNext={() => setScreen("results")} />}
       {screen === "results" && result && (
         <Results
           result={result}
           account={today.account}
           mode={activeCase === null ? "daily" : activeCase === PRACTICE_CASE_ID ? "practice" : "file"}
-          onCaseFile={() => setScreen("casefile")}
           onHome={activeCase && activeCase !== PRACTICE_CASE_ID ? () => setScreen("files") : goHome}
           onAccount={() => setAccountModal({})}
         />
@@ -450,7 +448,7 @@ function Countdown({ ms, prefix = "Next case in ", className }: { ms: number; pr
 function HowTo({ onDone }: { onDone: () => void }) {
   const cards = [
     ["Real crimes", "Every case is a crime that really happened. When you finish, you read the true story, with sources."],
-    [`${QUESTION_COUNT} rounds`, "What happened, who did it, how they did it, and how they were caught. Each round has 6 possible answers."],
+    [`${QUESTION_COUNT} rounds`, `What happened, who did it, how they did it, and how they were caught. Each round has ${OPTION_COUNT} possible answers.`],
     [
       `${ROUND_MS / 1000}-second clock`,
       `Each round has ${ROUND_MS / 1000} seconds. Opening an exhibit adds ${EXHIBIT_BONUS_MS / 1000} more. If time runs out you lose a heart and the clock starts again.`,
@@ -818,63 +816,16 @@ function CaseScreen(props: {
   );
 }
 
-/* -------------------------------- Case file ------------------------------- */
-
-function CaseFileScreen({ result, onNext }: { result: ResultResponse; onNext: () => void }) {
-  const f = result.caseFile;
-  return (
-    <div className="flex flex-col gap-4 pb-8">
-      <div className="flex justify-center py-4">
-        <div className={`stamp animate-stamp px-5 py-2 text-2xl ${result.closed ? "text-green-400" : "text-string"}`}>
-          {result.closed ? "CASE CLOSED" : "CASE GONE COLD"}
-        </div>
-      </div>
-      <article className="card-paper rounded-md p-5">
-        <p className="font-type text-xs font-bold tracking-[0.2em] text-string">THE TRUE STORY</p>
-        <h2 className="font-type mt-1 text-xl font-bold">{f.headline}</h2>
-        {f.image_url && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={f.image_url} alt="" className="mt-3 w-full rounded-sm" />
-        )}
-        {f.image_credit && <p className="mt-1 text-xs opacity-70">{f.image_credit}</p>}
-        <p className="mt-3 leading-relaxed">{f.story}</p>
-        <p className="mt-3 font-semibold">What happened next: {f.what_next}</p>
-        {f.sources.length > 0 && (
-          <ul className="mt-3 list-disc pl-5 text-sm">
-            {f.sources.map((s) => (
-              <li key={s.url}>
-                <a className="underline" href={s.url} target="_blank" rel="noopener noreferrer">
-                  {s.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </article>
-      <div className="rounded-md bg-board-2 p-4 text-sm">
-        <p className="font-type mb-2 font-bold">The answers</p>
-        <ol className="space-y-1">
-          {result.view.questions.map((q, i) => (
-            <li key={i}>
-              <span className="text-muted">{q.prompt}</span> {q.correctIndex !== null ? q.options[q.correctIndex] : ""}
-            </li>
-          ))}
-        </ol>
-      </div>
-      <button onClick={onNext} className="rounded-md bg-string py-4 font-semibold">
-        See results
-      </button>
-    </div>
-  );
-}
-
 /* --------------------------------- Results -------------------------------- */
 
+/**
+ * The finish screen: how you did and where you rank first, then the true
+ * story of what really happened, the answers, and sources.
+ */
 function Results({
   result,
   account,
   mode,
-  onCaseFile,
   onHome,
   onAccount,
 }: {
@@ -882,12 +833,12 @@ function Results({
   account: Account;
   /** Practice and Case Files cases have no daily stats, streak or countdown. */
   mode: "daily" | "file" | "practice";
-  onCaseFile: () => void;
   onHome: () => void;
   onAccount: () => void;
 }) {
   const [copied, setCopied] = useState(false);
   const isFile = mode !== "daily";
+  const f = result.caseFile;
 
   async function share() {
     const text = result.share;
@@ -904,24 +855,35 @@ function Results({
     }
   }
 
-  const headline = result.closed
-    ? `You closed the case.${result.gotThisFar !== null ? ` Only ${result.gotThisFar}% of detectives did.` : ""}`
-    : `You reached round ${result.reachedQuestion} of ${QUESTION_COUNT}.${
-        result.gotThisFar !== null ? ` Only ${result.gotThisFar}% of detectives got this far.` : ""
-      }`;
+  const rank =
+    result.percentile !== null
+      ? `Better than ${result.percentile}% of detectives`
+      : result.gotThisFar !== null
+        ? `${result.gotThisFar}% of detectives got this far`
+        : isFile
+          ? null
+          : "You're one of the first on this case. Check back later to see where you rank.";
 
   return (
-    <div className="flex flex-col gap-4 pb-8">
-      <p className="font-type mt-4 text-xl font-bold leading-snug">{headline}</p>
-      {result.gotThisFar === null && !isFile && <p className="text-muted">You&apos;re one of the first detectives on this case. Check back later for how everyone else did.</p>}
-      <div className="card-paper rounded-md p-4">
-        <p className="font-type text-3xl font-bold">{result.score.toLocaleString("en-US")}</p>
-        <p className="mt-1 font-semibold">{result.title}</p>
-        {result.percentile !== null && <p className="text-sm">Beats {result.percentile}% of detectives today</p>}
-      </div>
+    <div className="flex flex-col gap-4 pb-10">
+      {/* 1. Your result and where you rank */}
+      <section className="card-paper mt-2 rounded-md p-5 text-center">
+        <div className={`stamp animate-stamp mx-auto inline-block px-4 py-1 text-xl ${result.closed ? "text-green-700" : "text-string"}`}>
+          {result.closed ? "CASE CLOSED" : "CASE GONE COLD"}
+        </div>
+        <p className="font-type mt-4 text-5xl font-bold tabular-nums">{result.score.toLocaleString("en-US")}</p>
+        <p className="text-sm opacity-70">points</p>
+        {result.closed && <p className="font-type mt-3 text-xl font-bold">{result.title}</p>}
+        {!result.closed && (
+          <p className="mt-1 text-sm">
+            Reached round {result.reachedQuestion} of {QUESTION_COUNT}
+          </p>
+        )}
+        {rank && <p className="mt-2 font-semibold">{rank}</p>}
+      </section>
 
       {result.funnel && (
-        <div className="rounded-md bg-board-2 p-4">
+        <section className="rounded-md bg-board-2 p-4">
           <p className="font-type mb-2 font-bold">How far everyone got</p>
           <ul className="space-y-1.5 text-sm">
             {result.funnel.map((row, i) => (
@@ -937,13 +899,19 @@ function Results({
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
 
-      <pre className="font-type whitespace-pre-wrap rounded-md bg-board-2 p-3 text-sm">{result.share}</pre>
-      <button onClick={share} className="rounded-md bg-string py-4 font-semibold">
-        {copied ? "Copied" : "Share"}
-      </button>
+      <div className="flex gap-2">
+        <button onClick={share} className="flex-1 rounded-md bg-string py-3.5 font-semibold">
+          {copied ? "Copied" : "Share result"}
+        </button>
+        <button onClick={onHome} className="flex-1 rounded-md bg-board-2 py-3.5">
+          {mode === "file" ? "Case Files" : "Home"}
+        </button>
+      </div>
+      {!isFile && <Countdown ms={result.msUntilNext} className="text-center text-sm text-muted" />}
+
       {account.enabled && account.anonymous && !isFile && (
         <button onClick={onAccount} className="rounded-md border border-manila-dark/50 bg-board-2 p-4 text-left">
           <span className="font-type font-bold">Save your streak</span>
@@ -960,15 +928,55 @@ function Results({
           </span>
         </button>
       )}
-      {!isFile && <Countdown ms={result.msUntilNext} className="text-center text-sm text-muted" />}
-      <div className="flex gap-2">
-        <button onClick={onCaseFile} className="flex-1 rounded-md bg-board-2 py-3">
-          Case file
-        </button>
-        <button onClick={onHome} className="flex-1 rounded-md bg-board-2 py-3">
-          {mode === "file" ? "Case Files" : "Home"}
-        </button>
-      </div>
+
+      {/* 2. The true story */}
+      <article className="card-paper mt-4 overflow-hidden rounded-md">
+        <div className="bg-string px-5 py-2.5 text-chalk">
+          <p className="font-type text-sm font-bold tracking-[0.2em]">✅ THIS REALLY HAPPENED</p>
+        </div>
+        <div className="p-5">
+          <p className="font-type text-xs font-bold tracking-[0.2em] opacity-70">THE TRUE STORY</p>
+          <h2 className="font-type mt-1 text-2xl font-bold leading-tight">{f.headline}</h2>
+          {f.image_url && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={f.image_url} alt="" className="mt-3 w-full rounded-sm" />
+          )}
+          {f.image_credit && <p className="mt-1 text-xs opacity-70">{f.image_credit}</p>}
+          <p className="mt-3 leading-relaxed">{f.story}</p>
+          <div className="mt-4 rounded-sm border-l-4 border-string bg-black/5 px-3 py-2">
+            <p className="font-type text-xs font-bold tracking-[0.15em] opacity-70">WHAT HAPPENED NEXT</p>
+            <p className="mt-1">{f.what_next}</p>
+          </div>
+
+          <p className="font-type mt-5 text-xs font-bold tracking-[0.15em] opacity-70">THE ANSWERS</p>
+          <ol className="mt-2 space-y-2">
+            {result.view.questions.map((q, i) => (
+              <li key={i} className="flex gap-2">
+                <span aria-hidden>{q.solved ? "✅" : "❌"}</span>
+                <span>
+                  <span className="block text-sm opacity-70">{q.prompt}</span>
+                  <span className="font-semibold">{q.correctIndex !== null ? q.options[q.correctIndex] : ""}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          {f.sources.length > 0 && (
+            <>
+              <p className="font-type mt-5 text-xs font-bold tracking-[0.15em] opacity-70">SOURCES · READ THE REAL REPORTING</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                {f.sources.map((src) => (
+                  <li key={src.url}>
+                    <a className="underline" href={src.url} target="_blank" rel="noopener noreferrer">
+                      {src.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </article>
     </div>
   );
 }

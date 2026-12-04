@@ -18,16 +18,19 @@ LABELS = "ABCD"
 # The rounds played, in order (src/lib/game.ts ROUND_KEYS). The source text
 # keeps every question written, so rounds can be swapped back in later.
 ROUNDS = ["what", "who", "how", "caught"]
+# Answers shown per round (src/lib/game.ts OPTION_COUNT): the correct one plus
+# the first wrong ones listed in the source.
+OPTIONS = 4
 
 for n, case in enumerate(PART1 + PART2, start=1):
     questions = []
     played = [q for q in case["questions"] if q[0] in ROUNDS]
     assert [q[0] for q in played] == ROUNDS, (n, [q[0] for q in played])
     for qi, (key, prompt, options, exhibits) in enumerate(played):
-        assert len(options) == 6, (n, key)
+        assert len(options) >= OPTIONS, (n, key)
         assert len(exhibits) == 4, (n, key)
-        pos = (n * 7 + qi * 5) % 6
-        correct, wrong = options[0], options[1:]
+        pos = (n * 7 + qi * 5) % OPTIONS
+        correct, wrong = options[0], options[1:OPTIONS]
         opts = wrong[:pos] + [correct] + wrong[pos:]
         questions.append({
             "key": key,

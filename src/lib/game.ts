@@ -9,7 +9,7 @@ export const REDUCED_POINTS = 600;
 export const WRONG_PENALTY = 100;
 /** Lifelines a hunch costs. Lifelines are what players buy, so this is the paid shortcut. */
 export const HUNCH_COST = 2;
-export const OPTION_COUNT = 6;
+export const OPTION_COUNT = 4;
 
 /** The rounds of every case, in order. Case JSON may hold others; only these are played. */
 export const ROUND_KEYS = ["what", "who", "how", "caught"] as const;

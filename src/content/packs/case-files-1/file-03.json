@@ -34,13 +34,11 @@
       "prompt": "What happened?",
       "options": [
         "A bank was tunnelled into",
-        "A cargo plane was hijacked",
-        "An armoured van was ambushed",
         "A mail train was robbed",
-        "A post office was burgled",
-        "A ship was boarded at sea"
+        "A cargo plane was hijacked",
+        "An armoured van was ambushed"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",
@@ -71,9 +69,7 @@
         "A group of railway workers",
         "Soldiers on leave",
         "A large gang of career criminals",
-        "A political group",
-        "A lone gunman",
-        "Corrupt police officers"
+        "A political group"
       ],
       "correct_index": 2,
       "exhibits": [
@@ -104,13 +100,11 @@
       "prompt": "How did they stop it?",
       "options": [
         "They blew up the track",
-        "They faked a red signal",
         "They rode on board as passengers",
         "They bribed the driver",
-        "They derailed it at a bend",
-        "They pulled the emergency cord"
+        "They faked a red signal"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "exhibits": [
         {
           "label": "A",
@@ -141,9 +135,7 @@
         "Fingerprints at their hideout",
         "An informer inside the gang",
         "Marked banknotes",
-        "A getaway car crash",
-        "A phone tap",
-        "One of them confessed on television"
+        "A getaway car crash"
       ],
       "correct_index": 0,
       "exhibits": [

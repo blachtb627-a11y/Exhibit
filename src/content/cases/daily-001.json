@@ -36,14 +36,12 @@
       "key": "what",
       "prompt": "What happened?",
       "options": [
+        "A painter sold fake old masterpieces",
         "A gallery was robbed at night",
         "Guards swapped a museum's paintings",
-        "A painter sold fake old masterpieces",
-        "A rich collector faked his own death",
-        "A famous statue was smuggled abroad",
-        "An auction house rigged its sales"
+        "A rich collector faked his own death"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -74,9 +72,7 @@
         "A museum director",
         "A team of art students",
         "A wealthy art dealer",
-        "A painter scorned by the critics",
-        "A retired restorer and his wife",
-        "A wartime smuggler"
+        "A painter scorned by the critics"
       ],
       "correct_index": 3,
       "exhibits": [
@@ -108,12 +104,10 @@
       "options": [
         "Copied famous paintings exactly",
         "Stole real paintings and sold copies",
-        "Bribed experts to sign certificates",
-        "Printed photos onto old canvas",
         "Painted new pictures in an old master's style",
-        "Bought paintings from a museum basement"
+        "Bribed experts to sign certificates"
       ],
-      "correct_index": 4,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
@@ -142,13 +136,11 @@
       "prompt": "How was he caught?",
       "options": [
         "A chemist tested the paint",
+        "A fake was traced from a top enemy leader's collection",
         "His wife reported him",
-        "A buyer spotted a modern signature",
-        "A museum guard saw him at work",
-        "He confessed on his deathbed",
-        "A fake was traced from a top enemy leader's collection"
+        "A buyer spotted a modern signature"
       ],
-      "correct_index": 5,
+      "correct_index": 1,
       "exhibits": [
         {
           "label": "A",

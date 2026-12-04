@@ -33,12 +33,10 @@
       "options": [
         "A cash van was hijacked",
         "A bank was tunnelled into",
-        "A mint was burgled",
-        "A jeweller was conned",
         "A warehouse full of gold bars was robbed",
-        "An airport baggage hall was raided"
+        "A mint was burgled"
       ],
-      "correct_index": 4,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
@@ -69,9 +67,7 @@
         "Airport staff",
         "A foreign gang",
         "Ex-soldiers",
-        "A gang with an inside man",
-        "Police officers",
-        "A lone robber"
+        "A gang with an inside man"
       ],
       "correct_index": 3,
       "exhibits": [
@@ -101,14 +97,12 @@
       "key": "how",
       "prompt": "How did they get in?",
       "options": [
+        "An insider gave them a key and the layout",
         "They tunnelled in",
         "They hid in a lorry",
-        "An insider gave them a key and the layout",
-        "They cut through the roof",
-        "They used explosives",
-        "They posed as police"
+        "They cut through the roof"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -139,9 +133,7 @@
         "The haul was traced to a jeweller",
         "The inside man's story fell apart",
         "Fingerprints on the van",
-        "A getaway crash",
-        "Phone records",
-        "An anonymous tip"
+        "A getaway crash"
       ],
       "correct_index": 1,
       "exhibits": [

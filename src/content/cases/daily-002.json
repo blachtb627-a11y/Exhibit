@@ -40,9 +40,7 @@
         "A crown was stolen from a palace",
         "An ancient stone was taken from a church",
         "A sword was stolen from a castle",
-        "A church bell was melted down",
-        "A royal portrait was slashed",
-        "A statue was toppled in a square"
+        "A church bell was melted down"
       ],
       "correct_index": 1,
       "exhibits": [
@@ -72,14 +70,12 @@
       "key": "who",
       "prompt": "Who did it?",
       "options": [
+        "A small group of university students",
         "A gang of professional thieves",
         "Church workers",
-        "A small group of university students",
-        "Soldiers on leave",
-        "Foreign agents",
-        "A rich collector's hired men"
+        "Soldiers on leave"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "exhibits": [
         {
           "label": "A",
@@ -110,9 +106,7 @@
         "Lowered it from the roof on ropes",
         "Swapped it for a replica",
         "Smuggled it out in a coffin",
-        "Forced a door at night and dragged it out",
-        "Drove a truck through the doors",
-        "Hired a crane in daylight"
+        "Forced a door at night and dragged it out"
       ],
       "correct_index": 3,
       "exhibits": [
@@ -144,12 +138,10 @@
       "options": [
         "Found by a dog walker",
         "Dug up by police",
-        "Bought back with a ransom",
-        "Spotted at a border check",
         "Left at a ruined abbey, wrapped in a flag",
-        "Found in a student's flat"
+        "Bought back with a ransom"
       ],
-      "correct_index": 4,
+      "correct_index": 2,
       "exhibits": [
         {
           "label": "A",
