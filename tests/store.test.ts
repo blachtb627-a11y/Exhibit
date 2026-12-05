@@ -201,6 +201,21 @@ test("fake payments are never on in the live deployment", async () => {
   }
 });
 
+test("real payments stay closed until accounts are switched on", async () => {
+  const { paymentsOpen } = await import("../src/lib/server/payments");
+  const saved = { ...process.env };
+  try {
+    process.env.STRIPE_SECRET_KEY = "sk_test_dummy";
+    delete process.env.EXHIBIT_FAKE_PAYMENTS;
+    assert.equal(paymentsOpen(false), false, "Stripe key but no accounts");
+    assert.equal(paymentsOpen(true), true, "Stripe key and accounts");
+    delete process.env.STRIPE_SECRET_KEY;
+    assert.equal(paymentsOpen(true), false, "accounts but no Stripe key");
+  } finally {
+    process.env = saved;
+  }
+});
+
 test("stripe webhook signatures: genuine, tampered, stale", () => {
   const secret = "whsec_test";
   const body = JSON.stringify({ type: "checkout.session.completed" });

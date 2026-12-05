@@ -1,7 +1,7 @@
 // Starts a purchase. Buying needs a real account, so purchases can be
 // restored on any device. Returns a Stripe Checkout URL to send the player to.
 import { apiError, json, readBody, route } from "@/lib/server/actions";
-import { createCheckout, fakePayments, stripeConfigured } from "@/lib/server/payments";
+import { createCheckout, fakePayments, paymentsOpen, stripeConfigured } from "@/lib/server/payments";
 import { getSession } from "@/lib/server/session";
 import { store } from "@/lib/server/store";
 import { getProduct } from "@/lib/products";
@@ -12,6 +12,7 @@ export const POST = route(async (req: Request) => {
   if (!product) return apiError("unknown_product");
 
   const { player, account } = await getSession();
+  if (!paymentsOpen(account.enabled)) return apiError("payments_not_configured");
   if (account.enabled && account.anonymous) return apiError("account_required");
   if (product.packId && (await store.ownedProducts(player.id)).includes(product.id)) return apiError("already_owned");
 

@@ -25,6 +25,14 @@ export function fakePayments(): boolean {
   return !stripeConfigured() && process.env.EXHIBIT_FAKE_PAYMENTS === "1";
 }
 
+/**
+ * Real payments need accounts (Supabase) switched on too: without them there is
+ * nowhere lasting to record what was bought, so a payment could be lost.
+ */
+export function paymentsOpen(accountsEnabled: boolean): boolean {
+  return (stripeConfigured() && accountsEnabled) || fakePayments();
+}
+
 const CURRENCY = "usd";
 
 async function stripe<T>(path: string, form?: Record<string, string>): Promise<T> {

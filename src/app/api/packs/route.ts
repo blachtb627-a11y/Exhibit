@@ -2,7 +2,7 @@
 // they got in each of its cases. Titles only appear once a case is finished.
 import { PACKS } from "@/content/packs";
 import { json, route } from "@/lib/server/actions";
-import { fakePayments, stripeConfigured } from "@/lib/server/payments";
+import { paymentsOpen } from "@/lib/server/payments";
 import { getSession } from "@/lib/server/session";
 import { store } from "@/lib/server/store";
 import { PRODUCTS } from "@/lib/products";
@@ -16,7 +16,7 @@ export const GET = route(async () => {
 
   return json({
     account,
-    paymentsEnabled: stripeConfigured() || fakePayments(),
+    paymentsEnabled: paymentsOpen(account.enabled),
     packs: PACKS.map((pack) => ({
       id: pack.id,
       product: pack.product,
