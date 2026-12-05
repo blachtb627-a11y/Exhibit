@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowIcon, BulbIcon, ChartIcon, ClockIcon, FlameIcon, FolderIcon, HeartIcon, HelpIcon, RoundsIcon, SearchIcon, UserIcon } from "./Icons";
+import { ArrowIcon, BulbIcon, ChartIcon, FlameIcon, FolderIcon, HelpIcon, UserIcon } from "./Icons";
+import Tutorial from "./Tutorial";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EXHIBIT_BONUS_MS, OPTION_COUNT, QUESTION_COUNT, ROUND_MS, START_HEARTS, TIME_GRACE_MS } from "@/lib/game";
+import { EXHIBIT_BONUS_MS, QUESTION_COUNT, ROUND_MS, TIME_GRACE_MS } from "@/lib/game";
 import { formatPrice, PRODUCTS } from "@/lib/products";
 import AccountModal from "./AccountModal";
 import CaseFiles from "./CaseFiles";
@@ -182,7 +183,7 @@ export default function Game() {
         />
       )}
       {screen === "howto" && (
-        <HowTo
+        <Tutorial
           onDone={() => {
             localStorage.setItem(SEEN_HOWTO, "1");
             if (pendingCase !== undefined) {
@@ -456,35 +457,6 @@ function Countdown({ ms, prefix = "Next case in ", className }: { ms: number; pr
 }
 
 /* --------------------------------- How to --------------------------------- */
-
-function HowTo({ onDone }: { onDone: () => void }) {
-  const rows: [React.ReactNode, string, string][] = [
-    [<RoundsIcon key="r" />, `${QUESTION_COUNT} rounds`, `What happened, who did it, how, and how they got caught. Pick from ${OPTION_COUNT} answers.`],
-    [<ClockIcon key="c" />, `${ROUND_MS / 1000} seconds a round`, `Opening an exhibit adds ${EXHIBIT_BONUS_MS / 1000} more.`],
-    [<SearchIcon key="s" />, "Stuck? Open an exhibit", "Each one is a new clue. B is free, but the round drops to 600 points. C and D cost 1 lifeline."],
-    [<HeartIcon key="h" />, `${START_HEARTS} hearts`, "A wrong answer or running out of time costs one. Lose them all and the case goes cold."],
-  ];
-  return (
-    <div className="flex min-h-[80vh] flex-col justify-center">
-      <h2 className="font-type text-center text-3xl font-bold tracking-wide">How to play</h2>
-      <p className="mt-2 text-center text-muted">Work out the crime before time runs out.</p>
-      <ul className="mt-8 flex flex-col gap-6">
-        {rows.map(([icon, title, text]) => (
-          <li key={title} className="flex gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-board-2 text-manila">{icon}</span>
-            <span>
-              <span className="font-type block text-lg font-bold">{title}</span>
-              <span className="block leading-relaxed text-muted">{text}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <button onClick={onDone} className="font-type mt-10 rounded-md bg-string py-4 text-lg font-bold tracking-wider">
-        Got it
-      </button>
-    </div>
-  );
-}
 
 /* ---------------------------------- Case ---------------------------------- */
 

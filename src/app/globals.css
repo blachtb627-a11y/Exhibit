@@ -76,7 +76,15 @@ body {
   animation: exhibit-glow 1.8s ease-in-out infinite;
 }
 
+/* A clue card turning over. */
+@keyframes reveal {
+  from { transform: rotateY(90deg); opacity: 0.3; }
+  to { transform: rotateY(0); opacity: 1; }
+}
+.animate-reveal { animation: reveal 350ms ease-out both; }
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-reveal,
   .animate-stamp, .animate-shake, .exhibit-glow { animation: none; }
   .exhibit-glow { box-shadow: 0 0 0 2px var(--color-manila); }
 }
