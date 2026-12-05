@@ -11,7 +11,8 @@ import { api, ApiError, checkout, type Account, type AnswerResponse, type MyStat
 
 type Screen = "loading" | "home" | "howto" | "case" | "results" | "files";
 
-const SEEN_HOWTO = "exhibit_seen_howto";
+// Bumped when the tutorial changes, so returning players see the new one once.
+const SEEN_HOWTO = "exhibit_seen_tutorial_v2";
 
 export default function Game() {
   const [screen, setScreen] = useState<Screen>("loading");
