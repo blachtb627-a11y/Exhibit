@@ -344,7 +344,7 @@ function Home(props: {
           ) : finished && result ? (
             <>
               <p className="mt-2 text-[15px] opacity-75">
-                {result.closed ? result.title : "The trail went cold."} · {result.score.toLocaleString("en-US")} pts
+                {result.closed ? result.title : "Out of hearts"} ·{result.score.toLocaleString("en-US")} pts
               </p>
               <button onClick={props.onResults} className="mt-5 w-full rounded-md bg-ink py-3 font-semibold text-manila">
                 See results
