@@ -24,7 +24,7 @@ export default function Game() {
     error?: string | null;
     start?: "create" | "signin";
     // What to open once the account is ready: the lifeline store or today's case.
-    then?: "store" | "daily";
+    then?: "store";
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
   // null = today's case; otherwise the Case Files case being played.
@@ -93,9 +93,6 @@ export default function Game() {
     })();
   }, [refresh]);
 
-  const dailyAccountReason =
-    "The daily case needs a free account. Your lifelines, streak and past results are saved, and you can see how you compare with everyone else.";
-
   async function openCase() {
     if (!localStorage.getItem(SEEN_HOWTO)) {
       setPendingCase(null);
@@ -106,16 +103,7 @@ export default function Game() {
   }
 
   async function startDaily() {
-    let v: PlayView;
-    try {
-      v = await api<PlayView>("/api/play/start", {});
-    } catch (e) {
-      if (e instanceof ApiError && e.code === "account_required") {
-        setAccountModal({ reason: dailyAccountReason, then: "daily" });
-        return;
-      }
-      throw e;
-    }
+    const v = await api<PlayView>("/api/play/start", {});
     setActiveCase(null);
     setView(v);
     if (v.status !== "in_progress") {
@@ -172,12 +160,11 @@ export default function Game() {
           view={view}
           result={result}
           onOpen={openCase}
-          onDailyAccount={(start) => setAccountModal({ reason: dailyAccountReason, start, then: "daily" })}
           onHowTo={() => { setHowtoReturn("home"); setScreen("howto"); }}
           onResults={() => setScreen("results")}
           onStats={() => setStatsOpen(true)}
           onStore={() => setStoreOpen(true)}
-          onAccount={(reason) => setAccountModal({ reason })}
+          onAccount={(reason, start) => setAccountModal({ reason, start })}
           onFiles={() => {
             setFilesNotice(null);
             setScreen("files");
@@ -249,9 +236,8 @@ export default function Game() {
           onChanged={() => {
             const then = accountModal.then;
             refresh()
-              .then(async (t) => {
+              .then(() => {
                 if (then === "store") setStoreOpen(true);
-                if (then === "daily" && !t.dailyNeedsAccount && t.caseNumber !== null) await openCase();
               })
               .catch(() => setError("Could not reload your account. Refresh the page."));
           }}
@@ -268,12 +254,11 @@ function Home(props: {
   view: PlayView | null;
   result: ResultResponse | null;
   onOpen: () => void;
-  onDailyAccount: (start?: "create" | "signin") => void;
   onHowTo: () => void;
   onResults: () => void;
   onStats: () => void;
   onStore: () => void;
-  onAccount: (reason?: string) => void;
+  onAccount: (reason?: string, start?: "create" | "signin") => void;
   onFiles: () => void;
 }) {
   const { today, view, result } = props;
@@ -320,31 +305,10 @@ function Home(props: {
 
           {today.caseNumber === null ? (
             <p className="mt-2 text-[15px] opacity-75">No case filed for today. Check back soon.</p>
-          ) : today.dailyNeedsAccount ? (
-            <>
-              <p className="mt-2 text-[15px] leading-relaxed opacity-75">
-                Everyone gets the same case, so you can see how you stack up. A free account keeps your lifelines and
-                past cases on any device.
-              </p>
-              <div className="mt-5 flex gap-2">
-                <button
-                  onClick={() => props.onDailyAccount("create")}
-                  className="flex-1 rounded-md bg-string py-3 font-semibold text-chalk"
-                >
-                  Create free account
-                </button>
-                <button
-                  onClick={() => props.onDailyAccount("signin")}
-                  className="rounded-md border border-ink/30 px-5 py-3 font-semibold"
-                >
-                  Log in
-                </button>
-              </div>
-            </>
           ) : finished && result ? (
             <>
               <p className="mt-2 text-[15px] opacity-75">
-                {result.closed ? result.title : "Out of hearts"} ·{result.score.toLocaleString("en-US")} pts
+                {result.closed ? result.title : "Out of hearts"} · {result.score.toLocaleString("en-US")} pts
               </p>
               <button onClick={props.onResults} className="mt-5 w-full rounded-md bg-ink py-3 font-semibold text-manila">
                 See results
@@ -384,6 +348,21 @@ function Home(props: {
         <ArrowIcon className="h-5 w-5 text-muted transition-transform group-hover:translate-x-0.5" />
       </button>
 
+      {account.enabled && account.anonymous && (
+        <p className="-mt-4 text-center text-sm leading-relaxed text-muted">
+          Playing as a guest.{" "}
+          <button
+            onClick={() => props.onAccount("Keep your streak, lifelines and past cases on any device.", "create")}
+            className="underline"
+          >
+            Create a free account
+          </button>{" "}
+          or{" "}
+          <button onClick={() => props.onAccount(undefined, "signin")} className="underline">
+            log in
+          </button>
+        </p>
+      )}
       {account.enabled && !account.anonymous && (
         <button onClick={() => props.onAccount()} className="-mt-4 w-full text-center text-sm text-muted">
           Signed in{account.email ? ` as ${account.email}` : ""} · <span className="underline">Account</span>

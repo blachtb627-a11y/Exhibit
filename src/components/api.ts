@@ -15,7 +15,6 @@ export interface TodayResponse {
   caseNumber: number | null;
   play: PlayView | null;
   /** The daily case needs a free account (accounts are on and this player is anonymous). */
-  dailyNeedsAccount: boolean;
 }
 
 export interface AnswerResponse {

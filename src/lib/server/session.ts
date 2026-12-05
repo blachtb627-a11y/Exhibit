@@ -127,12 +127,3 @@ export async function recordFinish(player: Player): Promise<void> {
     player.lifelineBalance = (await store.adjustLifelines(player.id, 2)) ?? player.lifelineBalance;
   }
 }
-
-/**
- * The daily case needs a real account, so lifelines, streaks and past results
- * are kept and compared fairly. Without Supabase (local testing, or before
- * accounts are switched on) there are no accounts, so anyone can play it.
- */
-export function dailyNeedsAccount(s: Session): boolean {
-  return s.account.enabled && s.account.anonymous;
-}

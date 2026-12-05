@@ -1,10 +1,11 @@
-// Who may play what: the daily case needs an
-// account (when accounts are on), and Case Files need an account and the purchase.
+// Who may play what: the daily case is open to everyone, guests included;
+// Case Files need an account and the purchase.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ALL_CASES } from "../src/content/cases";
 import { PACKS } from "../src/content/packs";
-import { dailyNeedsAccount, packAccess, type Session } from "../src/lib/server/session";
+import { resolveCase } from "../src/lib/server/actions";
+import { getTodaysCase, packAccess, type Session } from "../src/lib/server/session";
 import { store } from "../src/lib/server/store";
 
 function session(id: string, account: Session["account"]): Session {
@@ -17,10 +18,13 @@ const anon = (id: string) => session(id, { enabled: true, anonymous: true, email
 const signedIn = (id: string) => session(id, { enabled: true, anonymous: false, email: "a@test.local" });
 const noAccounts = (id: string) => session(id, { enabled: false, anonymous: true, email: null });
 
-test("daily case needs an account only when accounts are switched on", () => {
-  assert.equal(dailyNeedsAccount(anon("p3")), true);
-  assert.equal(dailyNeedsAccount(signedIn("p4")), false);
-  assert.equal(dailyNeedsAccount(noAccounts("p5")), false);
+test("the daily case is open to guests, signed-in players and no-accounts mode alike", async () => {
+  const today = getTodaysCase();
+  for (const s of [anon("p3"), signedIn("p4"), noAccounts("p5")]) {
+    const got = await resolveCase(s, undefined);
+    if (today) assert.equal((got as { id: string }).id, today.id);
+    else assert.equal((got as Response).status, 404, "no case scheduled is the only reason to refuse");
+  }
 });
 
 test("Case Files still need an account and the purchase", async () => {
