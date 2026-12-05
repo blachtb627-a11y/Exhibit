@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowIcon, BulbIcon, ChartIcon, FlameIcon, FolderIcon, HelpIcon, UserIcon } from "./Icons";
+import { ArrowIcon, BulbIcon, ChartIcon, ClockIcon, FlameIcon, FolderIcon, HeartIcon, HelpIcon, RoundsIcon, SearchIcon, UserIcon } from "./Icons";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EXHIBIT_BONUS_MS, HUNCH_COST, OPTION_COUNT, QUESTION_COUNT, ROUND_MS, START_HEARTS, TIME_GRACE_MS } from "@/lib/game";
+import { EXHIBIT_BONUS_MS, OPTION_COUNT, QUESTION_COUNT, ROUND_MS, START_HEARTS, TIME_GRACE_MS } from "@/lib/game";
 import { formatPrice, PRODUCTS } from "@/lib/products";
 import AccountModal from "./AccountModal";
 import CaseFiles from "./CaseFiles";
@@ -458,29 +458,28 @@ function Countdown({ ms, prefix = "Next case in ", className }: { ms: number; pr
 /* --------------------------------- How to --------------------------------- */
 
 function HowTo({ onDone }: { onDone: () => void }) {
-  const cards = [
-    ["Real crimes", "Every case is a crime that really happened. When you finish, you read the true story, with sources."],
-    [`${QUESTION_COUNT} rounds`, `What happened, who did it, how they did it, and how they were caught. Each round has ${OPTION_COUNT} possible answers.`],
-    [
-      `${ROUND_MS / 1000}-second clock`,
-      `Each round has ${ROUND_MS / 1000} seconds. Opening an exhibit adds ${EXHIBIT_BONUS_MS / 1000} more. If time runs out you lose a heart and the clock starts again.`,
-    ],
-    ["Exhibits", "Each round starts with one clue. Tap the glowing exhibit for another: B is free but drops the round from 1000 to 600 points. C and D cost a lifeline each and keep 1000."],
-    [`${START_HEARTS} hearts`, "A wrong answer, or running out of time, costs a heart and 100 points. Run out of hearts and the case goes cold."],
-    ["Hunch", `Stuck? A hunch crosses out 2 wrong answers for ${HUNCH_COST} lifelines.`],
+  const rows: [React.ReactNode, string, string][] = [
+    [<RoundsIcon key="r" />, `${QUESTION_COUNT} rounds`, `What happened, who did it, how, and how they got caught. Pick from ${OPTION_COUNT} answers.`],
+    [<ClockIcon key="c" />, `${ROUND_MS / 1000} seconds a round`, `Opening an exhibit adds ${EXHIBIT_BONUS_MS / 1000} more.`],
+    [<SearchIcon key="s" />, "Stuck? Open an exhibit", "Each one is a new clue. B is free, but the round drops to 600 points. C and D cost 1 lifeline."],
+    [<HeartIcon key="h" />, `${START_HEARTS} hearts`, "A wrong answer or running out of time costs one. Lose them all and the case goes cold."],
   ];
   return (
-    <div className="flex min-h-[80vh] flex-col justify-center gap-4">
-      <h2 className="font-type text-center text-2xl font-bold">HOW TO PLAY</h2>
-      {cards.map(([h, t], i) => (
-        <div key={h} className="card-paper rounded-md p-4">
-          <p className="font-type font-bold">
-            {i + 1}. {h}
-          </p>
-          <p className="mt-1">{t}</p>
-        </div>
-      ))}
-      <button onClick={onDone} className="mt-2 rounded-md bg-string py-4 font-semibold">
+    <div className="flex min-h-[80vh] flex-col justify-center">
+      <h2 className="font-type text-center text-3xl font-bold tracking-wide">How to play</h2>
+      <p className="mt-2 text-center text-muted">Work out the crime before time runs out.</p>
+      <ul className="mt-8 flex flex-col gap-6">
+        {rows.map(([icon, title, text]) => (
+          <li key={title} className="flex gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-board-2 text-manila">{icon}</span>
+            <span>
+              <span className="font-type block text-lg font-bold">{title}</span>
+              <span className="block leading-relaxed text-muted">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <button onClick={onDone} className="font-type mt-10 rounded-md bg-string py-4 text-lg font-bold tracking-wider">
         Got it
       </button>
     </div>
@@ -549,16 +548,6 @@ function nextExhibit(opened: string[]): "B" | "C" | "D" | null {
 }
 
 /** Reminds players every case is real. */
-function TrueStoryBadge({ className = "" }: { className?: string }) {
-  return (
-    <span
-      className={`font-type inline-block rounded border-2 border-string px-2 py-0.5 text-xs font-bold tracking-[0.2em] text-string ${className}`}
-    >
-      TRUE STORY
-    </span>
-  );
-}
-
 function CaseScreen(props: {
   view: PlayView;
   setView: (v: PlayView) => void;
@@ -628,8 +617,8 @@ function CaseScreen(props: {
     }
   }
 
-  async function lifeline(type: "hunch" | "heart") {
-    if (view.lifelineBalance < (type === "hunch" ? HUNCH_COST : 1)) return props.onStore();
+  async function lifeline(type: "heart") {
+    if (view.lifelineBalance < 1) return props.onStore();
     const v = await run(() => api<PlayView>("/api/play/lifeline", { type, caseId: view.caseId }));
     if (v) setView(v);
   }
@@ -691,10 +680,6 @@ function CaseScreen(props: {
           )}
         </div>
         <h1 className="font-type mt-3 text-3xl font-bold leading-tight">{q.prompt}</h1>
-        <p className="mt-2 text-xs text-muted">
-          <TrueStoryBadge className="mr-2 align-middle" />
-          This really happened. Work out what.
-        </p>
       </header>
 
       {/* Exhibit board */}
@@ -762,7 +747,7 @@ function CaseScreen(props: {
         </div>
         <div className="mt-2 flex flex-col gap-2">
           {q.options.map((opt, i) => {
-            const out = q.wrong.includes(i) || q.hunchRemoved.includes(i);
+            const out = q.wrong.includes(i);
             return (
               <button
                 key={i}
@@ -780,19 +765,18 @@ function CaseScreen(props: {
         </div>
       </div>
 
-      {/* Lifeline bar */}
-      <div className="flex items-center justify-between rounded-md bg-board-2 p-2 text-sm">
-        <button onClick={props.onStore} className="min-h-10 px-2" aria-label="Lifelines, open store">
-          💡 {view.lifelineBalance}
-        </button>
-        <button
-          disabled={busy || q.hunchRemoved.length > 0}
-          onClick={() => lifeline("hunch")}
-          className="min-h-10 rounded bg-board px-3 disabled:opacity-40"
-        >
-          Hunch: cross out 2 for 💡{HUNCH_COST}
-        </button>
-      </div>
+      {/* Lifelines: spent on exhibits C and D, or an extra heart. */}
+      <button
+        onClick={props.onStore}
+        className="flex min-h-11 items-center justify-between rounded-md bg-board-2 px-3 text-sm"
+        aria-label={`${view.lifelineBalance} lifelines, open store`}
+      >
+        <span className="flex items-center gap-2">
+          <BulbIcon className="h-5 w-5 text-manila" />
+          {view.lifelineBalance} {view.lifelineBalance === 1 ? "lifeline" : "lifelines"}
+        </span>
+        <span className="text-muted">Get more</span>
+      </button>
 
       {toast && (
         <div role="status" className="pointer-events-none fixed inset-x-0 bottom-24 z-20 flex justify-center">

@@ -10,7 +10,6 @@ export interface QuestionView {
   options: string[];
   opened: { label: ExhibitLabel; type: ExhibitType; text: string }[];
   wrong: number[];
-  hunchRemoved: number[];
   solved: boolean;
   points: number;
   /** Times the clock ran out on this round. */
@@ -51,7 +50,6 @@ export function playView(c: CaseData, play: Play, player: Player): PlayView {
         return { label, type: ex.type, text: ex.text };
       }),
       wrong: qp?.wrong ?? [],
-      hunchRemoved: qp?.hunchRemoved ?? [],
       solved: qp?.solved ?? false,
       points: qp?.points ?? 0,
       timeouts: qp?.timeouts ?? 0,

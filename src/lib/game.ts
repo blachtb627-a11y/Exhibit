@@ -7,8 +7,6 @@ export const MAX_EXTRA_HEARTS = 2;
 export const FULL_POINTS = 1000;
 export const REDUCED_POINTS = 600;
 export const WRONG_PENALTY = 100;
-/** Lifelines a hunch costs. Lifelines are what players buy, so this is the paid shortcut. */
-export const HUNCH_COST = 2;
 export const OPTION_COUNT = 4;
 
 /** The rounds of every case, in order. Case JSON may hold others; only these are played. */
@@ -39,7 +37,7 @@ const ok = <T>(value: T): Result<T> => ({ ok: true, value });
 const err = <T>(error: GameError): Result<T> => ({ ok: false, error });
 
 function emptyProgress(deadline: number): QuestionProgress {
-  return { opened: ["A"], wrong: [], hunchRemoved: [], solved: false, points: 0, deadline, timeouts: 0 };
+  return { opened: ["A"], wrong: [], solved: false, points: 0, deadline, timeouts: 0 };
 }
 
 export function newPlay(id: string, playerId: string, caseId: string, isArchive: boolean, now: number): Play {
@@ -153,7 +151,7 @@ export function answer(
   const qd = c.questions[play.current];
   const q = play.questions[play.current];
   if (!Number.isInteger(option) || option < 0 || option >= qd.options.length) return err("bad_option");
-  if (q.wrong.includes(option) || q.hunchRemoved.includes(option)) return err("already_answered");
+  if (q.wrong.includes(option)) return err("already_answered");
 
   const next = clone(play);
   const nq = next.questions[next.current];
@@ -178,31 +176,6 @@ export function answer(
     next.questions.push(emptyProgress(now + NEXT_ROUND_DELAY_MS + ROUND_MS));
   }
   return ok({ play: next, correct: true, points });
-}
-
-/** Removes two wrong, still-available answers. Caller charges HUNCH_COST lifelines. `pick` chooses randomly (injectable for tests). */
-export function hunch(
-  play: Play,
-  c: CaseData,
-  pick: (n: number) => number = (n) => Math.floor(Math.random() * n),
-): Result<{ play: Play; removed: number[] }> {
-  const g = guard(play);
-  if (g) return err(g);
-  const q = play.questions[play.current];
-  if (q.hunchRemoved.length) return err("already_used");
-  const qd = c.questions[play.current];
-  const candidates = qd.options
-    .map((_, i) => i)
-    .filter((i) => i !== qd.correct_index && !q.wrong.includes(i));
-  if (candidates.length === 0) return err("not_needed");
-  const removed: number[] = [];
-  while (removed.length < 2 && candidates.length) {
-    removed.push(candidates.splice(pick(candidates.length), 1)[0]);
-  }
-  const next = clone(play);
-  next.questions[next.current].hunchRemoved = removed.sort((a, b) => a - b);
-  next.lifelinesUsed += HUNCH_COST;
-  return ok({ play: next, removed });
 }
 
 /** Only offered once the last heart is gone. Comes with a fresh clock. */

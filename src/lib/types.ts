@@ -61,7 +61,6 @@ export type PlayStatus = "in_progress" | "closed" | "cold";
 export interface QuestionProgress {
   opened: ExhibitLabel[];
   wrong: number[];
-  hunchRemoved: number[];
   solved: boolean;
   points: number;
   /** When this round's clock runs out (ms since epoch). Opening an exhibit pushes it back. */

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { answer, EXHIBIT_BONUS_MS, extraHeart, giveUp, hunch, msLeft, newPlay, openExhibit, questionMarkers, ROUND_MS, tick, TIME_GRACE_MS, type Result } from "../src/lib/game";
+import { answer, EXHIBIT_BONUS_MS, extraHeart, giveUp, msLeft, newPlay, openExhibit, questionMarkers, ROUND_MS, tick, TIME_GRACE_MS, type Result } from "../src/lib/game";
 import { computeCaseStats, gotThisFarPct, percentile, titleFor } from "../src/lib/stats";
 import { shareText } from "../src/lib/share";
 import type { CaseData, Play } from "../src/lib/types";
@@ -62,15 +62,6 @@ test("out of hearts: extra heart (max 2) or give up -> cold", () => {
   const cold = must(giveUp({ ...p, hearts: 0 }));
   assert.equal(cold.status, "cold");
   assert.deepEqual(questionMarkers(cold), ["failed", "unreached", "unreached", "unreached"]);
-});
-
-test("hunch removes 2 wrong answers, never the right one, for 2 lifelines", () => {
-  for (let seed = 0; seed < 5; seed++) {
-    const r = must(hunch(start(), c, (n) => seed % n));
-    assert.equal(r.removed.length, 2);
-    assert.ok(!r.removed.includes(right(start())));
-    assert.equal(r.play.lifelinesUsed, 2, "a hunch costs 2 lifelines");
-  }
 });
 
 test("full clean solve closes the case with 4000", () => {
